@@ -2,7 +2,6 @@
 
 Can an ordinary phone photo estimate PM2.5 / AQI in the Kathmandu Valley?
 
-- `docs/` and `log.md`: project layout and decisions
-- `log.md`: research decisions and their reasons
+- `paper/methodology_draft.md`: research methodology
 
 Data is not stored in this repository.
