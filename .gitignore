@@ -1,0 +1,20 @@
+.env
+*.env
+data/raw/
+data/interim/
+data/processed/
+experiments/*/checkpoints/
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+rclone.conf
+docs/learning/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# local assistant config (never tracked)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
