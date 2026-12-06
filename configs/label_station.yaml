@@ -1,0 +1,39 @@
+# Configuration for matching our own photos to reference-station PM2.5.
+# Used by: python -m src.label.match_station --config configs/label_station.yaml
+
+# Sites we collect photos at. The manifest's `site` column must match a key here.
+#
+# !! CONFIRM THESE COORDINATES !!  station_distance_km decides the label_quality
+# tier, so a few hundred metres of error can move a photo between tiers. Replace
+# the values below with the GPS reading taken at the actual rooftop rig position.
+sites:
+  imadol:
+    latitude: 27.6594
+    longitude: 85.3419
+    note: "Imadol, Lalitpur - rooftop rig. Coordinates are approximate, pending a GPS fix."
+
+# Dhulikhel is deliberately absent: no photos were ever collected there and none
+# will be (log.md D17). Its nearest live station is 17.8 km away, outside tier C.
+
+matching:
+  # A photo is matched to the single nearest station that has a reading within
+  # this many minutes of the photo. Readings arrive every 30 min at about :10
+  # and :40 Nepal time, so a 30-minute window almost always finds exactly one.
+  max_time_gap_min: 30
+  # Beyond this distance we do not label at all, rather than record a tier we
+  # could not defend to a reviewer.
+  max_distance_km: 10.0
+  # Readings pinned at the top of the AQI scale (index 500) are a lower bound,
+  # not a measurement. Keep them out of the labels by default.
+  exclude_censored: true
+
+# Which EPA breakpoint table the interim measurements were inverted with.
+# Recorded here so an experiment is reproducible from its config alone.
+breakpoint_table: legacy
+
+# label_quality tiers, from log.md D8. Tier A needs a co-located sensor we do
+# not own; tier B needs a station within 2 km, and none exists at Imadol. In
+# practice every own-photo label is tier C today.
+tiers:
+  B: {max_distance_km: 2.0, max_time_gap_min: 60}
+  C: {max_distance_km: 10.0, max_time_gap_min: 180}

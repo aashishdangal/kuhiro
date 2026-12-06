@@ -20,3 +20,4 @@ CLAUDE.local.md
 **/CLAUDE.md
 log.md
 .private.git/
+.venv/
