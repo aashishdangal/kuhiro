@@ -3,14 +3,17 @@
 
 # Sites we collect photos at. The manifest's `site` column must match a key here.
 #
-# !! CONFIRM THESE COORDINATES !!  station_distance_km decides the label_quality
-# tier, so a few hundred metres of error can move a photo between tiers. Replace
-# the values below with the GPS reading taken at the actual rooftop rig position.
+# station_distance_km is computed from these coordinates, and it decides both the
+# label_quality tier and which station counts as nearest. Change them only from a
+# reading taken at the rig itself, and re-run src.label.match_station afterwards.
 sites:
   imadol:
-    latitude: 27.6594
-    longitude: 85.3419
-    note: "Imadol, Lalitpur - rooftop rig. Coordinates are approximate, pending a GPS fix."
+    # Measured at the rooftop rig, 2026-12-06. Reported as 27 39 42 N, 85 20 25 E;
+    # converted to decimal degrees here (1 arcsecond is about 30 m, so this is
+    # accurate to a few tens of metres, far better than the tier boundaries need).
+    latitude: 27.66167
+    longitude: 85.34028
+    note: "Imadol, Lalitpur - rooftop rig. From a GPS reading at the rig, 2026-12-06."
 
 # Dhulikhel is deliberately absent: no photos were ever collected there and none
 # will be (log.md D17). Its nearest live station is 17.8 km away, outside tier C.
