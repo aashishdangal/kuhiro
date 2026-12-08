@@ -394,6 +394,11 @@ def main() -> int:
     parser.add_argument("--hourly-out", type=Path, default=HOURLY_PATH)
     parser.add_argument("--skip-openaq", action="store_true",
                         help="use only the manual CSVs (no network, no API key)")
+    parser.add_argument("--locations-only", action="store_true",
+                        help="list the stations and stop, without fetching any history. "
+                             "Takes seconds instead of an hour; run this first.")
+    parser.add_argument("--only-station", action="append", default=[],
+                        help="fetch history for this station_id only (repeatable)")
     args = parser.parse_args()
 
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
@@ -416,8 +421,21 @@ def main() -> int:
         by_station: dict[str, dict[str, Any]] = {}
         for sensor in sensors:
             by_station.setdefault(sensor["station_id"], sensor)
-        for n, sensor in enumerate(sensors, start=1):
-            print(f"  [{n}/{len(sensors)}] sensor {sensor['sensor_id']} "
+        wanted = set(args.only_station)
+        if wanted:
+            sensors = [s for s in sensors if s["station_id"] in wanted]
+            print(f"  limited to {len(sensors)} sensors at {len(wanted)} station(s)")
+        if args.locations_only:
+            print("  --locations-only: stopping before any history is fetched")
+            sensors_to_fetch: list[dict[str, Any]] = []
+        else:
+            sensors_to_fetch = sensors
+            months = max(1, round((end - start).days / 30.4))
+            print(f"  fetching ~{months} months for each of {len(sensors_to_fetch)} sensors "
+                  f"at {settings['requests_per_minute']}/min: expect roughly "
+                  f"{max(1, months * len(sensors_to_fetch) * 60 // (settings['requests_per_minute'] * 60))} min")
+        for n, sensor in enumerate(sensors_to_fetch, start=1):
+            print(f"  [{n}/{len(sensors_to_fetch)}] sensor {sensor['sensor_id']} "
                   f"({sensor['name'][:40]})")
             for row in fetch_sensor_hours(sensor["sensor_id"], start, end, config, limiter):
                 hour = _reading_hour(row)
@@ -472,6 +490,9 @@ def main() -> int:
     print(f"\nWrote {args.stations_out}: {len(stations)} stations "
           f"({official} official, {len(stations) - official} lowcost)")
     print(f"Wrote {args.hourly_out}: {len(hourly)} station-hours")
+    if args.locations_only:
+        print("  (no history fetched: --locations-only. Re-run without it when the "
+              "station list looks right.)")
     if not official:
         print("  WARNING: no official station recognised. Every label will be tier L "
               "(log.md D23). Check the provider names in the station table.")
