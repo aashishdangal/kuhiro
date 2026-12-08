@@ -41,7 +41,7 @@ DEFAULT_CONFIG = Path("configs/collect_nepal.yaml")
 
 # Nepal is UTC+05:45 and has never used daylight saving. A fixed offset is
 # therefore exact, and avoids depending on the system timezone database.
-NEPAL_OFFSET = timedelta(hours=5, minutes=45)
+from src.nepal_time import NEPAL_OFFSET  # noqa: E402  (the one definition)
 
 CANDIDATE_COLUMNS = [
     "image_id", "sequence", "captured_at_utc", "local_date", "local_hour",
