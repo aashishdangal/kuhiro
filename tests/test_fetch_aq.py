@@ -222,3 +222,21 @@ def test_every_real_station_name_gets_a_city():
         if not city:
             unplaced.append(row["name"])
     assert unplaced == [], f"{len(unplaced)} stations have no city: {unplaced[:5]}"
+
+
+def test_usable_pm25_rejects_airnow_sentinels():
+    """985 and -999 are AirNow error codes, not readings (log.md D42).
+
+    985 is the dangerous one: it sits inside any plausibility range wide
+    enough to keep a real Kathmandu winter episode, so the range alone
+    cannot reject it.
+    """
+    assert usable_pm25(985, 0.0, 1000.0) is None
+    assert usable_pm25(985.0, 0.0, 1000.0) is None
+    assert usable_pm25("985", 0.0, 1000.0) is None
+    assert usable_pm25(-999, -1000.0, 1000.0) is None
+    # Neighbouring real values must still pass, or we would be cutting a hole
+    # in the top of the scale where the worst air actually lives.
+    assert usable_pm25(984, 0.0, 1000.0) == 984.0
+    assert usable_pm25(986, 0.0, 1000.0) == 986.0
+    assert usable_pm25(400, 0.0, 1000.0) == 400.0

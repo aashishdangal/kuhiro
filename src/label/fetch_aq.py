@@ -147,13 +147,28 @@ def floor_to_hour(stamp: str) -> str:
     return moment.strftime("%Y-%m-%dT%H:00:00Z")
 
 
-def usable_pm25(value: Any, min_pm25: float, max_pm25: float) -> float | None:
+#: Error codes that the US AirNow feed reports in the PM2.5 field as if they
+#: were measurements. A plausibility range cannot catch these on its own,
+#: because 985 sits inside any range wide enough to keep a real smoke episode:
+#: Kathmandu genuinely reaches 300-400 ug/m3 in winter, so the ceiling has to
+#: stay high. They are identified as codes rather than readings because the
+#: value is *exactly* 985 every time it appears, it appears at two stations
+#: 3.55 km apart in scattered months across nine years, and the surrounding
+#: hours do not support it - one case runs 48, 985, 44 in consecutive hourly
+#: means, which no real aerosol can do. Evidence and counts: log.md D42.
+SENTINEL_PM25 = frozenset({-999.0, 985.0})
+
+
+def usable_pm25(value: Any, min_pm25: float, max_pm25: float,
+                sentinels: frozenset[float] = SENTINEL_PM25) -> float | None:
     """Return the value as a float if it is a plausible PM2.5 reading, else None."""
     try:
         number = float(value)
     except (TypeError, ValueError):
         return None
     if number != number:                      # NaN compares unequal to itself
+        return None
+    if number in sentinels:
         return None
     if number < min_pm25 or number > max_pm25:
         return None
