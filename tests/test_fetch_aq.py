@@ -122,3 +122,103 @@ def test_country_id_is_found_from_the_iso_code():
     assert find_country_id(countries, "NP") == 155
     assert find_country_id(countries, "np") == 155        # case does not matter
     assert find_country_id(countries, "XX") is None       # caller must handle this
+
+
+# ---- place classification (real station names from the 2026-12-08 fetch) ----
+
+import yaml as _yaml
+
+_CFG = _yaml.safe_load(open("configs/collect_nepal.yaml", encoding="utf-8"))
+PLACES = _CFG["stations"]["places"]
+VALLEY_BBOX = tuple(_CFG["area"]["kathmandu_valley_bbox"])
+
+
+def test_the_whole_valley_is_one_city_group():
+    from src.label.fetch_aq import place_for_station
+    # Kathmandu, Lalitpur and Bhaktapur share one air basin. Splitting them would
+    # be near-duplicate air posing as a generalisation test.
+    for name, lat, lon in [("Embassy Kathmandu", 27.738703, 85.336206),
+                           ("Lagankhel (SC - 05) - GD Labs", 27.667, 85.324),
+                           ("Kaushaltar (SC - 33) GD labs", 27.675, 85.370)]:
+        city, region, _ = place_for_station(name, lat, lon, VALLEY_BBOX, PLACES)
+        assert city == "kathmandu_valley"
+        assert region == "valley"
+
+
+def test_the_municipality_is_still_recorded_inside_the_valley():
+    from src.label.fetch_aq import place_for_station
+    _, _, municipality = place_for_station(
+        "Lagankhel (SC - 05) - GD Labs", 27.667, 85.324, VALLEY_BBOX, PLACES)
+    assert municipality == "lalitpur"
+
+
+def test_a_neighbourhood_name_inside_the_valley_still_gets_a_city():
+    from src.label.fetch_aq import place_for_station
+    # 42 of 92 stations are GD Labs neighbourhood names that match no keyword.
+    # The bbox has to catch them, or they drop out of every city split.
+    city, region, municipality = place_for_station(
+        "Kalikasthan, Ghattekulo", 27.701371, 85.32681, VALLEY_BBOX, PLACES)
+    assert city == "kathmandu_valley"
+    assert municipality == ""            # no keyword matched, and that is fine
+
+
+def test_cities_outside_the_valley_come_from_the_name():
+    from src.label.fetch_aq import place_for_station
+    cases = [
+        ("Pokhara Metropolitan City Ward No. 7 Office", 28.205667, 83.973964, "pokhara", "hills"),
+        ("Biratnagar metropolitan city office", 26.465215, 87.283333, "biratnagar", "terai"),
+        ("FHI-OU-01: Butwal Sub-metro City Office", 27.707793, 83.464583, "butwal", "terai"),
+        ("Birendranagar Municipality", 28.595355, 81.623170, "birendranagar", "hills"),
+    ]
+    for name, lat, lon, expected_city, expected_region in cases:
+        city, region, _ = place_for_station(name, lat, lon, VALLEY_BBOX, PLACES)
+        assert city == expected_city, name
+        assert region == expected_region, name
+
+
+def test_the_diagonal_terai_is_classified_by_place_not_latitude():
+    from src.label.fetch_aq import place_for_station, region_for
+    # Latitude alone misclassifies both of these. Birgunj sits at 27.0 and
+    # Dhangadhi at 28.7, yet both are southern plains.
+    for name, lat, lon in [("Birgunj Metropolitan City Office", 27.026413, 84.852162),
+                           ("Dhangadhi Sub-metropolitan Ward 8", 28.699953, 80.600298)]:
+        _, region, _ = place_for_station(name, lat, lon, VALLEY_BBOX, PLACES)
+        assert region == "terai", name
+        assert region_for(lat, VALLEY_BBOX, lon) == "hills"   # the old guess was wrong
+
+
+def test_kathmandu_university_is_dhulikhel_not_kathmandu():
+    from src.label.fetch_aq import place_for_station
+    # Longest-keyword-wins: "kathmandu university" must beat the bare "kathmandu",
+    # and the campus is outside the valley bbox.
+    city, region, _ = place_for_station(
+        "Kathmandu University", 27.620041, 85.539436, VALLEY_BBOX, PLACES)
+    assert city == "dhulikhel"
+    assert region == "hills"
+
+
+def test_an_unknown_station_name_yields_no_city():
+    from src.label.fetch_aq import place_for_station
+    city, _, _ = place_for_station("LCS_HM_AB_026_07", 29.5, 82.0, VALLEY_BBOX, PLACES)
+    assert city == ""          # the run warns about these so keywords can be added
+
+
+def test_every_real_station_name_gets_a_city():
+    import csv
+    from pathlib import Path
+    from src.label.fetch_aq import place_for_station
+    path = Path("data/interim/stations.csv")
+    if not path.exists():
+        return                 # the fetch has not been run on this machine
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    unplaced = []
+    for row in rows:
+        try:
+            lat, lon = float(row["latitude"]), float(row["longitude"])
+        except ValueError:
+            continue
+        city, _, _ = place_for_station(row["name"], lat, lon, VALLEY_BBOX, PLACES)
+        if not city:
+            unplaced.append(row["name"])
+    assert unplaced == [], f"{len(unplaced)} stations have no city: {unplaced[:5]}"

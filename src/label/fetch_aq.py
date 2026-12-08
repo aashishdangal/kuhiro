@@ -40,7 +40,8 @@ DEFAULT_CONFIG = Path("configs/collect_nepal.yaml")
 
 STATION_COLUMNS = [
     "station_id", "name", "latitude", "longitude", "station_type",
-    "provider", "city", "region", "source", "first_hour_utc", "last_hour_utc", "n_hours",
+    "provider", "city", "municipality", "region", "source",
+    "first_hour_utc", "last_hour_utc", "n_hours",
 ]
 HOURLY_COLUMNS = ["station_id", "hour_utc", "pm25", "n_sensors", "source"]
 
@@ -67,7 +68,12 @@ def classify_provider(provider: str, official_providers: list[str]) -> str:
 
 def region_for(latitude: float, valley_bbox: tuple[float, float, float, float],
                longitude: float) -> str:
-    """Coarse region label: valley, terai, hills or mountain (plan 3)."""
+    """Coarse region from latitude alone. FALLBACK ONLY - prefer classify_place.
+
+    Nepal runs diagonally, so the terai spans 26.4 to 28.7 deg N and a latitude
+    band misclassifies Birgunj (27.0, plains) as hills and Dhangadhi (28.7,
+    plains) as hills. Used only when a station's name matches no known place.
+    """
     if in_bbox(latitude, longitude, valley_bbox):
         return "valley"
     if latitude < TERAI_MAX_LAT:
@@ -75,6 +81,51 @@ def region_for(latitude: float, valley_bbox: tuple[float, float, float, float],
     if latitude < HILLS_MAX_LAT:
         return "hills"
     return "mountain"
+
+
+def place_for_station(name: str, latitude: float | None, longitude: float | None,
+                      valley_bbox: tuple[float, float, float, float],
+                      places: dict) -> tuple[str, str, str]:
+    """Return (city, region, municipality) for a station.
+
+    `city` is the grouping key for leave-one-city-out, and **the whole Kathmandu
+    Valley is ONE city group**, not three. Kathmandu, Lalitpur and Bhaktapur are a
+    contiguous urban area in a single air basin: holding out Lalitpur while
+    training on Kathmandu 5 km away would be near-duplicate air dressed up as a
+    generalisation test. The municipality is kept separately for reporting
+    within-valley variation, where it is informative rather than misleading.
+
+    Outside the valley the city comes from keywords in the station name, because
+    OpenAQ leaves `locality` empty for almost every Nepali station.
+    """
+    municipality, _ = classify_place(name, places)
+    if (latitude is not None and longitude is not None
+            and in_bbox(latitude, longitude, valley_bbox)):
+        return "kathmandu_valley", "valley", municipality
+    city, region = municipality, ""
+    if city:
+        region = (places.get(city) or {}).get("region", "")
+    return city, region, municipality
+
+
+def classify_place(name: str, places: dict) -> tuple[str, str]:
+    """Return (city, region) for a station, from keywords in its name.
+
+    OpenAQ leaves `locality` empty for almost every Nepali station, and city is
+    the grouping key for leave-one-city-out, so it is recovered from the name.
+    Keywords are matched longest-first so that "kathmandu university" (Dhulikhel)
+    wins over the bare "kathmandu".
+    """
+    text = (name or "").lower()
+    candidates: list[tuple[int, str, str]] = []
+    for city, entry in (places or {}).items():
+        for keyword in entry.get("keywords", []):
+            if keyword.lower() in text:
+                candidates.append((len(keyword), city, entry.get("region", "")))
+    if not candidates:
+        return "", ""
+    _, city, region = max(candidates)
+    return city, region
 
 
 def floor_to_hour(stamp: str) -> str:
@@ -448,8 +499,15 @@ def main() -> int:
                     "pm25": f"{value:.2f}",
                     "source": "openaq",
                 })
+        places = settings.get("places") or {}
         for station_id, sensor in by_station.items():
             latitude, longitude = sensor["latitude"], sensor["longitude"]
+            city, region, municipality = place_for_station(
+                sensor["name"], latitude, longitude, valley, places)
+            if not city and sensor["city"]:
+                city = sensor["city"]          # trust OpenAQ's locality when it has one
+            if not region and latitude is not None and longitude is not None:
+                region = region_for(latitude, valley, longitude)
             stations.append({
                 "station_id": station_id,
                 "name": sensor["name"],
@@ -458,9 +516,9 @@ def main() -> int:
                 "station_type": classify_provider(sensor["provider"],
                                                   settings["official_providers"]),
                 "provider": sensor["provider"],
-                "city": sensor["city"],
-                "region": (region_for(latitude, valley, longitude)
-                           if latitude is not None and longitude is not None else ""),
+                "city": city,
+                "municipality": municipality,
+                "region": region,
                 "source": "openaq",
             })
 
@@ -496,6 +554,14 @@ def main() -> int:
     if not official:
         print("  WARNING: no official station recognised. Every label will be tier L "
               "(log.md D23). Check the provider names in the station table.")
+    unplaced = [s["name"] for s in stations if not s["city"]]
+    if unplaced:
+        print(f"  WARNING: {len(unplaced)} stations have no city, so they cannot join a "
+              f"leave-one-city-out split. Add keywords to `places` in the config:")
+        for name in unplaced[:10]:
+            print(f"    {name[:60]}")
+    cities = sorted({s["city"] for s in stations if s["city"]})
+    print(f"  {len(cities)} city groups for leave-one-city-out: {', '.join(cities)}")
     for station in sorted(stations, key=lambda s: -int(s["n_hours"]))[:10]:
         print(f"    {station['n_hours']:>7} h  {station['station_type']:<8} "
               f"{station['region']:<8} {station['name'][:45]}")

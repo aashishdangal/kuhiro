@@ -31,7 +31,7 @@ stations:
   # documented anywhere, so it is looked up from /v3/countries at run time and
   # printed, rather than guessed. Set openaq_country_id to pin it once you know it.
   openaq_country_code: "NP"
-  openaq_country_id:              # empty = look it up from the code
+  openaq_country_id: 145          # resolved from "NP" on 2026-12-08 and pinned
   requests_per_minute: 50         # the documented limit is ~60; stay under it
   # A station counts as `official` only if its OpenAQ provider name contains one
   # of these, case-insensitively. Everything else is `lowcost` (3, log.md D23),
@@ -45,6 +45,34 @@ stations:
     - "us embassy"
     - "us state department"
     - "icimod"
+  # OpenAQ's `locality` field is EMPTY for 90 of Nepal's 92 stations, so the city has
+  # to come from the station name. City is the grouping key for leave-one-city-out, the
+  # strongest generalisation test in the paper, so it cannot be left blank.
+  #
+  # Region is set here per city rather than guessed from latitude: Nepal runs diagonally
+  # north-west to south-east, so the terai (southern plains) spans 26.4-28.7 deg N and a
+  # latitude band misclassifies Birgunj, Dhangadhi, Hetauda and Bharatpur. Elevation
+  # would be the correct discriminator; an explicit table is honest and auditable.
+  # Keywords are matched case-insensitively against the station name, longest first.
+  places:
+    kathmandu:       {region: valley, keywords: ["kathmandu", "handigaun", "gaushala", "baluwatar", "sifal", "phora durbar", "embassy", "lamtangil", "chabahil", "maharajgunj", "thamel", "kalanki", "balaju", "budhanilkantha"]}
+    lalitpur:        {region: valley, keywords: ["lalitpur", "lagankhel", "patan", "imadol", "jhamsikhel", "pulchowk"]}
+    bhaktapur:       {region: valley, keywords: ["bhaktapur", "madhyapur", "thimi", "suryabinayak"]}
+    dhulikhel:       {region: hills,  keywords: ["dhulikhel", "kathmandu university", "banepa", "kavre"]}
+    pokhara:         {region: hills,  keywords: ["pokhara", "vindhyavasini"]}
+    birendranagar:   {region: hills,  keywords: ["birendranagar", "surkhet"]}
+    butwal:          {region: terai,  keywords: ["butwal", "bsmc", "sainamaina", "kalika manavgyan"]}
+    siddharthanagar: {region: terai,  keywords: ["siddharthanagar", "bhairahawa", "bhim hospital"]}
+    bharatpur:       {region: terai,  keywords: ["bharatpur", "meghauli", "chitwan", "narayangarh"]}
+    hetauda:         {region: terai,  keywords: ["hetauda", "makwanpur"]}
+    birgunj:         {region: terai,  keywords: ["birgunj", "birganj", "parsa"]}
+    janakpur:        {region: terai,  keywords: ["janakpur", "janaki"]}
+    biratnagar:      {region: terai,  keywords: ["biratnagar", "morang"]}
+    dhangadhi:       {region: terai,  keywords: ["dhangadhi", "dhangadhdi", "kailali"]}
+    dang:            {region: terai,  keywords: ["dang", "lamahi", "bhaluwang", "ghorahi"]}
+    nepalgunj:       {region: terai,  keywords: ["nepalgunj", "nepalganj", "banke"]}
+    itahari:         {region: terai,  keywords: ["itahari", "dharan", "sunsari"]}
+
   # Hand-downloaded station CSVs live here, with columns
   # station_id,lat,lon,hour_utc,pm25[,station_type] (3).
   extra_aq_dir: "data/raw/extra_aq"
