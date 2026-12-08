@@ -13,7 +13,11 @@ MANIFEST_PATH = Path("data/manifest.csv")
 
 COLUMNS: list[str] = [
     "id",             # unique photo id: "<dataset>_<sha256[:12]>"
-    "path",           # path relative to the repo root, inside data/raw/
+    "path",           # path relative to the repo root. Usually data/raw/; for "own"
+                      # photos it is the 1024 px JPEG under data/interim/photos/own/,
+                      # because the 50-70 MB ProRAW originals stay in Drive (D36).
+                      # The side-car data/interim/own_photo_meta.csv records the
+                      # original filename, format and size so it can be found again.
     "taken_at_utc",   # ISO 8601 with Z, e.g. 2026-12-01T05:30:00Z
     "tz_assumed",     # "true" if the source had no timezone and we assumed one
     "site",           # city or place, lowercase: imadol, kathmandu, pokhara, ...

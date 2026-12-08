@@ -172,9 +172,12 @@ def test_every_photo_produces_exactly_one_row(tmp_path):
         "2026-12-01T05:30:00Z", "2026-12-01T20:00:00Z"]
 
 
-def test_the_repo_config_loads_and_has_imadol_only():
+def test_the_repo_config_loads_with_the_sites_we_actually_hold_photos_for():
     config = load_config(Path("configs/label_station.yaml"))
-    assert list(config["sites"]) == ["imadol"]
+    # Imadol is the main site; "other" is one logged session on 2026-11-21 whose real
+    # place name is still unknown (D36). Dhulikhel stays absent (D17).
+    assert list(config["sites"]) == ["imadol", "other"]
+    assert "dhulikhel" not in config["sites"]
     assert config["matching"]["max_distance_km"] == 5.0
     assert list(config["tiers"]) == ["A", "B", "C", "L"]
     # No station has been verified as official yet, so nothing can beat tier L.

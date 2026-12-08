@@ -22,6 +22,16 @@ sites:
     longitude: 85.34028
     note: "Imadol, Lalitpur. From a GPS reading at the site, 2026-12-06."
 
+  other:
+    # A single session on 2026-11-21, logged with site "other". Coordinates are the
+    # photo's own EXIF GPS, about 4.6 km from Imadol and still inside the Kathmandu
+    # Valley bbox. The name is a placeholder: "other" cannot be reported as a location
+    # in the paper and is useless for leave-one-city-out, so it must be renamed once
+    # the actual place is known (log.md D36).
+    latitude: 27.62522
+    longitude: 85.35921
+    note: "Placeholder name. From the photo's own EXIF GPS, 2026-11-21. Rename me."
+
 # Dhulikhel is deliberately absent: no photos were ever collected there (log.md D17).
 
 matching:
