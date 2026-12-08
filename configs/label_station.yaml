@@ -34,6 +34,24 @@ sites:
 
 # Dhulikhel is deliberately absent: no photos were ever collected there (log.md D17).
 
+# Sun-elevation strata for OUR OWN handheld photos (log.md D37, adopted 2026-12-08).
+#
+# Mapillary keeps the plan's single 5 deg cutoff (7.1.1) and is not affected by this.
+# That rule exists for dashcam footage, where a low sun means windscreen glare,
+# oncoming headlights and auto-exposure thrashing. A deliberate rooftop skyline frame
+# is a different object, and applying one threshold to both confused "the sun was low"
+# with "the image is unusable" - it was deleting the only clear-visibility session we
+# own, whose best frame sits at 4.71 deg with the Himalaya sharp on the horizon.
+#
+# The real risk below 5 deg is CONFOUNDING, not unusability: the scene is lit by
+# diffuse skylight, colour casts swing orange then blue, and auto-exposure lifts the
+# frame. A model could learn "orange sky = evening = typical evening PM2.5" instead of
+# learning haze. So these photos are stratified and reported separately, never dropped
+# and never silently mixed in.
+own_photo_strata:
+  daylight_min_deg: 5.0   # >= this is the headline set
+  include_min_deg: 0.0    # below this the sun has set: kept, flagged, reported apart
+
 matching:
   # A photo is matched to the single nearest station with a reading within this many
   # minutes. The station log arrives every 30 min, so a 60-minute window matches the

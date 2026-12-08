@@ -38,7 +38,8 @@ import yaml
 
 from src.ingest.manifest import COLUMNS, MANIFEST_PATH, VIEW_TYPES, validate_row
 from src.nepal_time import local_date, naive_local_to_utc
-from src.solar import solar_azimuth_deg, solar_elevation_deg, sun_relative_position
+from src.solar import (solar_azimuth_deg, solar_elevation_deg,
+                       sun_relative_position, sun_stratum)
 
 #: Where the 1024 px JPEG derivatives live. Not data/raw/: they are not what the
 #: camera produced, and calling a derivative "raw" would be a lie the schema keeps.
@@ -65,7 +66,7 @@ SIDECAR_COLUMNS: list[str] = [
     "latitude", "longitude", "altitude_m",
     "compass_heading_deg", "direction_label",
     "sun_position_logged", "solar_azimuth_deg", "solar_elevation_deg",
-    "sun_relative_computed", "above_5deg",
+    "sun_relative_computed", "sun_stratum",
     "sky_condition", "visibility_level", "farthest_landmark", "session_notes",
     "camera", "focal_length_mm", "iso", "exposure_s", "f_number",
 ]
@@ -234,7 +235,8 @@ def render_derivative(source: Path, target: Path, max_edge: int = MAX_EDGE_PX) -
 
 def build_records(photos: list[Path], sessions: dict[str, dict[str, str]],
                   fallback_site: str, view_type: str, known: set[str],
-                  sites: dict) -> tuple[list[dict], list[dict], list[str]]:
+                  sites: dict, strata: dict | None = None
+                  ) -> tuple[list[dict], list[dict], list[str]]:
     """Read each photo and build its manifest row and side-car row."""
     staged, skipped = [], []
     for path in photos:
@@ -318,7 +320,12 @@ def build_records(photos: list[Path], sessions: dict[str, dict[str, str]],
             "solar_azimuth_deg": number_or_blank(azimuth, 1),
             "solar_elevation_deg": number_or_blank(elevation, 2),
             "sun_relative_computed": relative or "",
-            "above_5deg": "" if elevation is None else ("true" if elevation >= 5.0 else "false"),
+            # Derived from the elevation above, which is the measurement of record.
+            # Changing the thresholds is a filter, never a rewrite (D37).
+            "sun_stratum": "" if elevation is None else sun_stratum(
+                elevation,
+                (strata or {}).get("daylight_min_deg", 5.0),
+                (strata or {}).get("include_min_deg", 0.0)),
             "sky_condition": (logged.get("sky_condition") or "").strip(),
             "visibility_level": (logged.get("visibility_level") or "").strip(),
             "farthest_landmark": (logged.get("farthest_landmark") or "").strip(),
@@ -376,8 +383,9 @@ def main() -> int:
         return 0
 
     known = load_known_hashes(args.manifest)
+    strata = config.get("own_photo_strata") or {}
     rows, sidecar, skipped = build_records(
-        photos, sessions, args.site, args.view_type, known, sites)
+        photos, sessions, args.site, args.view_type, known, sites, strata)
     for note in skipped:
         print(f"  skipped {note}")
     if not rows:
@@ -387,17 +395,22 @@ def main() -> int:
     groups = {row["sequence"] for row in rows}
     assumed = sum(1 for row in rows if row["tz_assumed"] == "true")
     unlogged = sum(1 for row in sidecar if row["session_id"].startswith("own-"))
-    low_sun = [row for row in sidecar if row["above_5deg"] == "false"]
+    by_stratum: dict[str, list[dict]] = {}
+    for meta in sidecar:
+        by_stratum.setdefault(meta["sun_stratum"], []).append(meta)
     print(f"\n{len(rows)} new photo(s) in {len(groups)} session(s)")
     print(f"  {min(r['taken_at_utc'] for r in rows)} .. {max(r['taken_at_utc'] for r in rows)}")
     if assumed:
         print(f"  {assumed} had NO EXIF timezone; read as Nepal time (tz_assumed=true)")
     if unlogged:
         print(f"  {unlogged} had no capture-log entry; session inferred from time gaps")
-    if low_sun:
-        print(f"  {len(low_sun)} with the sun BELOW 5 deg - excluded by plan 7.1.1:")
-        for row in low_sun:
-            print(f"      {row['original_filename']}  elevation {row['solar_elevation_deg']} deg")
+    for name, label in (("daylight", "daylight, the headline set"),
+                        ("low_sun", "low sun, reported separately"),
+                        ("twilight", "twilight, kept and flagged, never mixed in")):
+        group = by_stratum.get(name, [])
+        if group:
+            groups_here = len({row["session_id"] for row in group})
+            print(f"  {len(group):>2} {name:<9} ({groups_here} session(s)) - {label}")
 
     problems = [f"{row['id']}: {p}" for row in rows for p in validate_row(row)]
     if problems:

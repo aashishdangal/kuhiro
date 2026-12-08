@@ -64,3 +64,30 @@ def test_longitude_shifts_solar_noon():
     east = solar_elevation_deg(utc("2026-06-21T06:00:00"), 27.7, 88.0)
     west = solar_elevation_deg(utc("2026-06-21T06:00:00"), 27.7, 80.0)
     assert east > west
+
+
+# --- illumination strata for our own photos (log.md D37) --------------------------
+
+def test_the_three_strata_split_at_five_and_zero_degrees():
+    from src.solar import sun_stratum
+    assert sun_stratum(47.4) == "daylight"
+    assert sun_stratum(5.0) == "daylight"      # boundary is inclusive
+    assert sun_stratum(4.71) == "low_sun"      # the clear-Himalaya frame, kept
+    assert sun_stratum(0.0) == "low_sun"       # boundary is inclusive
+    assert sun_stratum(-1.45) == "twilight"
+    assert sun_stratum(-2.80) == "twilight"
+
+
+def test_strata_thresholds_can_be_overridden_from_config():
+    from src.solar import sun_stratum
+    assert sun_stratum(4.71, daylight_min_deg=4.0) == "daylight"
+    assert sun_stratum(-1.0, include_min_deg=-5.0) == "low_sun"
+
+
+def test_the_repo_config_carries_the_adopted_thresholds():
+    import yaml
+    from pathlib import Path
+    config = yaml.safe_load(Path("configs/label_station.yaml").read_text())
+    strata = config["own_photo_strata"]
+    assert strata["daylight_min_deg"] == 5.0
+    assert strata["include_min_deg"] == 0.0

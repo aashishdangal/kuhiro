@@ -62,13 +62,18 @@ footer { margin-top: 2.5rem; color: #8b98a5; font-size: .84rem; max-width: 70ch;
 """
 
 
-def band(elevation: float) -> tuple[str, str, str, str]:
-    """(css class, tag class, tag text, elevation colour) for one sun elevation."""
-    if elevation >= 5.0:
-        return "", "keep", "usable", "ok"
-    if elevation >= 0.0:
-        return "twilight", "dusk", "low sun", "near"
-    return "excluded", "drop", "after sunset", "bad"
+#: How each stratum is drawn. Keys are src.solar.sun_stratum's return values, so the
+#: page follows the adopted rule (D37) rather than restating a threshold of its own.
+BANDS = {
+    "daylight": ("", "keep", "daylight", "ok"),
+    "low_sun": ("twilight", "dusk", "low sun", "near"),
+    "twilight": ("excluded", "drop", "twilight", "bad"),
+}
+
+
+def band(stratum: str) -> tuple[str, str, str, str]:
+    """(figure class, tag class, tag text, elevation colour) for one stratum."""
+    return BANDS.get(stratum, ("", "keep", stratum or "unknown", "ok"))
 
 
 def build(sidecar: Path, output: Path) -> int:
@@ -76,11 +81,11 @@ def build(sidecar: Path, output: Path) -> int:
     rows.sort(key=lambda r: float(r["solar_elevation_deg"] or 0))
     repo = output.resolve().parent
 
-    counts = {"usable": 0, "low sun": 0, "after sunset": 0}
+    counts = {"daylight": 0, "low sun": 0, "twilight": 0}
     cards = []
     for row in rows:
         elevation = float(row["solar_elevation_deg"] or 0)
-        figure_class, tag_class, tag_text, elev_class = band(elevation)
+        figure_class, tag_class, tag_text, elev_class = band(row["sun_stratum"])
         counts[tag_text] += 1
         # Relative path so the page works wherever the repo sits.
         import os
@@ -122,24 +127,24 @@ def build(sidecar: Path, output: Path) -> int:
 </head>
 <body>
 <h1>Own photos: {len(rows)} frames, ordered by sun elevation</h1>
-<p class="lede">Lowest sun first, so the exclusion boundary is something you can see
-rather than a number you have to trust. Judge whether each frame is actually unusable
-before any threshold decides it for you.</p>
+<p class="lede">Lowest sun first. All three strata are kept (log.md D37); the bands
+say how each is reported, not whether it survives. Nothing here is discarded.</p>
 <div class="legend">
   <span><span class="swatch" style="background:#5fcf80"></span>
-        <b>{counts['usable']}</b> usable &mdash; sun at or above 5&deg;</span>
+        <b>{counts['daylight']}</b> daylight &mdash; sun at or above 5&deg;, the headline set</span>
   <span><span class="swatch" style="background:#e3b341"></span>
-        <b>{counts['low sun']}</b> low sun &mdash; 0&deg; to 5&deg;, below the plan's cutoff</span>
+        <b>{counts['low sun']}</b> low sun &mdash; 0&deg; to 5&deg;, included and reported separately</span>
   <span><span class="swatch" style="background:#f0795a"></span>
-        <b>{counts['after sunset']}</b> after sunset &mdash; sun below the horizon</span>
+        <b>{counts['twilight']}</b> twilight &mdash; sun below the horizon, kept and flagged</span>
 </div>
 <div class="grid">{"".join(cards)}
 </div>
 <footer>
-Local file: the images stay on this machine and are not uploaded. The 5&deg; cutoff
-comes from the Mapillary plan (&sect;7.1.1), where low sun means windscreen glare and
-auto-exposure chaos in dashcam footage. A deliberate rooftop skyline frame is a
-different thing, which is what this page is for deciding.
+Local file: the images stay on this machine and are not uploaded. Mapillary keeps the
+plan's single 5&deg; cutoff (&sect;7.1.1), where low sun means windscreen glare and
+auto-exposure chaos in dashcam footage. Our own rooftop frames are stratified instead:
+below 5&deg; the risk is confounding, not unusability, so those photos are reported
+apart rather than discarded.
 </footer>
 </body>
 </html>

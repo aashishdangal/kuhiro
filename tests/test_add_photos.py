@@ -182,17 +182,18 @@ def test_gps_and_solar_geometry_are_recorded(tmp_path):
     # Mid-afternoon in December: sun to the south-west and well above the horizon.
     assert 200 < float(meta["solar_azimuth_deg"]) < 260
     assert float(meta["solar_elevation_deg"]) > 5
-    assert meta["above_5deg"] == "true"
+    assert meta["sun_stratum"] == "daylight"
     assert meta["sun_relative_computed"] in {"in front", "side", "behind me"}
 
 
-def test_a_photo_shot_near_sunset_is_flagged_below_five_degrees(tmp_path):
+def test_a_photo_shot_near_sunset_is_stratified_not_dropped(tmp_path):
     photos = tmp_path / "photos"
     _make_jpeg(photos / "late.jpg", when="2026:12:05 16:59:45")
     _, sidecar, _ = build_records(find_photos(photos), {}, "imadol",
                                   "skyline", set(), SITES)
     assert float(sidecar[0]["solar_elevation_deg"]) < 5
-    assert sidecar[0]["above_5deg"] == "false"
+    # Kept, and labelled by illumination regime rather than discarded (D37).
+    assert sidecar[0]["sun_stratum"] == "low_sun"
 
 
 def test_identical_images_are_ingested_once(tmp_path):

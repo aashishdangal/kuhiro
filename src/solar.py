@@ -153,3 +153,33 @@ def sun_relative_position(camera_bearing: float, sun_azimuth: float) -> str:
 def is_daylight(moment: datetime, latitude: float, longitude: float, min_elevation_deg: float = 5.0) -> bool:
     """True if the sun is high enough for the photo to be usable (plan 7.1.1)."""
     return solar_elevation_deg(moment, latitude, longitude) >= min_elevation_deg
+
+
+#: Default sun-elevation strata for our own handheld photos (log.md D37). The real
+#: values come from configs/label_station.yaml; these mirror it so the function is
+#: usable without a config in hand.
+DAYLIGHT_MIN_DEG = 5.0
+INCLUDE_MIN_DEG = 0.0
+
+
+def sun_stratum(elevation_deg: float,
+                daylight_min_deg: float = DAYLIGHT_MIN_DEG,
+                include_min_deg: float = INCLUDE_MIN_DEG) -> str:
+    """Classify a photo by how high the sun stood: the illumination regime.
+
+    Returns "daylight", "low_sun" or "twilight". This is DERIVED, never stored as
+    the source of truth: the side-car keeps `solar_elevation_deg`, the measurement,
+    so a change of threshold is a filter at dataset-build time and never a rewrite
+    of recorded data.
+
+    Why three bands rather than one cutoff (D37): below about 5 degrees the scene is
+    lit mostly by diffuse skylight, colour casts swing, and auto-exposure lifts the
+    whole frame, so saturation- and contrast-based haze features change character.
+    The danger is a model learning "orange sky means evening" instead of learning
+    haze - which is an argument for reporting these apart, not for discarding them.
+    """
+    if elevation_deg >= daylight_min_deg:
+        return "daylight"
+    if elevation_deg >= include_min_deg:
+        return "low_sun"
+    return "twilight"
