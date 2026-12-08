@@ -1,0 +1,222 @@
+==============================================================================
+MAPILLARY + STATION PM2.5 COVERAGE REPORT
+generated 2026-12-08 19:21 UTC
+plan: docs/data_collection.md 6   decisions: log.md D22, D23
+==============================================================================
+
+NO IMAGES HAVE BEEN DOWNLOADED. Read this first (plan 12.2 rule 1).
+
+1. PHOTOS AFTER EACH FILTER
+------------------------------------------------------------------------------
+  metadata fetched                                             230074
+  minus 360 panoramas (7.1.2)                                  211460  (-18614)
+  minus sun below 5.0 deg (7.1.1)                              144211  (-67249)
+  minus no station label (7.1.3)                                41335  (-102876)
+  minus closer than 25.0 m in sequence (7.2)                     9541  (-31794)
+  minus over 30 per label group (7.2)                            5710  (-3831)
+
+2. INDEPENDENT LABELS  (label_group = sequence + hour)
+------------------------------------------------------------------------------
+  This, not the photo count, is the sample size (plan 6.6).
+  photos surviving              5710
+  INDEPENDENT LABELS             482
+  distinct local dates            95
+  distinct sequences             461
+  photos per label (mean)       11.8
+
+3. INDEPENDENT LABELS BY CITY
+----------------  ------  ------
+city              labels  photos
+----------------  ------  ------
+kathmandu_valley  474     5535  
+dhangadhi         4       77    
+biratnagar        3       68    
+pokhara           1       30    
+----------------  ------  ------
+
+4. INDEPENDENT LABELS BY REGION
+------  ------  ------
+region  labels  photos
+------  ------  ------
+valley  474     5535  
+terai   7       145   
+hills   1       30    
+------  ------  ------
+
+5. KATHMANDU VALLEY SUBSET
+------------------------------------------------------------------------------
+  independent labels in the valley        474   (98% of all)
+
+6. LABELS BY SEASON  (winter high-PM and monsoon low-PM both needed)
+------------  ------  ------
+season        labels  photos
+------------  ------  ------
+monsoon       211     2589  
+post-monsoon  192     2363  
+pre-monsoon   72      679   
+winter        7       79    
+------------  ------  ------
+
+7. LABELS BY MONTH
+-------  ------
+month    labels
+-------  ------
+2017-05  24    
+2017-06  3     
+2017-09  53    
+2017-10  14    
+2017-11  112   
+2018-03  8     
+2018-09  6     
+2018-10  1     
+2019-02  1     
+2019-03  1     
+2019-06  20    
+2019-07  3     
+2019-09  1     
+2021-03  1     
+2021-04  2     
+2021-11  5     
+2022-03  18    
+2022-04  1     
+2022-05  8     
+2022-06  7     
+2022-07  7     
+2022-08  50    
+2022-09  19    
+2022-10  7     
+2022-11  5     
+2022-12  1     
+2023-06  1     
+2023-07  9     
+2024-06  1     
+2024-07  12    
+2024-10  7     
+2024-11  11    
+2024-12  4     
+2025-02  1     
+2025-03  3     
+2025-11  13    
+2026-03  2     
+2026-04  3     
+2026-05  1     
+2026-07  10    
+2026-08  5     
+2026-09  4     
+2026-10  15    
+2026-11  2     
+-------  ------
+
+8. LABELS BY YEAR
+----  ------
+year  labels
+----  ------
+2017  206   
+2018  15    
+2019  26    
+2021  8     
+2022  123   
+2023  10    
+2024  35    
+2025  17    
+2026  42    
+----  ------
+
+9. LABELS BY QUALITY TIER  (log.md D23)
+----  ------
+tier  labels
+----  ------
+A     85    
+B     313   
+C     51    
+L     54    
+----  ------
+
+10. STATION DISTANCE
+------------------------------------------------------------------------------
+  median                     3.25 km
+  90th percentile            4.71 km
+  photos within 2 km         1415  (25%)
+
+11. PM2.5 DISTRIBUTION BY REGION  (ug/m3)
+------------------------------------------------------------------------------
+  THE RISK THIS REPORT EXISTS FOR: people map on pleasant days, so the
+  labels can be truncated at the top of the scale while the stations saw
+  far worse. Compare these against the station history in section 13.
+
+
+------  ------  ----  ----  ------  ----  ----  -----
+region  labels  min   p25   median  p75   p95   max  
+------  ------  ----  ----  ------  ----  ----  -----
+valley  474     2.5   14.4  29.0    46.6  91.0  985.0
+terai   7       7.5   12.3  20.6    65.2  80.7  80.7 
+hills   1       32.9  32.9  32.9    32.9  32.9  32.9 
+------  ------  ----  ----  ------  ----  ----  -----
+
+12. CLEAR-DAY BIAS CHECK
+------------------------------------------------------------------------------
+  threshold set in the config BEFORE seeing the data: at least 50 labels at or above 100 ug/m3
+  labels at or above 100 ug/m3            23
+  share of labels above it             4.8%
+
+  >>> FAILED. The dataset cannot support a regression claim across the
+      full range. Options, in order (log.md D31): weight the sampler
+      toward high-PM groups; report metrics only over the range that is
+      covered and say so; get fixed-webcam data, which captures bad days
+      too; or reframe as classification. Do not quietly train and report
+      a headline MAE.
+
+13. STATION HISTORY, FOR COMPARISON
+------------------------------------------------------------------------------
+  Hours of data per station, independent of whether any photo matched it.
+  A station with a long history but few photo labels is a camera problem,
+  not a station problem.
+
+
+--------------------------------------  --------  ------  -----  ----------  ----------
+station                                 type      region  hours  from        to        
+--------------------------------------  --------  ------  -----  ----------  ----------
+Embassy Kathmandu                       official  valley  57742  2017-03-02  2026-06-17
+Phora Durbar Kathman                    official  valley  47131  2017-03-02  2025-03-24
+Dabali, Handigaun                       lowcost   valley  16526  2024-05-16  2026-10-19
+Kathmandu Institute of Applied Science  lowcost   valley  11229  2025-05-01  2026-12-08
+Bharatpur Ward no 27 office Meghauli    lowcost   terai   9649   2025-09-18  2026-12-08
+ Shree Vindhyavasini Secondary School,  lowcost   hills   9428   2025-11-04  2026-12-08
+Chovar (SC - 07) - GD Labs              lowcost   valley  9382   2025-09-18  2026-12-07
+Golfutar (SC- 17) - GD Labs             lowcost   valley  9304   2025-10-13  2026-12-08
+Dhangadhi Sub-metropolitan Ward 8       lowcost   terai   9239   2025-10-12  2026-12-08
+Hetauda Udhyog Sang Office (CEN-SR-18)  lowcost   terai   9220   2025-09-21  2026-12-08
+ Dhangadhdi Sub-metropolitan City Offi  lowcost   terai   8965   2025-10-12  2026-12-08
+Sundarighat (SC-23) - GD Labs           lowcost   valley  8925   2025-10-14  2026-12-08
+Lagankhel (SC - 05) - GD Labs           lowcost   valley  8888   2025-10-02  2026-12-07
+Dhathutole, Handigaun                   lowcost   valley  8851   2023-07-15  2026-06-01
+Birendranagar Ward 12 Sahakari Chowk    lowcost   hills   8744   2025-10-26  2026-12-08
+Kritipur Ward 3 (SC-25) - GD Labs       lowcost   valley  8641   2025-10-14  2026-12-08
+Shantichowk (SC-11) - GD Labs           lowcost   valley  8470   2025-10-09  2026-12-08
+ Siddharthanagar Municipality City Off  lowcost   terai   8440   2025-10-15  2026-12-08
+ Bhaluwang, Dang                        lowcost   terai   8354   2025-10-14  2026-12-08
+ Siddharthanagar Municipality Ward no.  lowcost   terai   8178   2025-10-15  2026-12-08
+Tankeshwor (SC- 18) - GD Labs           lowcost   valley  8146   2025-10-13  2026-12-08
+Sunakothi (SC - 06) - GD Labs           lowcost   valley  8084   2025-09-18  2026-12-08
+Gaushala Chowk (SC-01) - GD Labs        lowcost   valley  7905   2025-09-18  2026-12-08
+Ranibari (SC-43)-GD Labs                lowcost   valley  7733   2025-11-25  2026-12-08
+Mahankal (SC-16) - GD Labs              lowcost   valley  7732   2025-10-13  2026-12-08
+--------------------------------------  --------  ------  -----  ----------  ----------
+
+14. SEQUENCES NEEDING MOUNT TAGGING  (plan 7.3)
+------------------------------------------------------------------------------
+  461 sequences need one hand-tagged frame each (windscreen /
+  outside / handheld). This is manual work and it gates the glass-free
+  subset, which is the paper's only honest answer to 'ordinary photo'.
+
+==============================================================================
+15. DATA STRATEGY  (plan 6, counted in independent labels)
+==============================================================================
+  PRETRAIN ON FOREIGN DATA, FINE-TUNE ON MAPILLARY (482 independent labels)
+
+  Before downloading anything, check:
+    - section 12 passed, or you have chosen one of its options
+    - winter AND monsoon both appear in section 6
+    - section 9 is not all tier L
+    - the cities in section 3 are enough for leave-one-city-out
+==============================================================================
