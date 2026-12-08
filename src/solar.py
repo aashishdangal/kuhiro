@@ -40,8 +40,14 @@ def julian_day(moment: datetime) -> float:
     )
 
 
-def solar_elevation_deg(moment: datetime, latitude: float, longitude: float) -> float:
-    """Sun elevation above the horizon in degrees. Negative means below it."""
+def _declination_and_hour_angle(moment: datetime, longitude: float) -> tuple[float, float]:
+    """Sun declination and local hour angle, both in degrees.
+
+    Declination is how far north or south of the equator the sun stands (about
+    -23.4 to +23.4 over a year). The hour angle is how far the sun is from local
+    solar noon, 15 degrees per hour, negative in the morning. Elevation and
+    azimuth are both derived from these two plus the latitude.
+    """
     jc = (julian_day(moment) - 2451545.0) / 36525.0        # centuries since J2000.0
 
     # Where the sun would be if the Earth's orbit were a perfect circle,
@@ -83,6 +89,12 @@ def solar_elevation_deg(moment: datetime, latitude: float, longitude: float) -> 
     true_solar_minutes = (minutes + eq_time + 4.0 * longitude) % 1440.0
     hour_angle = true_solar_minutes / 4.0 - 180.0   # 0 at local solar noon
 
+    return declination, hour_angle
+
+
+def solar_elevation_deg(moment: datetime, latitude: float, longitude: float) -> float:
+    """Sun elevation above the horizon in degrees. Negative means below it."""
+    declination, hour_angle = _declination_and_hour_angle(moment, longitude)
     lat_r, dec_r, ha_r = (
         math.radians(latitude), math.radians(declination), math.radians(hour_angle)
     )
@@ -92,6 +104,50 @@ def solar_elevation_deg(moment: datetime, latitude: float, longitude: float) -> 
     )
     cos_zenith = max(-1.0, min(1.0, cos_zenith))    # guard against float overshoot
     return 90.0 - math.degrees(math.acos(cos_zenith))
+
+
+def solar_azimuth_deg(moment: datetime, latitude: float, longitude: float) -> float:
+    """Compass bearing of the sun: degrees clockwise from true north.
+
+    0 is north, 90 east, 180 south, 270 west. In Nepal the midday sun sits to
+    the south, so the value runs roughly east in the morning, through south
+    around noon, to west in the evening.
+
+    Note this is TRUE north, while a phone's compass may report magnetic north
+    unless it corrects for declination (about +0.4 deg in Kathmandu - small
+    enough to ignore here).
+    """
+    declination, hour_angle = _declination_and_hour_angle(moment, longitude)
+    lat_r, dec_r, ha_r = (
+        math.radians(latitude), math.radians(declination), math.radians(hour_angle)
+    )
+    # atan2 form: no quadrant ambiguity, unlike the acos version, which needs a
+    # separate "is it afternoon?" correction and silently fails near the poles.
+    from_south = math.atan2(
+        math.sin(ha_r),
+        math.cos(ha_r) * math.sin(lat_r) - math.tan(dec_r) * math.cos(lat_r),
+    )
+    return (math.degrees(from_south) + 180.0) % 360.0
+
+
+def bearing_difference_deg(first: float, second: float) -> float:
+    """Smallest angle between two compass bearings, 0 to 180 degrees."""
+    return abs((first - second + 180.0) % 360.0 - 180.0)
+
+
+def sun_relative_position(camera_bearing: float, sun_azimuth: float) -> str:
+    """Where the sun is relative to where the camera points.
+
+    Matches the vocabulary used in the photo log: "in front" (shooting toward
+    the sun, so into glare), "behind me" (sun lighting the scene from behind the
+    photographer), or "side".
+    """
+    difference = bearing_difference_deg(camera_bearing, sun_azimuth)
+    if difference <= 45.0:
+        return "in front"
+    if difference >= 135.0:
+        return "behind me"
+    return "side"
 
 
 def is_daylight(moment: datetime, latitude: float, longitude: float, min_elevation_deg: float = 5.0) -> bool:
