@@ -37,7 +37,12 @@ import yaml
 
 from src.geo import Bbox, box_around, cell_key, cell_width_m, grid_cells, split_cell
 
-CELL_CACHE = Path("data/raw/mapillary/cells.jsonl")
+# The cache is versioned. v1 (cells.jsonl) was written while the credential was
+# the client secret instead of the access token, so every cell in it is recorded
+# as empty when the ground is not (log.md D28, D29). data/raw/ is append-only, so
+# that file stays exactly as the API answered - it is simply never read again.
+CELL_CACHE = Path("data/raw/mapillary/cells-v2.jsonl")
+SUPERSEDED_CACHES = [Path("data/raw/mapillary/cells.jsonl")]
 META_PATH = Path("data/interim/mapillary_meta.csv")
 STATIONS_PATH = Path("data/interim/stations.csv")
 DEFAULT_CONFIG = Path("configs/collect_nepal.yaml")
@@ -354,6 +359,12 @@ def main() -> int:
         print(f"  limited to {len(stations)} stations in {', '.join(sorted(wanted))}")
         if not stations:
             raise SystemExit("no station matched those cities - check stations.csv")
+
+    for superseded in SUPERSEDED_CACHES:
+        if superseded.exists() and superseded != args.cache:
+            stale, _ = load_cache(superseded)
+            print(f"  ignoring {superseded} ({len(stale)} cells): written with a "
+                  f"credential that returned empty results for every bbox (log.md D28)")
 
     cells = search_cells(stations, config["stations"]["radius_km"],
                          config["mapillary"]["grid_step_deg"])
