@@ -1,0 +1,95 @@
+# Data collection across Nepal: Mapillary photos + station PM2.5.
+# The plan this implements is docs/data_collection.md (log.md D22). Section
+# numbers below refer to it. Defaults come from its 2.
+#
+#   python -m src.label.fetch_aq        --config configs/collect_nepal.yaml
+#   python -m src.ingest.fetch_mapillary --config configs/collect_nepal.yaml
+#   python -m src.ingest.coverage        --config configs/collect_nepal.yaml
+
+area:
+  # Nepal, used ONLY to find stations. Photos are never searched country-wide:
+  # the search area is a 5 km box around each station (4).
+  nepal_bbox: [80.0, 26.3, 88.3, 30.5]
+  # The focus subset. Every report breaks this out separately.
+  kathmandu_valley_bbox: [85.20, 27.60, 85.45, 27.80]
+
+dates:
+  start: "2017-01-01"
+  end: ""            # empty means "today"
+
+stations:
+  # Maximum photo-to-station distance, and the radius searched around each
+  # station (7.1.3). Beyond this a photo has no defensible label.
+  radius_km: 5.0
+  # PM2.5 values outside this range are instrument faults, not air (3).
+  min_pm25: 0.0
+  max_pm25: 1000.0
+  # OpenAQ v3. The key is read from the OPENAQ_API_KEY environment variable and
+  # is never written to a file.
+  openaq_base: "https://api.openaq.org/v3"
+  # Nepal by ISO 3166-1 alpha-2 code. The numeric id OpenAQ uses internally is NOT
+  # documented anywhere, so it is looked up from /v3/countries at run time and
+  # printed, rather than guessed. Set openaq_country_id to pin it once you know it.
+  openaq_country_code: "NP"
+  openaq_country_id:              # empty = look it up from the code
+  requests_per_minute: 50         # the documented limit is ~60; stay under it
+  # A station counts as `official` only if its OpenAQ provider name contains one
+  # of these, case-insensitively. Everything else is `lowcost` (3, log.md D23),
+  # so an unrecognised provider can never earn tier A-C.
+  official_providers:
+    - "department of environment"
+    - "doenv"
+    - "pollution.gov.np"
+    - "airnow"
+    - "u.s. department of state"
+    - "us embassy"
+    - "us state department"
+    - "icimod"
+  # Hand-downloaded station CSVs live here, with columns
+  # station_id,lat,lon,hour_utc,pm25[,station_type] (3).
+  extra_aq_dir: "data/raw/extra_aq"
+
+mapillary:
+  graph_base: "https://graph.mapillary.com"
+  # Grid step for the first pass. 0.02 deg is about 2 km at this latitude.
+  grid_step_deg: 0.02
+  # The API truncates a bbox at this many results. A cell that comes back full
+  # was truncated, so it is split into four and retried (4).
+  page_limit: 2000
+  # Stop splitting at about this size; log a warning if a cell is still full.
+  min_cell_m: 150
+  fields:
+    - id
+    - captured_at
+    - computed_geometry
+    - geometry
+    - sequence
+    - is_pano
+    - computed_compass_angle
+    - make
+    - model
+    - width
+    - height
+
+exclusions:
+  # 7.1.1 Night or twilight. NOAA elevation, from UTC time and position.
+  min_sun_elevation_deg: 5.0
+  # 7.1.2 360 panoramas are out for now.
+  drop_panoramas: true
+
+thinning:
+  # 7.2 Keep one photo per this many metres along a sequence...
+  min_spacing_m: 25.0
+  # ...then cap each (sequence, hour) group, chosen evenly across it.
+  max_per_label_group: 30
+
+report:
+  # 6 "Deciding the data strategy from the report". Counted in independent
+  # label groups, never photos.
+  train_threshold: 1000
+  finetune_threshold: 300
+  # Clear-day bias is the risk the plan does not answer (log.md D22). These
+  # thresholds are set BEFORE the numbers are seen, deliberately: it is too
+  # easy to rationalise a disappointing figure afterwards.
+  high_pm25_ugm3: 100.0
+  min_high_pm25_groups: 50

@@ -1,0 +1,485 @@
+"""Fetch PM2.5 station data for Nepal: OpenAQ v3 hourly means + manual CSVs.
+
+Implements docs/data_collection.md section 3.
+
+Outputs (both in data/interim/, because they are cleaned, not raw):
+    data/interim/stations.csv   one row per station, with station_type
+    data/interim/aq_hourly.csv  one row per (station, hour), PM2.5 in ug/m3
+
+Raw API pages are NOT kept for every request (plan 12.9). What is kept is the
+station list as received, in data/raw/aqms/openaq/, so the station metadata we
+classified from can be audited later.
+
+The API key comes from the OPENAQ_API_KEY environment variable. It is never
+written to any output file.
+
+Usage:
+    export OPENAQ_API_KEY=...
+    python -m src.label.fetch_aq --config configs/collect_nepal.yaml
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Callable, Iterator
+
+import yaml
+
+from src.geo import in_bbox
+
+STATIONS_PATH = Path("data/interim/stations.csv")
+HOURLY_PATH = Path("data/interim/aq_hourly.csv")
+RAW_SNAPSHOT_DIR = Path("data/raw/aqms/openaq")
+DEFAULT_CONFIG = Path("configs/collect_nepal.yaml")
+
+STATION_COLUMNS = [
+    "station_id", "name", "latitude", "longitude", "station_type",
+    "provider", "city", "region", "source", "first_hour_utc", "last_hour_utc", "n_hours",
+]
+HOURLY_COLUMNS = ["station_id", "hour_utc", "pm25", "n_sensors", "source"]
+
+# Rough north-south bands. The valley box is handled separately by the caller.
+TERAI_MAX_LAT = 27.0        # below this, the southern plains
+HILLS_MAX_LAT = 29.0        # between: the hills; above: high mountains
+
+
+# --------------------------------------------------------------------------
+# Pure helpers (tested without any network)
+# --------------------------------------------------------------------------
+
+def classify_provider(provider: str, official_providers: list[str]) -> str:
+    """Return "official" or "lowcost" for a provider name (plan 3, log.md D23).
+
+    The default is "lowcost": a provider we do not recognise cannot earn a good
+    tier. Being wrong in that direction costs us tier letters, not correctness.
+    """
+    text = (provider or "").strip().lower()
+    if not text:
+        return "lowcost"
+    return "official" if any(key in text for key in official_providers) else "lowcost"
+
+
+def region_for(latitude: float, valley_bbox: tuple[float, float, float, float],
+               longitude: float) -> str:
+    """Coarse region label: valley, terai, hills or mountain (plan 3)."""
+    if in_bbox(latitude, longitude, valley_bbox):
+        return "valley"
+    if latitude < TERAI_MAX_LAT:
+        return "terai"
+    if latitude < HILLS_MAX_LAT:
+        return "hills"
+    return "mountain"
+
+
+def floor_to_hour(stamp: str) -> str:
+    """Round an ISO timestamp down to the hour, in UTC (plan 3 cleaning).
+
+    Accepts a trailing Z or an explicit offset. A value with no timezone is
+    rejected rather than guessed: guessing is how the UTC+05:45 bug gets in.
+    """
+    text = stamp.strip().replace("Z", "+00:00")
+    moment = datetime.fromisoformat(text)
+    if moment.tzinfo is None:
+        raise ValueError(f"timestamp has no timezone: {stamp!r}")
+    moment = moment.astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    return moment.strftime("%Y-%m-%dT%H:00:00Z")
+
+
+def usable_pm25(value: Any, min_pm25: float, max_pm25: float) -> float | None:
+    """Return the value as a float if it is a plausible PM2.5 reading, else None."""
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if number != number:                      # NaN compares unequal to itself
+        return None
+    if number < min_pm25 or number > max_pm25:
+        return None
+    return number
+
+
+def average_station_hours(rows: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """Collapse to one value per (station, hour), averaging several sensors.
+
+    A station with two PM2.5 sensors reports twice an hour; the plan says keep
+    one value and average (3). `n_sensors` records how many went into it, so a
+    single-sensor hour can be told apart from an averaged one later.
+    """
+    buckets: dict[tuple[str, str], list[float]] = {}
+    sources: dict[tuple[str, str], str] = {}
+    for row in rows:
+        key = (row["station_id"], row["hour_utc"])
+        buckets.setdefault(key, []).append(float(row["pm25"]))
+        sources[key] = row.get("source", "")
+    out: list[dict[str, str]] = []
+    for (station_id, hour), values in sorted(buckets.items()):
+        out.append({
+            "station_id": station_id,
+            "hour_utc": hour,
+            "pm25": f"{sum(values) / len(values):.2f}",
+            "n_sensors": str(len(values)),
+            "source": sources[(station_id, hour)],
+        })
+    return out
+
+
+def summarise_coverage(hourly: list[dict[str, str]]) -> dict[str, dict[str, str]]:
+    """Per-station first hour, last hour and count, for the station table.
+
+    The plan warns that stations outside Kathmandu have gaps and short
+    histories, and asks for hours of data per station (3).
+    """
+    seen: dict[str, list[str]] = {}
+    for row in hourly:
+        seen.setdefault(row["station_id"], []).append(row["hour_utc"])
+    return {
+        station_id: {
+            "first_hour_utc": min(hours),
+            "last_hour_utc": max(hours),
+            "n_hours": str(len(hours)),
+        }
+        for station_id, hours in seen.items()
+    }
+
+
+def month_starts(start: datetime, end: datetime) -> Iterator[tuple[datetime, datetime]]:
+    """Yield (from, to) pairs one month long, to keep each request small."""
+    cursor = start.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    while cursor < end:
+        nxt = (cursor + timedelta(days=32)).replace(day=1)
+        yield max(cursor, start), min(nxt, end)
+        cursor = nxt
+
+
+# --------------------------------------------------------------------------
+# Manual CSVs
+# --------------------------------------------------------------------------
+
+def read_extra_csvs(directory: Path, min_pm25: float, max_pm25: float
+                    ) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    """Read hand-downloaded station CSVs (plan 3).
+
+    Expected columns: station_id, lat, lon, hour_utc, pm25, and optionally
+    station_type. Returns (station rows, hourly rows). Missing directory is not
+    an error: manual data is optional.
+    """
+    stations: dict[str, dict[str, str]] = {}
+    hourly: list[dict[str, str]] = []
+    if not directory.exists():
+        return [], []
+    for path in sorted(directory.glob("*.csv")):
+        with path.open(newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                station_id = (row.get("station_id") or "").strip()
+                value = usable_pm25(row.get("pm25"), min_pm25, max_pm25)
+                if not station_id or value is None:
+                    continue
+                stations.setdefault(station_id, {
+                    "station_id": station_id,
+                    "name": (row.get("name") or station_id).strip(),
+                    "latitude": (row.get("lat") or "").strip(),
+                    "longitude": (row.get("lon") or "").strip(),
+                    "station_type": (row.get("station_type") or "lowcost").strip(),
+                    "provider": f"manual:{path.name}",
+                    "city": (row.get("city") or "").strip(),
+                    "region": "",
+                    "source": "manual_csv",
+                })
+                hourly.append({
+                    "station_id": station_id,
+                    "hour_utc": floor_to_hour(row["hour_utc"]),
+                    "pm25": f"{value:.2f}",
+                    "source": "manual_csv",
+                })
+    return list(stations.values()), hourly
+
+
+# --------------------------------------------------------------------------
+# OpenAQ
+# --------------------------------------------------------------------------
+
+class RateLimiter:
+    """Sleep just enough to stay under a requests-per-minute budget."""
+
+    def __init__(self, per_minute: int, sleep: Callable[[float], None] = time.sleep) -> None:
+        self.interval = 60.0 / max(per_minute, 1)
+        self._sleep = sleep
+        self._last = 0.0
+
+    def wait(self) -> None:
+        now = time.monotonic()
+        gap = self.interval - (now - self._last)
+        if gap > 0:
+            self._sleep(gap)
+        self._last = time.monotonic()
+
+
+def _get_json(url: str, params: dict, headers: dict, limiter: RateLimiter,
+              attempts: int = 5) -> dict:
+    """GET with rate limiting and retries on 429 or a transient failure."""
+    import requests                      # imported here so tests need no network stack
+
+    for attempt in range(attempts):
+        limiter.wait()
+        response = requests.get(url, params=params, headers=headers, timeout=60)
+        if response.status_code == 429:
+            wait = float(response.headers.get("Retry-After", 2 ** attempt))
+            print(f"    rate limited, waiting {wait:.0f}s")
+            time.sleep(wait)
+            continue
+        if response.status_code >= 500:
+            time.sleep(2 ** attempt)
+            continue
+        response.raise_for_status()
+        return response.json()
+    raise RuntimeError(f"giving up on {url} after {attempts} attempts")
+
+
+def find_country_id(countries: list[dict], code: str) -> int | None:
+    """Find OpenAQ's internal country id from an ISO 3166-1 alpha-2 code.
+
+    OpenAQ's numeric ids are not published, and they are not stable enough to
+    hardcode confidently, so the code ("NP") is the thing we keep in the config
+    and the id is looked up.
+    """
+    wanted = (code or "").strip().upper()
+    for country in countries:
+        if str(country.get("code", "")).strip().upper() == wanted:
+            return int(country["id"])
+    return None
+
+
+def resolve_country_id(config: dict, limiter: RateLimiter) -> int:
+    """Return the configured country id, looking it up from the code if needed."""
+    settings = config["stations"]
+    pinned = settings.get("openaq_country_id")
+    if pinned:
+        return int(pinned)
+    code = settings.get("openaq_country_code", "NP")
+    payload = _get_json(f"{settings['openaq_base']}/countries",
+                        {"limit": 1000}, {"X-API-Key": _api_key()}, limiter)
+    countries = payload.get("results", [])
+    country_id = find_country_id(countries, code)
+    if country_id is None:
+        raise SystemExit(
+            f"OpenAQ has no country with code {code!r} ({len(countries)} countries "
+            "listed). Check the code, or pin openaq_country_id in the config."
+        )
+    print(f"  resolved country {code} -> openaq_country_id {country_id} "
+          f"(pin it in the config to skip this lookup)")
+    return country_id
+
+
+def fetch_locations(config: dict, limiter: RateLimiter) -> list[dict]:
+    """All Nepali locations with a PM2.5 sensor, paginated (plan 3)."""
+    settings = config["stations"]
+    headers = {"X-API-Key": _api_key()}
+    country_id = resolve_country_id(config, limiter)
+    results: list[dict] = []
+    page = 1
+    while True:
+        payload = _get_json(
+            f"{settings['openaq_base']}/locations",
+            {"countries_id": country_id, "limit": 1000, "page": page},
+            headers, limiter,
+        )
+        batch = payload.get("results", [])
+        results.extend(batch)
+        if len(batch) < 1000:
+            break
+        page += 1
+    RAW_SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%M%SZ")
+    snapshot = RAW_SNAPSHOT_DIR / f"locations_{stamp}.json"
+    snapshot.write_text(json.dumps(results, indent=1), encoding="utf-8")
+    print(f"  {len(results)} locations; station metadata snapshot -> {snapshot}")
+    return results
+
+
+def pm25_sensors(locations: list[dict]) -> list[dict[str, Any]]:
+    """Pull out the PM2.5 sensors, with their station's position and provider."""
+    out: list[dict[str, Any]] = []
+    for location in locations:
+        coords = location.get("coordinates") or {}
+        provider = (location.get("provider") or {}).get("name", "")
+        for sensor in location.get("sensors", []):
+            name = ((sensor.get("parameter") or {}).get("name") or "").lower()
+            if name != "pm25":
+                continue
+            out.append({
+                "sensor_id": sensor.get("id"),
+                "station_id": str(location.get("id")),
+                "name": location.get("name") or "",
+                "latitude": coords.get("latitude"),
+                "longitude": coords.get("longitude"),
+                "provider": provider,
+                "city": location.get("locality") or "",
+            })
+    return out
+
+
+def fetch_sensor_hours(sensor_id: int, start: datetime, end: datetime,
+                       config: dict, limiter: RateLimiter) -> list[dict]:
+    """Hourly means for one sensor over a window, paginated (plan 3)."""
+    settings = config["stations"]
+    headers = {"X-API-Key": _api_key()}
+    rows: list[dict] = []
+    for window_start, window_end in month_starts(start, end):
+        page = 1
+        while True:
+            payload = _get_json(
+                f"{settings['openaq_base']}/sensors/{sensor_id}/hours",
+                {
+                    "datetime_from": window_start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "datetime_to": window_end.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "limit": 1000,
+                    "page": page,
+                },
+                headers, limiter,
+            )
+            batch = payload.get("results", [])
+            rows.extend(batch)
+            if len(batch) < 1000:
+                break
+            page += 1
+    return rows
+
+
+def _api_key() -> str:
+    key = os.environ.get("OPENAQ_API_KEY", "").strip()
+    if not key:
+        raise SystemExit(
+            "OPENAQ_API_KEY is not set. Put it in .env and export it; it is never "
+            "written to a file by this script."
+        )
+    return key
+
+
+def _reading_hour(row: dict) -> str | None:
+    """Pull the UTC hour out of an OpenAQ hours row, whatever shape it has."""
+    period = row.get("period") or {}
+    for block in (period.get("datetimeFrom"), row.get("datetime")):
+        if isinstance(block, dict):
+            for key in ("utc", "datetime"):
+                if block.get(key):
+                    return floor_to_hour(block[key])
+        elif isinstance(block, str) and block:
+            return floor_to_hour(block)
+    return None
+
+
+# --------------------------------------------------------------------------
+# Orchestration
+# --------------------------------------------------------------------------
+
+def write_csv(path: Path, columns: list[str], rows: list[dict[str, str]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({c: row.get(c, "") for c in columns})
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--stations-out", type=Path, default=STATIONS_PATH)
+    parser.add_argument("--hourly-out", type=Path, default=HOURLY_PATH)
+    parser.add_argument("--skip-openaq", action="store_true",
+                        help="use only the manual CSVs (no network, no API key)")
+    args = parser.parse_args()
+
+    config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    settings = config["stations"]
+    valley = tuple(config["area"]["kathmandu_valley_bbox"])
+    min_pm25, max_pm25 = settings["min_pm25"], settings["max_pm25"]
+    start = datetime.fromisoformat(config["dates"]["start"]).replace(tzinfo=timezone.utc)
+    end_text = config["dates"]["end"]
+    end = (datetime.fromisoformat(end_text).replace(tzinfo=timezone.utc)
+           if end_text else datetime.now(timezone.utc))
+
+    stations: list[dict[str, str]] = []
+    hourly: list[dict[str, str]] = []
+
+    if not args.skip_openaq:
+        limiter = RateLimiter(settings["requests_per_minute"])
+        print("Fetching OpenAQ locations...")
+        sensors = pm25_sensors(fetch_locations(config, limiter))
+        print(f"  {len(sensors)} PM2.5 sensors")
+        by_station: dict[str, dict[str, Any]] = {}
+        for sensor in sensors:
+            by_station.setdefault(sensor["station_id"], sensor)
+        for n, sensor in enumerate(sensors, start=1):
+            print(f"  [{n}/{len(sensors)}] sensor {sensor['sensor_id']} "
+                  f"({sensor['name'][:40]})")
+            for row in fetch_sensor_hours(sensor["sensor_id"], start, end, config, limiter):
+                hour = _reading_hour(row)
+                value = usable_pm25(row.get("value"), min_pm25, max_pm25)
+                if hour is None or value is None:
+                    continue
+                hourly.append({
+                    "station_id": sensor["station_id"],
+                    "hour_utc": hour,
+                    "pm25": f"{value:.2f}",
+                    "source": "openaq",
+                })
+        for station_id, sensor in by_station.items():
+            latitude, longitude = sensor["latitude"], sensor["longitude"]
+            stations.append({
+                "station_id": station_id,
+                "name": sensor["name"],
+                "latitude": "" if latitude is None else f"{latitude:.6f}",
+                "longitude": "" if longitude is None else f"{longitude:.6f}",
+                "station_type": classify_provider(sensor["provider"],
+                                                  settings["official_providers"]),
+                "provider": sensor["provider"],
+                "city": sensor["city"],
+                "region": (region_for(latitude, valley, longitude)
+                           if latitude is not None and longitude is not None else ""),
+                "source": "openaq",
+            })
+
+    extra_stations, extra_hourly = read_extra_csvs(
+        Path(settings["extra_aq_dir"]), min_pm25, max_pm25)
+    if extra_stations:
+        print(f"Manual CSVs: {len(extra_stations)} stations, {len(extra_hourly)} readings")
+    for station in extra_stations:
+        try:
+            station["region"] = region_for(
+                float(station["latitude"]), valley, float(station["longitude"]))
+        except ValueError:
+            station["region"] = ""
+    stations += extra_stations
+    hourly += extra_hourly
+
+    hourly = average_station_hours(hourly)
+    coverage = summarise_coverage(hourly)
+    for station in stations:
+        station.update(coverage.get(station["station_id"],
+                                    {"first_hour_utc": "", "last_hour_utc": "", "n_hours": "0"}))
+
+    write_csv(args.stations_out, STATION_COLUMNS, stations)
+    write_csv(args.hourly_out, HOURLY_COLUMNS, hourly)
+
+    official = sum(1 for s in stations if s["station_type"] == "official")
+    print(f"\nWrote {args.stations_out}: {len(stations)} stations "
+          f"({official} official, {len(stations) - official} lowcost)")
+    print(f"Wrote {args.hourly_out}: {len(hourly)} station-hours")
+    if not official:
+        print("  WARNING: no official station recognised. Every label will be tier L "
+              "(log.md D23). Check the provider names in the station table.")
+    for station in sorted(stations, key=lambda s: -int(s["n_hours"]))[:10]:
+        print(f"    {station['n_hours']:>7} h  {station['station_type']:<8} "
+              f"{station['region']:<8} {station['name'][:45]}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
