@@ -510,7 +510,7 @@ def report(photos: list[dict], counts: Counter, config: dict,
     if n_high < settings["min_high_pm25_groups"]:
         add("")
         add("  >>> FAILED. The dataset cannot support a regression claim across the")
-        add("      full range. Options, in order (log.md D22): weight the sampler")
+        add("      full range. Options, in order (log.md D31): weight the sampler")
         add("      toward high-PM groups; report metrics only over the range that is")
         add("      covered and say so; get fixed-webcam data, which captures bad days")
         add("      too; or reframe as classification. Do not quietly train and report")
