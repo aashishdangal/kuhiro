@@ -36,6 +36,14 @@ stations:
   # short gaps, and a bad hour inside one escapes a narrow window. At 6 h the
   # count saturates - 8 h and 12 h drop nothing further.
   spike_gap_hours: 6
+  # Radius for the DoENV DAILY tier only (src/label/doenv_match.py, log.md D46).
+  # Plan 4's 5 km rule for HOURLY labels is unchanged. It is 10 km here because
+  # DoENV publishes no coordinates: each station was placed by name through
+  # OpenStreetMap and is good to a kilometre or two at best, so a 5 km ring
+  # around it claims a precision that does not exist. 10 km doubles the
+  # non-valley labels, 26 -> 53, and then saturates: 15 km adds none. Set it
+  # back to 5.0 to undo this, and the daily labels simply get scarcer.
+  doenv_radius_km: 10.0
   # OpenAQ v3. The key is read from the OPENAQ_API_KEY environment variable and
   # is never written to a file.
   openaq_base: "https://api.openaq.org/v3"
