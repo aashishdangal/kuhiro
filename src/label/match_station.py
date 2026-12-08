@@ -6,7 +6,7 @@ Output: data/processed/labels_station.csv
 
 One output row per *photo*, carrying the label and its full provenance: which
 station, how far away, how big the time gap was, which raw snapshot the
-reading came from, and which label_quality tier that earns (log.md D8). A
+reading came from, and which label_quality tier that earns (log.md D23). A
 photo that cannot be labelled defensibly gets a row with an empty label and a
 reason, so nothing disappears silently.
 
@@ -43,7 +43,8 @@ COLUMNS: list[str] = [
     "pm25_ugm3",                # the label: inverted station reading
     "pm25_ugm3_halfwidth",      # uncertainty from inverting an integer index
     "pm25_aqi",                 # the station's index, as aqicn reported it
-    "label_quality",            # A-D tier, per log.md D8
+    "label_quality",            # A/B/C/L tier, per log.md D23
+    "station_type",             # official or lowcost; unverified stations count as lowcost
     "station_id",
     "station",
     "station_distance_km",
@@ -70,17 +71,39 @@ def parse_utc(stamp: str) -> datetime:
     return datetime.fromisoformat(stamp.replace("Z", "+00:00"))
 
 
-def assign_tier(distance_km: float, gap_min: float, tiers: dict) -> str | None:
-    """Return the best label_quality tier this (distance, gap) pair earns.
+def assign_tier(
+    distance_km: float, gap_min: float, station_type: str, tiers: dict
+) -> str | None:
+    """Return the best label_quality tier this reading earns (log.md D23).
 
-    Tiers are checked best-first. None means the reading is too far away or too
-    old to carry any defensible tier.
+    Tiers are checked best-first. A rule asking for `station_type: official` is
+    unavailable to a low-cost sensor, so an unverified station can only ever reach
+    tier L however close it is. None means the reading is too far away, too old, or
+    from the wrong kind of station to carry any defensible tier.
     """
-    for tier in ("A", "B", "C", "D"):
+    for tier in ("A", "B", "C", "L"):
         rule = tiers.get(tier)
-        if rule and distance_km <= rule["max_distance_km"] and abs(gap_min) <= rule["max_time_gap_min"]:
-            return tier
+        if not rule:
+            continue
+        if distance_km > rule["max_distance_km"]:
+            continue
+        if abs(gap_min) > rule["max_time_gap_min"]:
+            continue
+        if rule.get("station_type") == "official" and station_type != "official":
+            continue
+        return tier
     return None
+
+
+def classify_station(station_id: str, name: str, official: list[str]) -> str:
+    """Return "official" only for stations we have positively identified as such.
+
+    Everything else is "lowcost". The plan is explicit that an unclear station is
+    treated as low-cost (docs/data_collection.md 3), and D19 is why: a sensor whose
+    provider we have not checked must not be able to claim a good tier.
+    """
+    listed = {entry.strip() for entry in (official or [])}
+    return "official" if (station_id in listed or name in listed) else "lowcost"
 
 
 def station_positions(measurements: list[dict[str, str]]) -> dict[str, tuple[float, float, str]]:
@@ -164,7 +187,10 @@ def match_photo(
             continue
         if rules.get("exclude_censored", True) and reading["aqi_censored"] == "true":
             continue
-        tier = assign_tier(distance, gap_min, tiers)
+        station_type = classify_station(
+            station_id, reading["station"], config.get("official_stations") or []
+        )
+        tier = assign_tier(distance, gap_min, station_type, tiers)
         if tier is None:
             continue
         base.update({
@@ -172,6 +198,7 @@ def match_photo(
             "pm25_ugm3_halfwidth": reading["pm25_ugm3_halfwidth"],
             "pm25_aqi": reading["pm25_aqi"],
             "label_quality": tier,
+            "station_type": station_type,
             "station_id": station_id,
             "station": reading["station"],
             "station_distance_km": f"{distance:.2f}",

@@ -1,1 +1,1 @@
-id,path,taken_at_utc,tz_assumed,site,source,view_type,camera,sha256,dataset,label_quality
+id,path,taken_at_utc,tz_assumed,site,source,view_type,camera,sha256,sequence,dataset,label_quality

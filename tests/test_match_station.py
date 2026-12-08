@@ -6,11 +6,18 @@ import pytest
 from src.ingest.manifest import COLUMNS as MANIFEST_COLUMNS
 from src.label.match_station import COLUMNS, haversine_km, load_config, match
 
+# Tiers follow docs/data_collection.md 7.5 as adopted in log.md D23. A rule asking for
+# an official station is closed to any sensor not named in official_stations.
 CONFIG = {
     "sites": {"imadol": {"latitude": 27.6594, "longitude": 85.3419}},
-    "matching": {"max_time_gap_min": 30, "max_distance_km": 10.0, "exclude_censored": True},
-    "tiers": {"B": {"max_distance_km": 2.0, "max_time_gap_min": 60},
-              "C": {"max_distance_km": 10.0, "max_time_gap_min": 180}},
+    "matching": {"max_time_gap_min": 60, "max_distance_km": 5.0, "exclude_censored": True},
+    "official_stations": [],
+    "tiers": {
+        "A": {"max_distance_km": 2.0, "max_time_gap_min": 30, "station_type": "official"},
+        "B": {"max_distance_km": 5.0, "max_time_gap_min": 30, "station_type": "official"},
+        "C": {"max_distance_km": 5.0, "max_time_gap_min": 60, "station_type": "official"},
+        "L": {"max_distance_km": 5.0, "max_time_gap_min": 60, "station_type": "lowcost"},
+    },
 }
 
 
@@ -22,9 +29,9 @@ def write_manifest(path: Path, photos: list[dict[str, str]]) -> Path:
             row = {
                 "id": f"own_{i:012d}", "path": f"data/raw/photos/rig/p{i}.jpg",
                 "taken_at_utc": "2026-12-01T05:30:00Z", "tz_assumed": "false",
-                "site": "imadol", "source": "rig-pi", "view_type": "skyline",
-                "camera": "imx708", "sha256": f"{i:064d}", "dataset": "own",
-                "label_quality": "unlabelled",
+                "site": "imadol", "source": "iphone", "view_type": "skyline",
+                "camera": "iPhone 15 Pro Max", "sha256": f"{i:064d}", "sequence": "",
+                "dataset": "own", "label_quality": "unlabelled",
             }
             row.update(photo)
             writer.writerow(row)
@@ -63,12 +70,15 @@ def test_haversine_against_a_known_distance():
     assert haversine_km(27.6594, 85.3419, 27.701371, 85.32681) == pytest.approx(4.9, abs=0.2)
 
 
-def test_a_photo_gets_the_nearby_reading_as_tier_c(tmp_path):
+def test_an_unverified_station_can_only_reach_tier_l(tmp_path):
+    # Kalikasthan is not in official_stations, so it counts as low-cost however close
+    # it is: tiers A-C are closed to it (log.md D19, D23).
     rows = run(tmp_path, [{}], [{"reading_time_utc": "2026-12-01T05:41:00Z"}])
     assert len(rows) == 1
     row = rows[0]
     assert row["pm25_ugm3"] == "86.49"
-    assert row["label_quality"] == "C"          # 4.9 km is outside tier B's 2 km
+    assert row["label_quality"] == "L"
+    assert row["station_type"] == "lowcost"
     assert row["time_gap_min"] == "11.0"        # reading 11 min after the photo
     assert float(row["station_distance_km"]) == pytest.approx(4.9, abs=0.2)
     assert row["station_id"] == "A2315905"
@@ -90,7 +100,27 @@ def test_the_closest_reading_in_time_wins(tmp_path):
 def test_a_reading_outside_the_window_does_not_label(tmp_path):
     rows = run(tmp_path, [{}], [{"reading_time_utc": "2026-12-01T09:00:00Z"}])
     assert rows[0]["pm25_ugm3"] == ""
-    assert "within 30 min" in rows[0]["unlabelled_reason"]
+    assert "within 60 min" in rows[0]["unlabelled_reason"]
+
+
+def test_an_official_station_at_the_same_distance_earns_tier_b(tmp_path):
+    config = {**CONFIG, "official_stations": ["A2315905"]}
+    rows = run(tmp_path, [{}], [{"reading_time_utc": "2026-12-01T05:41:00Z"}], config)
+    assert rows[0]["label_quality"] == "B"      # 4.9 km, 11 min gap, official
+    assert rows[0]["station_type"] == "official"
+
+
+def test_an_official_station_within_two_km_earns_tier_a(tmp_path):
+    config = {**CONFIG, "official_stations": ["Kalikasthan, Ghattekulo"]}
+    rows = run(tmp_path, [{}], [{"reading_time_utc": "2026-12-01T05:41:00Z",
+                                 "latitude": "27.6594", "longitude": "85.3419"}], config)
+    assert rows[0]["label_quality"] == "A"
+
+
+def test_an_official_station_beyond_the_half_hour_drops_to_tier_c(tmp_path):
+    config = {**CONFIG, "official_stations": ["A2315905"]}
+    rows = run(tmp_path, [{}], [{"reading_time_utc": "2026-12-01T06:15:00Z"}], config)
+    assert rows[0]["label_quality"] == "C"      # 45 min gap: outside B, inside C
 
 
 def test_a_months_stale_reading_does_not_label(tmp_path):
@@ -101,7 +131,7 @@ def test_a_months_stale_reading_does_not_label(tmp_path):
 
 
 def test_a_station_beyond_the_radius_does_not_label(tmp_path):
-    # Dhulikhel's nearest live station is 17.8 km away: outside tier C.
+    # Dhulikhel's nearest live station is 17.8 km away: outside the 5 km radius.
     rows = run(tmp_path, [{}],
                [{"reading_time_utc": "2026-12-01T05:41:00Z",
                  "latitude": "27.74857", "longitude": "85.549052"}])
@@ -145,4 +175,7 @@ def test_every_photo_produces_exactly_one_row(tmp_path):
 def test_the_repo_config_loads_and_has_imadol_only():
     config = load_config(Path("configs/label_station.yaml"))
     assert list(config["sites"]) == ["imadol"]
-    assert config["matching"]["max_distance_km"] == 10.0
+    assert config["matching"]["max_distance_km"] == 5.0
+    assert list(config["tiers"]) == ["A", "B", "C", "L"]
+    # No station has been verified as official yet, so nothing can beat tier L.
+    assert config["official_stations"] == []

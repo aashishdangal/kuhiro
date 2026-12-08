@@ -14,6 +14,7 @@ def make_row(**overrides: str) -> dict[str, str]:
         "view_type": "skyline",
         "camera": "iPhone 15 Pro Max",
         "sha256": "abc123def456" + "0" * 52,
+        "sequence": "",
         "dataset": "own",
         "label_quality": "unlabelled",
     }
@@ -26,7 +27,8 @@ def test_valid_row_has_no_problems():
 
 
 def test_unknown_dataset_rejected():
-    assert any("dataset" in p for p in validate_row(make_row(dataset="mapillary")))
+    # "amos", "nps" and "flickr" were retired when the plan changed (log.md D22).
+    assert any("dataset" in p for p in validate_row(make_row(dataset="amos")))
 
 
 def test_unknown_label_quality_rejected():
@@ -37,7 +39,21 @@ def test_own_photo_cannot_have_label_in_manifest():
     assert validate_row(make_row(label_quality="A")) != []
 
 
+def test_mapillary_photo_cannot_have_label_in_manifest():
+    # Mapillary labels are assigned by the dataset build, not at ingest.
+    row = make_row(id="mapillary_x", dataset="mapillary", source="mapillary",
+                   sequence="seq123", label_quality="B")
+    assert any("unlabelled" in p for p in validate_row(row))
+
+
+def test_mapillary_photo_is_valid_while_unlabelled():
+    row = make_row(id="mapillary_x", dataset="mapillary", source="mapillary",
+                   sequence="seq123", view_type="galli")
+    assert validate_row(row) == []
+
+
 def test_external_photo_with_tier_is_valid():
+    # Tier D: a daily or forecast label, which only a pretraining set may carry.
     row = make_row(id="india_nepal_x", dataset="india_nepal", source="kaggle",
                    site="biratnagar", label_quality="D", tz_assumed="true")
     assert validate_row(row) == []

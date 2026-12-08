@@ -16,34 +16,64 @@ COLUMNS: list[str] = [
     "path",           # path relative to the repo root, inside data/raw/
     "taken_at_utc",   # ISO 8601 with Z, e.g. 2026-12-01T05:30:00Z
     "tz_assumed",     # "true" if the source had no timezone and we assumed one
-    "site",           # dhulikhel, imadol, biratnagar, ... (lowercase)
-    "source",         # device/source: rig-android, iphone, kaggle, webcam, flickr
+    "site",           # city or place, lowercase: imadol, kathmandu, pokhara, ...
+    "source",         # device/source: iphone, mapillary, webcam, station_camera, kaggle
     "view_type",      # skyline, street, unknown
     "camera",         # camera model from EXIF, or empty
     "sha256",         # file hash, for deduplication
+    "sequence",       # capture sequence this photo belongs to (Mapillary sequence id,
+                      # camera_id for a webcam, empty for a one-off photo). Photos in one
+                      # sequence are near-duplicates: they must never straddle a split.
     "dataset",        # which dataset the photo belongs to (see DATASETS)
     "label_quality",  # tier of the label available at ingest (see LABEL_QUALITY)
 ]
 
-# dataset -> role in the study. Own data is TEST; external data is TRAIN.
+# dataset -> role in the study (log.md D22, docs/data_collection.md).
+#
+# "mapillary" is the main Nepali training set, split by date and by city. "own" is the
+# handful of handheld iPhone photos kept as a phone-native test subset: it is the only
+# data that is actually an ordinary phone photo, which is what the paper asks about.
+# "pm25vision" and "traqid" are foreign sets used for pretraining only.
 DATASETS: dict[str, str] = {
+    "mapillary": "train",
     "own": "test",
-    "india_nepal": "train",
-    "amos": "train",
-    "nps": "train",
-    "flickr": "train",
+    "webcam": "train",          # fixed cameras, once permission is granted (plan 11.1)
+    "station_camera": "train",  # weather/observatory cameras, by data request (plan 11.2)
+    "pm25vision": "pretrain",
+    "traqid": "pretrain",
+    "india_nepal": "pretrain",  # deduplicate first: ~125 distinct photos, forecast labels (D6)
 }
 
-# Label quality tiers, best first.
+# Label quality tiers, best first (docs/data_collection.md 7.5, adopted in log.md D23).
+#
+# These letters REPLACED an earlier A-D scheme whose tier A meant a co-located sensor we
+# do not own. Any tier letter read from a file written before 2026-12-08 means something
+# else; see log.md D23 before trusting it.
 LABEL_QUALITY: dict[str, str] = {
-    "A": "co-located own sensor, humidity-corrected, reading within +-15 min",
-    "B": "reference monitor <= 2 km away, hourly reading within +-1 h",
-    "C": "reference monitor <= 10 km away or within +-3 h, or a city-level hourly value",
-    "D": "daily average, or a modelled/forecast value (e.g. tomorrow.io)",
-    "unlabelled": "no label yet (own photos before match-labels runs)",
+    "A": "official station <= 2 km away, same clock hour",
+    "B": "official station <= 5 km away, same clock hour",
+    "C": "official station <= 5 km away, within +-1 h",
+    "L": "low-cost sensor only, <= 5 km away, within +-1 h (reads high in humid air)",
+    # The plan's tiers 7.5 only cover station-matched photos. The foreign pretraining
+    # sets carry daily means or forecast values, which no A-L tier describes, so D is
+    # kept for them. A tier-D photo is never used as a reported test label.
+    "D": "daily mean, or a modelled/forecast value - pretraining sets only",
+    "unlabelled": "no label yet (photo ingested before the labeller ran)",
 }
 
-VIEW_TYPES = {"skyline", "street", "unknown"}
+# A station is "official" only if we have positively identified it as a government,
+# embassy or reference-grade monitor. Anything unverified counts as low-cost, so an
+# unchecked station can only ever earn tier L, never A-C.
+STATION_TYPES = {"official", "lowcost"}
+
+# Sightline bins, matching depth_bin in docs/data_collection.md 7.3 so the manifest and
+# the dataset table speak one vocabulary. At ingest this is usually "unknown"; a depth
+# model fills it in after download.
+VIEW_TYPES = {"galli", "street", "open", "skyline", "unknown"}
+
+# Datasets we label ourselves, so the manifest carries no tier at ingest. The pretraining
+# sets ship their own labels and are allowed a tier straight away.
+SELF_LABELLED = {"own", "mapillary", "webcam", "station_camera"}
 
 
 def validate_row(row: dict[str, str]) -> list[str]:
@@ -67,9 +97,10 @@ def validate_row(row: dict[str, str]) -> list[str]:
     if row["tz_assumed"] not in {"true", "false"}:
         problems.append("tz_assumed must be 'true' or 'false'")
 
-    # Own photos get their label later, from match-labels, so the manifest says "unlabelled".
-    if row["dataset"] == "own" and row["label_quality"] != "unlabelled":
-        problems.append("own photos must be 'unlabelled' in the manifest")
+    # Photos we label ourselves get their tier later, from the labeller, so the manifest
+    # says "unlabelled" until then.
+    if row["dataset"] in SELF_LABELLED and row["label_quality"] != "unlabelled":
+        problems.append(f"{row['dataset']} photos must be 'unlabelled' in the manifest")
 
     ts = row["taken_at_utc"]
     if ts and not ts.endswith("Z"):

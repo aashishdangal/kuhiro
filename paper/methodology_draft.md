@@ -13,27 +13,52 @@ and historical air-quality measurements where available\
 
 ------------------------------------------------------------------------
 
-> **Project adaptations (2026-12-01).** This draft is our working
+> **Project adaptations (updated 2026-12-08).** This draft is our working
 > methodology. Where it differs from the project's decisions, the
-> decisions win. Each is explained in `log.md` (D9–D13):
+> decisions win. **The data-collection plan is now
+> `docs/data_collection.md`** (`log.md` D22), and much of this draft's
+> data section is superseded. A full rewrite of §2 and §3 is pending.
 >
-> - **Both tasks** (current estimation and 30 min / 1 h / 3 h forecasting)
->   are in scope for paper 1. The main model is **photo + weather**.
->   Satellite AOD is a **supporting** input, judged by ablation, and the
->   model must work without it (D13). Where §7–8 call it a full third
->   branch, read it as optional.
+> **Changed on 2026-12-08 (D22, D23):**
+>
+> - **Title and study area are now wrong.** Data covers **all of Nepal**
+>   within 5 km of a station, not selected locations in the Kathmandu
+>   Valley. The Valley remains the focus subset and must be reportable
+>   on its own. The title needs rewording before submission.
+> - **Training images come from Mapillary**, street-level, across Nepal,
+>   2017–present (D22, reversing D3). "Smartphone photographs and fixed
+>   cameras / every 30 minutes" describes a rig that **was never built
+>   and will not be** (D15 retired). Our own data is now a small set of
+>   handheld iPhone photos at Imadol, kept as the phone-native test
+>   subset.
+> - **Forecasting is OUT of scope for paper 1** (revises D10). §1.2,
+>   §1.3, RQ4, H5 and every forecasting horizon are deferred to a later
+>   paper. Paper 1 is estimation only.
+> - **Satellite AOD is deferred** (revises D13): not fetched, so RQ3 and
+>   the satellite branch are out of paper 1. The schema keeps its
+>   columns so it can return without a rebuild. §7–8's third branch and
+>   the satellite-only baseline are not run.
+> - **Label tiers are A / B / C / L** (D23), and they are **not** the
+>   old A–D letters: tier A now means an official station within 2 km,
+>   not a co-located sensor. An unverified station can only reach tier
+>   L, and none is verified yet.
+> - **Splits:** leave-one-city-out is now the headline generalisation
+>   test, which §9.1 could not offer before (revises D17). A contiguous
+>   held-out month is kept as well as the hashed date split.
+> - **`label_group` = sequence + hour is the sample size.** Photo counts
+>   overstate it by orders of magnitude and must not be reported as n.
+> - **New limitation to write up:** Mapillary is largely
+>   dashcam-through-windscreen, while the research question is about
+>   ordinary photos. The glass-free subset and the iPhone photos are the
+>   only direct evidence. Report their size honestly.
+>
+> **Still true from 2026-12-01 (D9–D12):**
+>
 > - **Primary target is PM2.5 in µg/m³.** The PM2.5 AQI sub-index and the
->   category are derived from it. We never call a 30-minute value an
+>   category are derived from it. We never call a sub-hourly value an
 >   official AQI. Nepal's official AQI method is investigated first, and
->   US EPA is used only if we can justify it.
-> - **Estimation is trained on external datasets and tested on our own
->   photos** (cross-dataset, D1). The chronological 70/15/15 split in §9.1
->   is a second experiment on our own data once enough months exist.
-> - **Forecasting** is trained chronologically on DoENV station history
->   plus our own time series. Image embeddings come only from our own
->   photos.
-> - **Sites:** our own collection runs at Dhulikhel and Imadol. The six
->   sites in §2 are candidates only.
+>   US EPA is used only if we can justify it (still unverified, D18).
+> - **The main model is photo + weather.**
 > - **AQI category** is derived from the predicted value using the
 >   breakpoints. The separate classification head (§7.1–7.2) is tested as
 >   an experiment.

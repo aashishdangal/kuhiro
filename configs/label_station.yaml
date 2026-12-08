@@ -1,42 +1,67 @@
-# Configuration for matching our own photos to reference-station PM2.5.
+# Configuration for matching photos to reference-station PM2.5.
 # Used by: python -m src.label.match_station --config configs/label_station.yaml
-
-# Sites we collect photos at. The manifest's `site` column must match a key here.
 #
-# station_distance_km is computed from these coordinates, and it decides both the
-# label_quality tier and which station counts as nearest. Change them only from a
-# reading taken at the rig itself, and re-run src.label.match_station afterwards.
+# Tier letters follow docs/data_collection.md 7.5, adopted in log.md D23. They are NOT
+# the old A-D scheme: tier A here means an official station within 2 km, not a
+# co-located sensor. See D23 before comparing against anything written earlier.
+
+# Places we hold photos for. The manifest's `site` column must match a key here, or the
+# photo is reported as unlabelled rather than quietly mislabelled.
+#
+# Mapillary photos across Nepal are NOT matched through this file: they are matched to
+# their own nearest station inside the dataset build, from station coordinates fetched
+# with the readings. This file covers the handheld iPhone photos at Imadol (dataset
+# "own"), which are the project's phone-native test subset.
 sites:
   imadol:
-    # Measured at the rooftop rig, 2026-12-06. Reported as 27 39 42 N, 85 20 25 E;
-    # converted to decimal degrees here (1 arcsecond is about 30 m, so this is
-    # accurate to a few tens of metres, far better than the tier boundaries need).
+    # Measured at the site, 2026-12-06. Reported as 27 39 42 N, 85 20 25 E; converted to
+    # decimal degrees here (1 arcsecond is about 30 m, far finer than the tier boundaries
+    # need). Originally the rooftop rig position; the rig was dropped in D22 but the
+    # handheld photos are still taken here.
     latitude: 27.66167
     longitude: 85.34028
-    note: "Imadol, Lalitpur - rooftop rig. From a GPS reading at the rig, 2026-12-06."
+    note: "Imadol, Lalitpur. From a GPS reading at the site, 2026-12-06."
 
-# Dhulikhel is deliberately absent: no photos were ever collected there and none
-# will be (log.md D17). Its nearest live station is 17.8 km away, outside tier C.
+# Dhulikhel is deliberately absent: no photos were ever collected there (log.md D17).
 
 matching:
-  # A photo is matched to the single nearest station that has a reading within
-  # this many minutes of the photo. Readings arrive every 30 min at about :10
-  # and :40 Nepal time, so a 30-minute window almost always finds exactly one.
-  max_time_gap_min: 30
-  # Beyond this distance we do not label at all, rather than record a tier we
-  # could not defend to a reviewer.
-  max_distance_km: 10.0
-  # Readings pinned at the top of the AQI scale (index 500) are a lower bound,
-  # not a measurement. Keep them out of the labels by default.
+  # A photo is matched to the single nearest station with a reading within this many
+  # minutes. The station log arrives every 30 min, so a 60-minute window matches the
+  # plan's "within +-1 h" tiers while still usually finding exactly one reading.
+  max_time_gap_min: 60
+  # Beyond this distance we do not label at all, rather than record a tier we could not
+  # defend to a reviewer. 5 km is the plan's maximum photo-to-station distance (7.1.3).
+  max_distance_km: 5.0
+  # Readings pinned at the top of the AQI scale (index 500) are a lower bound, not a
+  # measurement. Keep them out of the labels by default.
   exclude_censored: true
 
 # Which EPA breakpoint table the interim measurements were inverted with.
 # Recorded here so an experiment is reproducible from its config alone.
+# NOTE (D18): which table aqicn actually uses is still unverified, and D22 requires
+# checking Nepal's official AQI method before US EPA is treated as the project default.
 breakpoint_table: legacy
 
-# label_quality tiers, from log.md D8. Tier A needs a co-located sensor we do
-# not own; tier B needs a station within 2 km, and none exists at Imadol. In
-# practice every own-photo label is tier C today.
+# Stations positively identified as government, embassy or reference-grade monitors.
+# ANY station not listed here is treated as low-cost and can only earn tier L, however
+# close it is. This is deliberate: D19 found one aqicn station reading ~27 ug/m3 above a
+# modelled reference with zero correlation, so an unverified sensor must not be able to
+# claim a good tier. Add a station here only after checking its provider on its own
+# station page, and record the check in log.md.
+official_stations: []
+  # - "Ratna Park, Kathmandu"     # example: add the station_id or exact station name
+
+# Tier rules. `station_type: official` means the rule is unavailable to an unverified
+# sensor. Checked best-first, so a photo earns the best tier its distance, time gap and
+# station type allow.
+#
+# The plan separates tier B ("same clock hour") from tier C ("within +-1 h"). Our station
+# log is a 30-minute series, not hourly means, so "same clock hour" is expressed here as a
+# gap of at most 30 minutes: any reading that close shares the photo's clock hour or sits
+# on its boundary. Tier C then covers the rest of the +-1 h window. When Mapillary photos
+# are matched to OpenAQ *hourly* means instead, that build compares clock hours directly.
 tiers:
-  B: {max_distance_km: 2.0, max_time_gap_min: 60}
-  C: {max_distance_km: 10.0, max_time_gap_min: 180}
+  A: {max_distance_km: 2.0, max_time_gap_min: 30,  station_type: official}
+  B: {max_distance_km: 5.0, max_time_gap_min: 30,  station_type: official}
+  C: {max_distance_km: 5.0, max_time_gap_min: 60,  station_type: official}
+  L: {max_distance_km: 5.0, max_time_gap_min: 60,  station_type: lowcost}
