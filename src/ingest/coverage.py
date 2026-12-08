@@ -362,6 +362,25 @@ def _table(title: str, rows: list[tuple[str, ...]], headers: tuple[str, ...]) ->
     return out + [line, ""]
 
 
+def group_pm25(members: list[dict]) -> tuple[float, float]:
+    """The one PM2.5 value for an independent label, and its internal spread.
+
+    A `label_group` is one sequence in one hour, and plan 6.6 treats it as a
+    single observation. But the nearest station is chosen **per photo**, so a
+    moving sequence can cross between two stations' catchments inside that
+    hour and the group ends up holding two or three different values. 19 of
+    481 groups do (log.md D43).
+
+    Taking `members[0]` - whichever frame happened to sort first - made the
+    headline bias count depend on an arbitrary choice: 23 by first photo, 22
+    by last, 24 by group mean. The median is used instead because it is
+    well defined, order-independent, and unmoved by one odd frame. The spread
+    is returned alongside so the ambiguity is reported rather than hidden.
+    """
+    values = sorted(float(m["pm25"]) for m in members)
+    return statistics.median(values), values[-1] - values[0]
+
+
 def report(photos: list[dict], counts: Counter, config: dict,
            stations: list[dict]) -> str:
     """Build the coverage report (plan 6)."""
@@ -484,8 +503,9 @@ def report(photos: list[dict], counts: Counter, config: dict,
     add("")
     by_region_values: dict[str, list[float]] = defaultdict(list)
     for label_group, members in groups.items():
-        photo = members[0]                    # one value per independent label
-        by_region_values[photo.get("region") or "(unknown)"].append(float(photo["pm25"]))
+        photo = members[0]                    # region is the same for the group
+        value, _ = group_pm25(members)
+        by_region_values[photo.get("region") or "(unknown)"].append(value)
     rows = []
     for region, values in sorted(by_region_values.items(), key=lambda kv: -len(kv[1])):
         rows.append((
@@ -497,7 +517,15 @@ def report(photos: list[dict], counts: Counter, config: dict,
     lines.extend(_table("", rows,
                         ("region", "labels", "min", "p25", "median", "p75", "p95", "max")))
 
-    all_values = [float(members[0]["pm25"]) for members in groups.values()]
+    all_values = [group_pm25(members)[0] for members in groups.values()]
+    spreads = [group_pm25(members)[1] for members in groups.values()]
+    split = [sp for sp in spreads if sp > 0]
+    if split:
+        add("")
+        add(f"  {len(split)} of {len(spreads)} labels hold more than one station value,")
+        add(f"  because the nearest station is chosen per photo and a sequence can")
+        add(f"  cross catchments inside the hour. Median spread {statistics.median(split):.1f},")
+        add(f"  worst {max(split):.1f} ug/m3. The label is the median of the group (D43).")
     high = settings["high_pm25_ugm3"]
     n_high = sum(1 for v in all_values if v >= high)
     add("12. CLEAR-DAY BIAS CHECK")

@@ -25,6 +25,7 @@ import csv
 import json
 import os
 import time
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterator
@@ -198,6 +199,71 @@ def average_station_hours(rows: list[dict[str, Any]]) -> list[dict[str, str]]:
             "source": sources[(station_id, hour)],
         })
     return out
+
+
+def drop_isolated_spikes(rows: list[dict[str, str]], floor: float, ratio: float,
+                         gap_hours: int = 6) -> tuple[list[dict[str, str]], list[dict]]:
+    """Remove single hours that jump far above both neighbours and fall straight back.
+
+    An hourly mean PM2.5 cannot rise tenfold and return within an hour: aerosol
+    mass in a boundary layer has nowhere to go that fast. A real episode is
+    *sustained*, so its neighbouring hours are high too and the ratio below stays
+    small. That asymmetry is the whole rule - it keeps peaks and drops glitches.
+
+    Two guards matter as much as the ratio:
+
+    * `floor` ignores near-zero noise. A station reading 0.0, 1.7, 0.0 has a
+      ratio of 169 and means nothing; without a floor it would dominate.
+    * both neighbours must exist within `gap_hours`. An hour at the edge of a
+      data gap is never judged, because one neighbour cannot establish what is
+      normal. That errs toward keeping data.
+
+    `gap_hours` is 6 rather than 3 because the station feeds are full of short
+    gaps, and a bad hour sitting in one escapes a narrow window: Embassy read
+    27, (gap), 550, (gap), 18 on 2017-09-25 and survived a 3 h window, then
+    labelled 63 photos as the dirtiest air in the dataset. Widening to 6 h
+    catches four such hours and then *saturates* - 8 h and 12 h find nothing
+    more - which is why 6 is not an arbitrary dial. Consecutive high hours are
+    safe at any window, because each one's neighbour is the other.
+
+    Even where such a spike is a real hyper-local plume rather than a fault, it
+    is still the wrong label for a photo of regional haze, so dropping it is
+    defensible on both readings. Evidence, and why these are read as a morning
+    calibration artefact: log.md D43.
+
+    Returns (kept rows, dropped records) so the caller can report what went.
+    """
+    by_station: dict[str, dict[str, float]] = defaultdict(dict)
+    for row in rows:
+        by_station[row["station_id"]][row["hour_utc"]] = float(row["pm25"])
+
+    def neighbour(series: dict[str, float], hour: str, back: bool) -> float | None:
+        moment = datetime.strptime(hour, "%Y-%m-%dT%H:00:00Z").replace(tzinfo=timezone.utc)
+        for step in range(1, gap_hours + 1):
+            delta = timedelta(hours=-step if back else step)
+            key = (moment + delta).strftime("%Y-%m-%dT%H:00:00Z")
+            if key in series:
+                return series[key]
+        return None
+
+    dropped: list[dict] = []
+    spikes: set[tuple[str, str]] = set()
+    for station_id, series in by_station.items():
+        for hour, value in series.items():
+            if value < floor:
+                continue
+            before = neighbour(series, hour, True)
+            after = neighbour(series, hour, False)
+            if before is None or after is None:
+                continue
+            baseline = max(before, after)
+            if baseline > 0 and value >= ratio * baseline:
+                spikes.add((station_id, hour))
+                dropped.append({"station_id": station_id, "hour_utc": hour,
+                                "pm25": value, "before": before, "after": after})
+
+    kept = [r for r in rows if (r["station_id"], r["hour_utc"]) not in spikes]
+    return kept, sorted(dropped, key=lambda d: -d["pm25"])
 
 
 def summarise_coverage(hourly: list[dict[str, str]]) -> dict[str, dict[str, str]]:
@@ -584,6 +650,15 @@ def main() -> int:
     hourly += extra_hourly
 
     hourly = average_station_hours(hourly)
+    hourly, spikes = drop_isolated_spikes(
+        hourly, settings["spike_floor_pm25"], settings["spike_ratio"],
+        settings["spike_gap_hours"])
+    if spikes:
+        print(f"\nDropped {len(spikes)} isolated spikes (log.md D43). Largest:")
+        for record in spikes[:5]:
+            print(f"    {record['before']:.0f} -> {record['pm25']:.0f} -> "
+                  f"{record['after']:.0f}   station {record['station_id']} "
+                  f"{record['hour_utc']}")
     coverage = summarise_coverage(hourly)
     for station in stations:
         station.update(coverage.get(station["station_id"],

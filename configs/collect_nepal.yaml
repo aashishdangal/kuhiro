@@ -24,6 +24,18 @@ stations:
   # PM2.5 values outside this range are instrument faults, not air (3).
   min_pm25: 0.0
   max_pm25: 1000.0
+  # An isolated one-hour spike is an instrument artefact, not weather: an hourly
+  # mean cannot rise fivefold and fall straight back. A reading is dropped only
+  # if it clears BOTH of these and has a neighbour within 3 h on each side, so
+  # sustained episodes - the high-PM labels we are short of - are kept. The
+  # floor exists because a 0.0 -> 1.7 -> 0.0 wobble has a huge ratio and no
+  # meaning. See log.md D43 for the 53 hours this removes and the control.
+  spike_floor_pm25: 150.0
+  spike_ratio: 5.0
+  # How far to look for the neighbours on each side. 6 h, not 3: the feeds have
+  # short gaps, and a bad hour inside one escapes a narrow window. At 6 h the
+  # count saturates - 8 h and 12 h drop nothing further.
+  spike_gap_hours: 6
   # OpenAQ v3. The key is read from the OPENAQ_API_KEY environment variable and
   # is never written to a file.
   openaq_base: "https://api.openaq.org/v3"

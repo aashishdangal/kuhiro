@@ -4,7 +4,8 @@ import pytest
 
 from src.label.fetch_aq import (RateLimiter, average_station_hours, classify_provider,
                                 floor_to_hour, month_starts, read_extra_csvs,
-                                region_for, summarise_coverage, usable_pm25)
+                                drop_isolated_spikes, region_for, summarise_coverage,
+                                usable_pm25)
 
 OFFICIAL = ["department of environment", "us embassy", "icimod"]
 VALLEY = (85.20, 27.60, 85.45, 27.80)
@@ -240,3 +241,94 @@ def test_usable_pm25_rejects_airnow_sentinels():
     assert usable_pm25(984, 0.0, 1000.0) == 984.0
     assert usable_pm25(986, 0.0, 1000.0) == 986.0
     assert usable_pm25(400, 0.0, 1000.0) == 400.0
+
+
+def _hours(station, start_hour, values):
+    """Consecutive hourly rows for one station, starting at a given UTC hour."""
+    return [{"station_id": station,
+             "hour_utc": f"2021-01-04T{start_hour + i:02d}:00:00Z",
+             "pm25": f"{v:.1f}"}
+            for i, v in enumerate(values)]
+
+
+def test_an_isolated_spike_is_dropped():
+    # 48 -> 985 -> 44 in consecutive hourly means: no aerosol can do this.
+    rows = _hours("s1", 3, [48, 985, 44])
+    kept, dropped = drop_isolated_spikes(rows, floor=150.0, ratio=5.0)
+    assert len(dropped) == 1
+    assert dropped[0]["pm25"] == 985.0
+    assert [r["pm25"] for r in kept] == ["48.0", "44.0"]
+
+
+def test_a_sustained_episode_is_kept():
+    """The control that matters: real Kathmandu winter peaks must survive.
+
+    These are the exact values Phora Durbar recorded on 2021-01-04, which the
+    rule must not touch - they are the high-PM labels the dataset is short of.
+    """
+    rows = _hours("s1", 0, [574, 660, 746, 659, 608, 551])
+    kept, dropped = drop_isolated_spikes(rows, floor=150.0, ratio=5.0)
+    assert dropped == []
+    assert len(kept) == len(rows)
+
+
+def test_near_zero_noise_is_ignored_despite_a_huge_ratio():
+    # 0.0 -> 1.7 -> 0.0 has a ratio of 169 and means nothing. The floor is why.
+    rows = _hours("s1", 3, [0.0, 1.7, 0.0])
+    kept, dropped = drop_isolated_spikes(rows, floor=150.0, ratio=5.0)
+    assert dropped == []
+    assert len(kept) == 3
+
+
+def test_an_hour_beside_a_gap_is_never_judged():
+    """One neighbour cannot establish what is normal, so the hour is kept.
+
+    This errs toward keeping data: a spike at the edge of a gap survives.
+    """
+    rows = [{"station_id": "s1", "hour_utc": "2021-01-04T03:00:00Z", "pm25": "40.0"},
+            {"station_id": "s1", "hour_utc": "2021-01-04T04:00:00Z", "pm25": "900.0"}]
+    kept, dropped = drop_isolated_spikes(rows, floor=150.0, ratio=5.0)
+    assert dropped == []
+    assert len(kept) == 2
+
+
+def test_a_rising_edge_is_kept():
+    """The first hour of a real build-up looks like a jump from below but not
+    from above, so max(before, after) keeps the ratio small and it survives."""
+    rows = _hours("s1", 0, [20, 300, 420, 500, 380])
+    kept, dropped = drop_isolated_spikes(rows, floor=150.0, ratio=5.0)
+    assert dropped == []
+
+
+def test_stations_are_judged_independently():
+    rows = _hours("s1", 3, [48, 985, 44]) + _hours("s2", 3, [500, 520, 510])
+    kept, dropped = drop_isolated_spikes(rows, floor=150.0, ratio=5.0)
+    assert len(dropped) == 1
+    assert dropped[0]["station_id"] == "s1"
+    assert sum(1 for r in kept if r["station_id"] == "s2") == 3
+
+
+def test_a_bad_hour_inside_a_gap_is_caught_at_six_hours():
+    """Embassy's 2017-09-25 reading, which a 3 h window missed.
+
+    It read 27, (gap), 550, (gap), 18 and went on to label 63 photos as the
+    dirtiest air in the dataset. The neighbours exist, just not adjacent.
+    """
+    rows = [{"station_id": "s1", "hour_utc": "2017-09-25T00:00:00Z", "pm25": "27.0"},
+            {"station_id": "s1", "hour_utc": "2017-09-25T06:00:00Z", "pm25": "550.0"},
+            {"station_id": "s1", "hour_utc": "2017-09-25T08:00:00Z", "pm25": "18.0"}]
+    _, narrow = drop_isolated_spikes(rows, 150.0, 5.0, gap_hours=3)
+    assert narrow == []                       # why the default is not 3
+    _, wide = drop_isolated_spikes(rows, 150.0, 5.0, gap_hours=6)
+    assert [d["pm25"] for d in wide] == [550.0]
+
+
+def test_two_consecutive_high_hours_survive_a_wide_window():
+    """A wider window must not start eating short real episodes: each high hour
+    has the other as its neighbour, so the ratio stays at 1."""
+    rows = [{"station_id": "s1", "hour_utc": "2021-01-04T00:00:00Z", "pm25": "20.0"},
+            {"station_id": "s1", "hour_utc": "2021-01-04T06:00:00Z", "pm25": "400.0"},
+            {"station_id": "s1", "hour_utc": "2021-01-04T07:00:00Z", "pm25": "420.0"},
+            {"station_id": "s1", "hour_utc": "2021-01-04T13:00:00Z", "pm25": "25.0"}]
+    _, dropped = drop_isolated_spikes(rows, 150.0, 5.0, gap_hours=6)
+    assert dropped == []

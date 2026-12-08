@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import pytest
 import yaml
 
-from src.ingest.coverage import (build, cap_evenly, local_parts, match_photo,
+from src.ingest.coverage import (build, cap_evenly, group_pm25, local_parts, match_photo,
                                  neighbouring_hours, percentile, report, season_for,
                                  strategy_for, thin_by_distance, tier_for, us_aqi)
 
@@ -250,3 +250,20 @@ def test_a_photo_with_no_station_in_range_is_excluded(tmp_path):
     assert counts["after_daylight"] == 1
     assert counts["after_label"] == 0
     assert survivors == []
+
+
+def test_group_pm25_is_the_median_and_reports_its_spread():
+    """A label_group can hold several station values, because the nearest
+    station is chosen per photo and a sequence can cross catchments inside
+    the hour (log.md D43). The label must not depend on frame order."""
+    members = [{"pm25": "17.0"}, {"pm25": "550.0"}, {"pm25": "20.0"}]
+    value, spread = group_pm25(members)
+    assert value == 20.0
+    assert spread == 533.0
+    # order must not change the answer: that was the whole bug
+    assert group_pm25(list(reversed(members))) == (value, spread)
+
+
+def test_group_pm25_on_a_single_value_has_no_spread():
+    value, spread = group_pm25([{"pm25": "42.0"}, {"pm25": "42.0"}])
+    assert (value, spread) == (42.0, 0.0)
