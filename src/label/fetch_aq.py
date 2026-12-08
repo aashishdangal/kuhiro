@@ -36,6 +36,11 @@ from src.geo import in_bbox
 STATIONS_PATH = Path("data/interim/stations.csv")
 HOURLY_PATH = Path("data/interim/aq_hourly.csv")
 RAW_SNAPSHOT_DIR = Path("data/raw/aqms/openaq")
+#: One file per sensor, written the moment that sensor finishes. data/raw/ is
+#: append-only, and a completed sensor never changes, so this is a safe checkpoint:
+#: a crash costs the sensor in flight, not the whole run. Mirrors the Mapillary
+#: cell cache. Delete nothing here to re-fetch - pass --refresh instead.
+HOURS_CACHE_DIR = Path("data/raw/aqms/openaq/hours")
 DEFAULT_CONFIG = Path("configs/collect_nepal.yaml")
 
 STATION_COLUMNS = [
@@ -278,7 +283,16 @@ def _get_json(url: str, params: dict, headers: dict, limiter: RateLimiter,
 
     for attempt in range(attempts):
         limiter.wait()
-        response = requests.get(url, params=params, headers=headers, timeout=60)
+        try:
+            response = requests.get(url, params=params, headers=headers, timeout=60)
+        except requests.exceptions.RequestException as error:
+            # A dropped Wi-Fi link, a router reboot or an ISP blip raises here. This
+            # used to escape and kill a multi-hour run outright, which on an
+            # unattended overnight fetch meant losing everything.
+            wait = 2 ** attempt
+            print(f"    network error ({type(error).__name__}), retrying in {wait}s")
+            time.sleep(wait)
+            continue
         if response.status_code == 429:
             wait = float(response.headers.get("Retry-After", 2 ** attempt))
             print(f"    rate limited, waiting {wait:.0f}s")
@@ -448,6 +462,8 @@ def main() -> int:
     parser.add_argument("--locations-only", action="store_true",
                         help="list the stations and stop, without fetching any history. "
                              "Takes seconds instead of an hour; run this first.")
+    parser.add_argument("--refresh", action="store_true",
+                        help="re-fetch sensors even if a checkpoint exists")
     parser.add_argument("--only-station", action="append", default=[],
                         help="fetch history for this station_id only (repeatable)")
     args = parser.parse_args()
@@ -485,9 +501,19 @@ def main() -> int:
             print(f"  fetching ~{months} months for each of {len(sensors_to_fetch)} sensors "
                   f"at {settings['requests_per_minute']}/min: expect roughly "
                   f"{max(1, months * len(sensors_to_fetch) * 60 // (settings['requests_per_minute'] * 60))} min")
+        HOURS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        cached = 0
         for n, sensor in enumerate(sensors_to_fetch, start=1):
+            checkpoint = HOURS_CACHE_DIR / f"sensor_{sensor['sensor_id']}.jsonl"
+            if checkpoint.exists() and not args.refresh:
+                rows = [json.loads(line) for line in
+                        checkpoint.read_text(encoding="utf-8").splitlines() if line.strip()]
+                hourly.extend(rows)
+                cached += 1
+                continue
             print(f"  [{n}/{len(sensors_to_fetch)}] sensor {sensor['sensor_id']} "
                   f"({sensor['name'][:40]})")
+            before = len(hourly)
             for row in fetch_sensor_hours(sensor["sensor_id"], start, end, config, limiter):
                 hour = _reading_hour(row)
                 value = usable_pm25(row.get("value"), min_pm25, max_pm25)
@@ -499,6 +525,13 @@ def main() -> int:
                     "pm25": f"{value:.2f}",
                     "source": "openaq",
                 })
+            # Written only once the sensor has finished, so a half-fetched sensor is
+            # never mistaken for a complete one on the next run.
+            checkpoint.write_text(
+                "".join(json.dumps(row) + "\n" for row in hourly[before:]),
+                encoding="utf-8")
+        if cached:
+            print(f"  {cached} sensor(s) already cached in {HOURS_CACHE_DIR}, skipped")
         places = settings.get("places") or {}
         for station_id, sensor in by_station.items():
             latitude, longitude = sensor["latitude"], sensor["longitude"]
