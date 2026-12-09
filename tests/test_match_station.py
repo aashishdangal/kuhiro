@@ -180,9 +180,11 @@ def test_every_photo_produces_exactly_one_row(tmp_path):
 
 def test_the_repo_config_loads_with_the_sites_we_actually_hold_photos_for():
     config = load_config(Path("configs/label_station.yaml"))
-    # Imadol is the main site; "other" is one logged session on 2026-11-21 whose real
-    # place name is still unknown (D36). Dhulikhel stays absent (D17).
-    assert list(config["sites"]) == ["imadol", "other"]
+    # Imadol is the main site; "kathmandu_valley_other" is the umbrella for 20 handheld
+    # photos at 15 scattered valley places (D54), matched on their own EXIF GPS rather
+    # than on its centroid; "other" is one logged session on 2026-11-21 whose real place
+    # name is still unknown (D36). Dhulikhel stays absent (D17).
+    assert list(config["sites"]) == ["imadol", "kathmandu_valley_other", "other"]
     assert "dhulikhel" not in config["sites"]
     assert config["matching"]["max_distance_km"] == 5.0
     assert list(config["tiers"]) == ["A", "B", "C", "L"]

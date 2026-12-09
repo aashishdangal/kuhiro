@@ -22,6 +22,24 @@ sites:
     longitude: 85.34028
     note: "Imadol, Lalitpur. From a GPS reading at the site, 2026-12-06."
 
+  kathmandu_valley_other:
+    # An umbrella site for handheld photos taken around the valley away from Imadol:
+    # 21 photos at 15 distinct places, 0.92-11.10 km out, mostly one photo each
+    # (log.md D54, user decision 2026-12-09).
+    #
+    # THESE COORDINATES ARE A FALLBACK THAT SHOULD NEVER BE USED. Every one of these
+    # photos carries its own EXIF GPS, and since D53 the labeller matches on that, not on
+    # the site centroid. The centroid of 15 scattered places is not a location: it is the
+    # mean of points spanning 27.578-27.736 N and 85.288-85.453 E, which is nowhere in
+    # particular. It exists only so the manifest has a registered site string, and a photo
+    # falling back to it would be matched to the wrong stations - so check position_source
+    # in data/processed/labels.csv if one ever does.
+    #
+    # All 21 are inside the Kathmandu Valley bbox, so leave-one-city-out is unaffected.
+    latitude: 27.639190
+    longitude: 85.370467
+    note: "Umbrella site, valley photos away from Imadol. Centroid is a fallback, not a place."
+
   other:
     # A single session on 2026-11-21, logged with site "other". Coordinates are the
     # photo's own EXIF GPS, about 4.6 km from Imadol and still inside the Kathmandu
