@@ -407,3 +407,171 @@ def test_the_written_file_has_the_declared_columns(tmp_path):
         mapillary_meta_path=tmp_path / "no_meta.csv")
     rows = list(csv.DictReader((tmp_path / "labels.csv").open(encoding="utf-8")))
     assert list(rows[0]) == LABEL_COLUMNS
+
+
+# --- distance as a covariate, not a filter (D53) -----------------------------------
+
+
+def test_distance_bins_label_each_band():
+    from src.label.match_all import distance_bin
+
+    bins = [1.0, 2.0, 3.0, 5.0]
+    assert distance_bin(0.74, bins) == "<=1km"
+    assert distance_bin(1.77, bins) == "1-2km"
+    assert distance_bin(2.50, bins) == "2-3km"
+    assert distance_bin(3.79, bins) == "3-5km"
+    assert distance_bin(7.00, bins) == ">5km"
+
+
+def test_an_edge_distance_falls_in_the_lower_band():
+    from src.label.match_all import distance_bin
+
+    assert distance_bin(2.0, [1.0, 2.0, 3.0, 5.0]) == "1-2km"
+
+
+def test_the_robustness_subset_is_marked(tmp_path):
+    manifest = write_manifest(tmp_path / "manifest.csv", [{}])
+    paths = write_openaq(
+        tmp_path,
+        [{"station_id": "1", "name": "Near", "latitude": 27.661062,
+          "longitude": 85.347716, "station_type": "lowcost", "provider": "AirGradient"}],
+        [{"station_id": "1", "hour_utc": "2026-12-06T02:00:00Z", "pm25": "50.0",
+          "n_sensors": "1", "source": "openaq"}],
+    )
+    config = dict(CONFIG, distance_bins=[1.0, 2.0, 3.0, 5.0], robustness_radius_km=2.0)
+    _, rows = run(config, manifest, tmp_path / "l.csv", tmp_path / "c.csv", paths=paths,
+                  own_meta_path=tmp_path / "n.csv", mapillary_meta_path=tmp_path / "n.csv")
+    assert rows[0]["within_2km"] == "true"
+    assert rows[0]["distance_bin"] == "<=1km"
+
+
+# --- outliers are flagged, never dropped (D53) -------------------------------------
+
+
+def test_an_outlier_is_flagged_and_still_used():
+    from src.label.match_all import flag_outlier
+
+    # 138 against neighbours around 50: far out, but it is kept. A faulty sensor and a
+    # genuine local spike are indistinguishable in one reading.
+    median, deviation, flag = flag_outlier(138.0, [138.0, 50.0, 48.0, 52.0], CONFIG)
+    assert median == "51.00"
+    assert deviation == "+87.00"
+    assert flag == "true"
+
+
+def test_a_normal_reading_is_not_flagged():
+    from src.label.match_all import flag_outlier
+
+    _median, _deviation, flag = flag_outlier(52.0, [50.0, 48.0, 52.0, 54.0], CONFIG)
+    assert flag == "false"
+
+
+def test_nothing_is_flagged_without_enough_neighbours():
+    from src.label.match_all import flag_outlier
+
+    # Two stations cannot establish what "normal" is, so no claim is made either way.
+    assert flag_outlier(138.0, [138.0, 50.0], CONFIG) == ("", "", "")
+
+
+def test_the_ratio_test_does_not_fire_near_clean_air():
+    from src.label.match_all import flag_outlier
+
+    # 23.1 is 2.5x a median of 9.3, but the absolute gap is 13.8 ug/m3 and harmless.
+    # Without the concentration floor this fired on ordinary good days.
+    _median, _deviation, flag = flag_outlier(23.1, [23.1, 9.3, 8.0, 10.5, 9.0], CONFIG)
+    assert flag == "false"
+
+
+def test_the_ratio_test_fires_on_a_bad_day():
+    from src.label.match_all import flag_outlier
+
+    # Same factor of two, but at concentrations where it means something.
+    _median, _deviation, flag = flag_outlier(200.0, [200.0, 90.0, 85.0, 95.0, 88.0], CONFIG)
+    assert flag == "true"
+
+
+def test_a_flagged_label_is_still_written_as_the_label(tmp_path):
+    manifest = write_manifest(tmp_path / "manifest.csv", [{}])
+    # Station 1 sits exactly on the site, so it wins on distance; the other three are
+    # progressively further out and agree with each other.
+    stations = [
+        {"station_id": str(i), "name": f"S{i}", "latitude": lat, "longitude": 85.34028,
+         "station_type": "lowcost", "provider": "AirGradient"}
+        for i, lat in enumerate([27.66167, 27.67, 27.68, 27.69], start=1)
+    ]
+    hourly = [
+        {"station_id": "1", "hour_utc": "2026-12-06T02:00:00Z", "pm25": "300.0",
+         "n_sensors": "1", "source": "openaq"},
+    ] + [
+        {"station_id": str(i), "hour_utc": "2026-12-06T02:00:00Z", "pm25": "50.0",
+         "n_sensors": "1", "source": "openaq"} for i in (2, 3, 4)
+    ]
+    paths = write_openaq(tmp_path, stations, hourly)
+    summary, rows = run(CONFIG, manifest, tmp_path / "l.csv", tmp_path / "c.csv",
+                        paths=paths, own_meta_path=tmp_path / "n.csv",
+                        mapillary_meta_path=tmp_path / "n.csv")
+    assert rows[0]["pm25_ugm3"] == "300.00"          # kept, not dropped
+    assert rows[0]["label_outlier_flag"] == "true"   # but flagged
+    assert summary["outliers"] == 1
+
+
+# --- unregistered sites are flagged for naming (D53) -------------------------------
+
+
+def test_an_unregistered_site_is_labelled_from_gps_but_flagged(tmp_path):
+    manifest = write_manifest(tmp_path / "manifest.csv", [{"site": "somewhere_new"}])
+    meta = tmp_path / "own_meta.csv"
+    with meta.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["id", "latitude", "longitude"])
+        writer.writeheader()
+        writer.writerow({"id": "own_000000000000", "latitude": "27.661062",
+                         "longitude": "85.347716"})
+    paths = write_openaq(
+        tmp_path,
+        [{"station_id": "1", "name": "Near", "latitude": 27.661062,
+          "longitude": 85.347716, "station_type": "lowcost", "provider": "AirGradient"}],
+        [{"station_id": "1", "hour_utc": "2026-12-06T02:00:00Z", "pm25": "50.0",
+          "n_sensors": "1", "source": "openaq"}],
+    )
+    summary, rows = run(CONFIG, manifest, tmp_path / "l.csv", tmp_path / "c.csv",
+                        paths=paths, own_meta_path=meta,
+                        mapillary_meta_path=tmp_path / "n.csv")
+    assert rows[0]["pm25_ugm3"] == "50.00"            # labelled, because GPS was there
+    assert rows[0]["site_registered"] == "false"      # but the place still needs a name
+    assert summary["unregistered_sites"] == ["somewhere_new"]
+
+
+def test_a_registered_site_is_not_flagged(tmp_path):
+    manifest = write_manifest(tmp_path / "manifest.csv", [{}])
+    paths = write_openaq(tmp_path, [], [])
+    summary, rows = run(CONFIG, manifest, tmp_path / "l.csv", tmp_path / "c.csv",
+                        paths=paths, own_meta_path=tmp_path / "n.csv",
+                        mapillary_meta_path=tmp_path / "n.csv")
+    assert rows[0]["site_registered"] == "true"
+    assert summary["unregistered_sites"] == []
+
+
+# --- per-tier reporting (D53) ------------------------------------------------------
+
+
+def test_label_groups_are_counted_per_tier(tmp_path):
+    # Metrics must be quoted per tier, never pooled, so the summary has to give the
+    # independent sample size for each tier separately.
+    manifest = write_manifest(tmp_path / "manifest.csv", [
+        {"sequence": "seqA"}, {"sequence": "seqB", "taken_at_utc": "2026-12-06T05:10:00Z"},
+    ])
+    paths = write_openaq(
+        tmp_path,
+        [{"station_id": "1", "name": "Official", "latitude": 27.661062,
+          "longitude": 85.347716, "station_type": "official", "provider": "AirNow"},
+         {"station_id": "2", "name": "Lowcost", "latitude": 27.661062,
+          "longitude": 85.347716, "station_type": "lowcost", "provider": "AirGradient"}],
+        [{"station_id": "1", "hour_utc": "2026-12-06T02:00:00Z", "pm25": "50.0",
+          "n_sensors": "1", "source": "openaq"},
+         {"station_id": "2", "hour_utc": "2026-12-06T05:00:00Z", "pm25": "60.0",
+          "n_sensors": "1", "source": "openaq"}],
+    )
+    summary, _ = run(CONFIG, manifest, tmp_path / "l.csv", tmp_path / "c.csv",
+                     paths=paths, own_meta_path=tmp_path / "n.csv",
+                     mapillary_meta_path=tmp_path / "n.csv")
+    assert summary["groups_by_tier"] == {"A": 1, "L": 1}

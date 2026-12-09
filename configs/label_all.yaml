@@ -37,6 +37,37 @@ plausibility:
   min_pm25_ugm3: 0.1
   max_pm25_ugm3: 1000.0
 
+# Distance is kept as a COVARIATE rather than a tighter filter (log.md D53, user decision
+# 2026-12-09). The plan's 5 km radius stays: tightening to 3 km would cut the Mapillary set
+# from 481 independent label groups to 217 and lose a city, weakening leave-one-city-out,
+# which is the main scientific claim. The cost of keeping 5 km is real - readings across
+# stations within 5 km of one photo differ by 51.3 ug/m3 on average - so it is measured and
+# reported instead of hidden: every row carries station_distance_km, distance_bin,
+# station_spread_ugm3, and within_2km for the tight-radius robustness check.
+distance_bins: [1.0, 2.0, 3.0, 5.0]
+
+# The robustness subset: results are also reported on these alone, to show whether the
+# 5 km radius is doing damage.
+robustness_radius_km: 2.0
+
+# Suspect readings are FLAGGED, NEVER DROPPED (D53, user decision). An automated rule
+# cannot tell a faulty sensor from a genuine local spike - a kiln, a fire, a traffic jam are
+# all real pollution that looks like an outlier - and silently deleting those would bias the
+# dataset towards the ordinary, which is the opposite of what this project needs. So each
+# candidate records how far it sits from the median of the stations in range, and that is
+# left for analysis to use.
+#
+# Context: one station reported 138 ug/m3 while a station 1 km from the same photo reported
+# 50. It did not win (distance ordering saw to that), but nothing would have caught it.
+outlier_flag:
+  min_candidates: 3      # below this a median means nothing, so nothing is flagged
+  abs_ugm3: 25.0         # flag a deviation larger than this ...
+  ratio: 2.0             # ... or a reading more than this many times the median, or under 1/this
+  ratio_min_ugm3: 25.0   # but the ratio test only applies once the median is at least this.
+                         # Near clean air a factor of two is a few ug/m3: without the floor
+                         # the flag fired on 3 of our 18 photos on ordinary good days and
+                         # stopped carrying information.
+
 sources:
   # ---------------------------------------------------------------------------------
   # Hourly means in native ug/m3. The broadest source: 92 stations, official and

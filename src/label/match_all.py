@@ -98,6 +98,8 @@ LABEL_COLUMNS: list[str] = [
     "latitude",
     "longitude",
     "position_source",          # exif_gps | photo_metadata | site_config
+    "site_registered",          # "false" when the site is not in the config: label is fine
+                                # (GPS drove it) but the place still needs naming for the paper
     "in_kathmandu_valley",
     "pm25_ugm3",                # the chosen label
     "label_quality",            # A/B/C/L, or the daily letter (see config)
@@ -108,6 +110,8 @@ LABEL_COLUMNS: list[str] = [
     "station_type",
     "station_provider",
     "station_distance_km",
+    "distance_bin",             # distance is a covariate, not a filter (D53)
+    "within_2km",               # the tight-radius robustness subset
     "time_gap_min",
     "reading_time_utc",
     "match_basis",
@@ -123,13 +127,19 @@ LABEL_COLUMNS: list[str] = [
     "source_spread_ugm3",       # max - min across the BEST candidate of each source: the
                                 # disagreement between sources at comparable distance
     "dropped_implausible",      # candidates rejected by the plausibility floor
+    "median_pm25_in_range",     # median of every candidate for this photo
+    "label_deviation_ugm3",     # chosen label minus that median, signed
+    "label_outlier_flag",       # "true" when the chosen label is far from its neighbours.
+                                # FLAG ONLY - never dropped: a genuine local spike and a
+                                # faulty sensor are indistinguishable from one reading (D53)
     "unlabelled_reason",
 ]
 
 CANDIDATE_COLUMNS: list[str] = [
     "photo_id", "chosen", "rank", "label_source", "pm25_ugm3", "label_quality",
     "resolution", "station_id", "station", "station_type", "station_distance_km",
-    "time_gap_min", "reading_time_utc", "match_basis", "native_units", "notes",
+    "time_gap_min", "reading_time_utc", "match_basis", "native_units",
+    "deviation_from_median_ugm3", "outlier_flag", "notes",
 ]
 
 
@@ -239,6 +249,42 @@ def label_group_of(photo: dict[str, str], taken_at: datetime) -> str:
 # --- choosing between offers ------------------------------------------------------
 
 
+def distance_bin(distance_km: float, bins: list[float]) -> str:
+    """Return a human-readable distance band, so results can be split by it."""
+    low = 0.0
+    for edge in bins:
+        if distance_km <= edge:
+            return f"<={edge:g}km" if low == 0.0 else f"{low:g}-{edge:g}km"
+        low = edge
+    return f">{low:g}km"
+
+
+def flag_outlier(value: float, values: list[float], config: dict) -> tuple[str, str, str]:
+    """Return (median, signed deviation, flag) for one reading against its neighbours.
+
+    Flagging only. A faulty sensor and a genuine local spike - a kiln, a fire, a traffic
+    jam - look identical in a single reading, and dropping the second kind would bias the
+    dataset towards ordinary air, which is the opposite of what this project needs (D53).
+    """
+    rules = config.get("outlier_flag") or {}
+    if len(values) < rules.get("min_candidates", 3):
+        return "", "", ""
+    ordered = sorted(values)
+    middle = len(ordered) // 2
+    median = (ordered[middle] if len(ordered) % 2
+              else (ordered[middle - 1] + ordered[middle]) / 2)
+    deviation = value - median
+    ratio = rules.get("ratio", 2.0)
+    # The ratio test only applies above a concentration floor. Near clean air a factor of
+    # two is a few ug/m3 and harmless, so without this guard the rule fires constantly on
+    # good days and the flag stops meaning anything.
+    ratio_applies = median >= rules.get("ratio_min_ugm3", 25.0)
+    flagged = abs(deviation) > rules.get("abs_ugm3", 25.0) or (
+        ratio_applies and (value > median * ratio or value < median / ratio)
+    )
+    return f"{median:.2f}", f"{deviation:+.2f}", str(flagged).lower()
+
+
 def plausible(candidate: Candidate, config: dict) -> bool:
     """Is this reading physically possible?
 
@@ -332,6 +378,9 @@ def label_photo(
         photo, own_gps, mapillary_gps, config
     )
     row["position_source"] = position_source
+    row["site_registered"] = str(
+        photo["site"] in (config.get("sites") or {})
+    ).lower()
     if latitude is None or longitude is None:
         row["unlabelled_reason"] = problem
         return row, []
@@ -355,8 +404,10 @@ def label_photo(
     row["n_candidates"] = str(len(ranked))
     row["n_sources_offering"] = str(len({c.source for c, _ in ranked}))
 
+    all_values = [c.pm25_ugm3 for c, _ in ranked]
     candidate_rows: list[dict[str, str]] = []
     for position, (candidate, tier) in enumerate(ranked, start=1):
+        _median, deviation, flag = flag_outlier(candidate.pm25_ugm3, all_values, config)
         candidate_rows.append({
             "photo_id": photo["id"],
             "chosen": "true" if position == 1 else "false",
@@ -374,6 +425,8 @@ def label_photo(
             "reading_time_utc": candidate.reading_time_utc,
             "match_basis": candidate.match_basis,
             "native_units": str(candidate.native_units).lower(),
+            "deviation_from_median_ugm3": deviation,
+            "outlier_flag": flag,
             "notes": "; ".join(f"{k}={v}" for k, v in candidate.notes.items() if v),
         })
 
@@ -400,6 +453,11 @@ def label_photo(
         "station_type": best.station_type,
         "station_provider": best.provider,
         "station_distance_km": f"{best.distance_km:.2f}",
+        "distance_bin": distance_bin(best.distance_km, config.get("distance_bins")
+                                     or [1.0, 2.0, 3.0, 5.0]),
+        "within_2km": str(
+            best.distance_km <= config.get("robustness_radius_km", 2.0)
+        ).lower(),
         "time_gap_min": "" if best.time_gap_min is None else f"{best.time_gap_min:.1f}",
         "reading_time_utc": best.reading_time_utc,
         "match_basis": best.match_basis,
@@ -409,6 +467,12 @@ def label_photo(
             f"{max(best_per_source.values()) - min(best_per_source.values()):.2f}"
             if len(best_per_source) > 1 else ""
         ),
+    })
+    median, deviation, flag = flag_outlier(best.pm25_ugm3, all_values, config)
+    row.update({
+        "median_pm25_in_range": median,
+        "label_deviation_ugm3": deviation,
+        "label_outlier_flag": flag,
     })
     runner_up = next(
         ((c, t) for c, t in ranked[1:] if c.source != best.source), None
@@ -498,6 +562,18 @@ def summarise(rows: list[dict[str, str]], adapters: dict[str, object]) -> dict:
         "source_spreads": [float(r["source_spread_ugm3"]) for r in labelled
                            if r["source_spread_ugm3"]],
         "dropped_implausible": sum(int(r["dropped_implausible"] or 0) for r in rows),
+        "by_distance_bin": collections.Counter(r["distance_bin"] for r in labelled),
+        "within_2km": sum(1 for r in labelled if r["within_2km"] == "true"),
+        "within_2km_groups": len({r["label_group"] for r in labelled
+                                  if r["within_2km"] == "true"}),
+        "outliers": sum(1 for r in labelled if r["label_outlier_flag"] == "true"),
+        "unregistered_sites": sorted({
+            r["site"] for r in rows if r["site_registered"] == "false"
+        }),
+        "groups_by_tier": {
+            tier: len({r["label_group"] for r in labelled if r["label_quality"] == tier})
+            for tier in sorted({r["label_quality"] for r in labelled})
+        },
     }
 
 
@@ -514,12 +590,25 @@ def print_summary(summary: dict) -> None:
     for title, key in (
         ("by label source", "by_source"), ("by tier", "by_tier"),
         ("by resolution", "by_resolution"), ("by position", "by_position"),
-        ("by dataset", "by_dataset"),
+        ("by dataset", "by_dataset"), ("by distance", "by_distance_bin"),
     ):
         if summary[key]:
             inner = ", ".join(f"{name}={count}"
                               for name, count in sorted(summary[key].items()))
             print(f"  {title:16s} {inner}")
+    if summary["groups_by_tier"]:
+        inner = ", ".join(f"{tier}={count}"
+                          for tier, count in summary["groups_by_tier"].items())
+        print(f"  groups by tier   {inner}   <- quote metrics PER TIER, never pooled")
+    print(f"  within 2 km      {summary['within_2km']} photo(s), "
+          f"{summary['within_2km_groups']} group(s)   <- tight-radius robustness subset")
+    if summary["outliers"]:
+        print(f"  flagged          {summary['outliers']} label(s) far from their "
+              f"neighbours (flagged, NOT dropped)")
+    if summary["unregistered_sites"]:
+        print(f"  NAME THESE SITES {', '.join(summary['unregistered_sites'])}")
+        print("                   (labelled fine from GPS, but a site needs a real name "
+              "before it can be reported)")
     if summary["dropped_implausible"]:
         print(f"  dropped          {summary['dropped_implausible']} implausible reading(s) "
               f"(e.g. a PM2.5 of exactly 0)")
