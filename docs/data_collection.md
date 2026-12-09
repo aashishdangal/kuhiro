@@ -141,6 +141,17 @@ Dashcam drives capture a frame every 2–3 m, which gives hundreds of near-ident
 - **The main label is the nearest station's PM2.5** for that hour:
   - Use the nearest **official** station within 5 km if one has data.
   - Otherwise use the nearest **low-cost** sensor within 5 km, and give it tier L (§7.5).
+- **Amendment, agreed with the user 2026-12-09 (log.md D51).** "Nearest" means nearest
+  *eligible* station: a monitor sited to measure a specific emission source is excluded by
+  `excluded_stations` in `configs/label_station.yaml`, before distance is considered. A
+  brick-kiln monitor was otherwise going to label 7 of our 18 handheld photos with a plume
+  reading. This is the §7 rule that open question 3 warns about; **only hand-found sites are
+  excluded so far, and nothing yet screens the Mapillary stations across Nepal.**
+- **Also D51:** our own handheld photos are labelled from OpenAQ hourly means
+  (`src/label/match_openaq.py`), not the aqicn station log, which is kept as a cross-check.
+  The nearest eligible station to Imadol is 0.74 km away and reports native µg/m³, so no AQI
+  inversion enters the label. Tiers A–C are unreachable there: no official station is within
+  5 km and both AirNow monitors stopped before the photos were taken.
 - Columns:
   - `pm25`: the main label (µg/m³)
   - `log_pm25` = ln(1 + pm25), used as the training target

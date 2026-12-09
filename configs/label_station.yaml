@@ -79,6 +79,41 @@ breakpoint_table: legacy
 official_stations: []
   # - "Ratna Park, Kathmandu"     # example: add the station_id or exact station name
 
+# Stations that must never label a photo, whatever the distance, matched on station_id or
+# exact name. This exists because "nearest station" and "most representative station" are
+# not the same thing, which is open question 3 in CLAUDE.md.
+#
+# A monitor sited to measure a specific emission source reads that source's plume, not the
+# valley haze a skyline photo shows. Labelling a photo from one teaches the model that a
+# clear sky means whatever the kiln was doing that hour. Exclusion is the honest choice:
+# the photo falls through to the next station out, or goes unlabelled.
+#
+# Every entry needs a reason. Removing one changes labels, so it is a log.md decision.
+excluded_stations:
+  - id: "6484977"    # Farsidol Brick Industry Area, 1.75 km from Imadol. Sited at a brick
+                     # kiln cluster to monitor it. Would otherwise have labelled 7 of our
+                     # 18 handheld photos (log.md D51).
+  - id: "6551523"    # Farsidol Brick Industry Area (second entry, no data). Same site.
+  - id: "5710077"    # CEN-SR-02: Farsidol Brick Factories, 6.56 km. Same kiln cluster.
+  - id: "5699844"    # Farsidol Relocated, 7.16 km. Same monitoring programme.
+
+# Label source for our own handheld photos (log.md D51).
+#
+# "openaq"  - data/interim/aq_hourly.csv: hourly means in native ug/m3. The nearest
+#             station to Imadol is 0.74 km away and the series covers every photo date.
+# "aqicn"   - data/raw/aqms/station_log_*.csv via src.label.station_log: 30-minute
+#             instantaneous US-AQI values, inverted to ug/m3. Nearest station 3.79 km.
+#
+# OpenAQ is primary because it is 5x closer and needs no AQI inversion. aqicn is kept as
+# an independent cross-check: the two disagreed by up to 5x on the same photo, which is a
+# measurement-uncertainty result worth reporting rather than hiding.
+own_photo_labels:
+  primary: openaq
+  cross_check: aqicn
+  # An hourly mean covers the photo's own clock hour, or the hour either side. Same-hour
+  # is always preferred, at any allowed distance, before an adjacent hour is considered.
+  allow_adjacent_hour: true
+
 # Tier rules. `station_type: official` means the rule is unavailable to an unverified
 # sensor. Checked best-first, so a photo earns the best tier its distance, time gap and
 # station type allow.
