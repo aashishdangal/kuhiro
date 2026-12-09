@@ -96,6 +96,10 @@ excluded_stations:
   - id: "6551523"    # Farsidol Brick Industry Area (second entry, no data). Same site.
   - id: "5710077"    # CEN-SR-02: Farsidol Brick Factories, 6.56 km. Same kiln cluster.
   - id: "5699844"    # Farsidol Relocated, 7.16 km. Same monitoring programme.
+  - id: "doenv_simara"
+    name: "Simara"   # Fails validation against its own daily series (log.md D49): r = 0.585
+                     # and a 13.31 ug/m3 median daily difference, where every other DoENV
+                     # station is better than 3.5. Excluded from labelling, not just flagged.
 
 # Label source for our own handheld photos (log.md D51).
 #
