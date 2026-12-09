@@ -4,7 +4,13 @@ from pathlib import Path
 import pytest
 
 from src.ingest.manifest import COLUMNS as MANIFEST_COLUMNS
-from src.label.match_station import COLUMNS, haversine_km, load_config, match
+from src.label.match_station import (
+    COLUMNS,
+    haversine_km,
+    load_config,
+    match,
+    write_back_tiers,
+)
 
 # Tiers follow docs/data_collection.md 7.5 as adopted in log.md D23. A rule asking for
 # an official station is closed to any sensor not named in official_stations.
@@ -182,3 +188,100 @@ def test_the_repo_config_loads_with_the_sites_we_actually_hold_photos_for():
     assert list(config["tiers"]) == ["A", "B", "C", "L"]
     # No station has been verified as official yet, so nothing can beat tier L.
     assert config["official_stations"] == []
+
+
+# --- writing the earned tier back into the manifest -------------------------------
+
+
+def read_manifest(path: Path) -> list[dict[str, str]]:
+    return list(csv.DictReader(path.open(encoding="utf-8")))
+
+
+def test_write_back_sets_the_earned_tier(tmp_path):
+    manifest = write_manifest(tmp_path / "manifest.csv", [{}])
+    measurements = write_measurements(
+        tmp_path / "measurements.csv", [{"reading_time_utc": "2026-12-01T05:41:00Z"}]
+    )
+    _, rows = match(CONFIG, manifest, measurements, tmp_path / "labels.csv")
+    counts = write_back_tiers(rows, manifest)
+
+    assert counts == {"rows": 1, "changed": 1, "cleared": 0, "not_matched": 0}
+    assert read_manifest(manifest)[0]["label_quality"] == "L"
+
+
+def test_write_back_leaves_an_unlabelled_photo_unlabelled(tmp_path):
+    # The reading is 5 hours away, well outside the 60-minute window.
+    manifest = write_manifest(tmp_path / "manifest.csv", [{}])
+    measurements = write_measurements(
+        tmp_path / "measurements.csv", [{"reading_time_utc": "2026-12-01T10:30:00Z"}]
+    )
+    _, rows = match(CONFIG, manifest, measurements, tmp_path / "labels.csv")
+    counts = write_back_tiers(rows, manifest)
+
+    assert counts["changed"] == 0
+    assert read_manifest(manifest)[0]["label_quality"] == "unlabelled"
+
+
+def test_write_back_clears_a_tier_whose_reading_has_gone(tmp_path):
+    # A photo that already carries a tier, but this run can no longer label it: the
+    # manifest must stop claiming a label rather than keep a stale one.
+    manifest = write_manifest(tmp_path / "manifest.csv", [{"label_quality": "L"}])
+    measurements = write_measurements(
+        tmp_path / "measurements.csv", [{"reading_time_utc": "2026-12-01T10:30:00Z"}]
+    )
+    _, rows = match(CONFIG, manifest, measurements, tmp_path / "labels.csv")
+    counts = write_back_tiers(rows, manifest)
+
+    assert counts["cleared"] == 1
+    assert read_manifest(manifest)[0]["label_quality"] == "unlabelled"
+
+
+def test_write_back_touches_nothing_but_label_quality(tmp_path):
+    manifest = write_manifest(tmp_path / "manifest.csv", [{}])
+    before = read_manifest(manifest)[0]
+    measurements = write_measurements(
+        tmp_path / "measurements.csv", [{"reading_time_utc": "2026-12-01T05:41:00Z"}]
+    )
+    _, rows = match(CONFIG, manifest, measurements, tmp_path / "labels.csv")
+    write_back_tiers(rows, manifest)
+
+    after = read_manifest(manifest)[0]
+    assert list(after) == MANIFEST_COLUMNS
+    for column in MANIFEST_COLUMNS:
+        if column != "label_quality":
+            assert after[column] == before[column], column
+
+
+def test_write_back_leaves_other_datasets_alone(tmp_path):
+    # A pretraining photo carries tier D, which the station matcher never sees. Its cell
+    # must survive untouched - clearing it would destroy a label we did not produce.
+    manifest = write_manifest(tmp_path / "manifest.csv", [
+        {},
+        {"id": "india_nepal_x", "dataset": "india_nepal", "source": "kaggle",
+         "label_quality": "D"},
+    ])
+    measurements = write_measurements(
+        tmp_path / "measurements.csv", [{"reading_time_utc": "2026-12-01T05:41:00Z"}]
+    )
+    _, rows = match(CONFIG, manifest, measurements, tmp_path / "labels.csv")
+    counts = write_back_tiers(rows, manifest)
+
+    assert counts["not_matched"] == 1
+    kept = {r["id"]: r["label_quality"] for r in read_manifest(manifest)}
+    assert kept["own_000000000000"] == "L"
+    assert kept["india_nepal_x"] == "D"
+
+
+def test_write_back_refuses_a_header_it_does_not_recognise(tmp_path):
+    manifest = tmp_path / "manifest.csv"
+    manifest.write_text("id,label_quality\nown_1,unlabelled\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="manifest header"):
+        write_back_tiers([{"photo_id": "own_1", "label_quality": "L"}], manifest)
+
+
+def test_write_back_refuses_a_non_station_tier(tmp_path):
+    manifest = write_manifest(tmp_path / "manifest.csv", [{}])
+    with pytest.raises(ValueError, match="station tier"):
+        write_back_tiers(
+            [{"photo_id": "own_000000000000", "label_quality": "D"}], manifest
+        )

@@ -1,6 +1,15 @@
 """Schema and validation for data/manifest.csv (one row per photo).
 
-The manifest is append-only: new photos add rows, existing rows are never rewritten.
+Rows are append-only in the sense that matters: a photo's identity never changes.
+New photos add rows; ids, paths, hashes and timestamps are never rewritten, and rows
+are never removed or reordered.
+
+The one exception is `label_quality`, which the labeller refreshes in place
+(`src.label.match_station --write-back`). It is a *derived* column: the tier a photo
+earns depends on which station readings have arrived, so it changes as the station log
+grows, while everything else about the photo is fixed at ingest. The label itself and
+its full provenance live in data/processed/labels_station.csv; the manifest carries only
+the tier letter, as a summary.
 """
 
 from __future__ import annotations
@@ -75,9 +84,15 @@ STATION_TYPES = {"official", "lowcost"}
 # model fills it in after download.
 VIEW_TYPES = {"galli", "street", "open", "skyline", "unknown"}
 
-# Datasets we label ourselves, so the manifest carries no tier at ingest. The pretraining
+# Datasets we label ourselves, so the manifest carries no tier at ingest: it says
+# "unlabelled" until the labeller runs and writes the earned tier back. The pretraining
 # sets ship their own labels and are allowed a tier straight away.
 SELF_LABELLED = {"own", "mapillary", "webcam", "station_camera"}
+
+# Tiers the labeller can assign to a photo we label ourselves. Tier D is deliberately
+# absent: a daily mean or forecast value is only ever a pretraining label, so a photo we
+# matched to a station must never end up carrying it.
+STATION_TIERS = {"A", "B", "C", "L"}
 
 
 def validate_row(row: dict[str, str]) -> list[str]:
@@ -101,10 +116,17 @@ def validate_row(row: dict[str, str]) -> list[str]:
     if row["tz_assumed"] not in {"true", "false"}:
         problems.append("tz_assumed must be 'true' or 'false'")
 
-    # Photos we label ourselves get their tier later, from the labeller, so the manifest
-    # says "unlabelled" until then.
-    if row["dataset"] in SELF_LABELLED and row["label_quality"] != "unlabelled":
-        problems.append(f"{row['dataset']} photos must be 'unlabelled' in the manifest")
+    # Photos we label ourselves carry no tier at ingest ("unlabelled"); the labeller
+    # writes back a station tier once a reading is matched. Anything else - above all
+    # tier D, which means a daily or forecast value - cannot have come from the labeller.
+    if row["dataset"] in SELF_LABELLED and row["label_quality"] not in (
+        STATION_TIERS | {"unlabelled"}
+    ):
+        problems.append(
+            f"{row['dataset']} photos may only be 'unlabelled' or a station tier "
+            f"({'/'.join(sorted(STATION_TIERS))}) in the manifest, "
+            f"not {row['label_quality']!r}"
+        )
 
     ts = row["taken_at_utc"]
     if ts and not ts.endswith("Z"):

@@ -22,11 +22,15 @@ from __future__ import annotations
 import argparse
 import csv
 import math
+import os
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
 import yaml
 
+from src.ingest.manifest import COLUMNS as MANIFEST_COLUMNS
+from src.ingest.manifest import STATION_TIERS
 from src.label.station_log import INTERIM_PATH, load_measurements
 
 MANIFEST_PATH = Path("data/manifest.csv")
@@ -217,13 +221,86 @@ def match_photo(
     return base
 
 
+def write_back_tiers(
+    label_rows: list[dict[str, str]],
+    manifest_path: Path = MANIFEST_PATH,
+) -> dict[str, int]:
+    """Copy each photo's earned tier into the manifest's `label_quality` column.
+
+    `label_quality` is the one derived column in the manifest: the tier depends on which
+    station readings have arrived, so it is refreshed on every labelling run, while the
+    photo's identity (id, path, hash, timestamp) stays exactly as ingested.
+
+    Only the `label_quality` cell of a photo we actually matched is touched. A photo that
+    could not be labelled is reset to "unlabelled", so a tier never outlives the reading
+    that earned it - if a snapshot is rebuilt and a reading disappears, the manifest stops
+    claiming a label. Rows are never added, removed or reordered, and the row count is
+    asserted unchanged before anything is written.
+
+    The file is replaced atomically via a temporary file in the same directory, so an
+    interrupted run cannot leave a half-written manifest.
+    """
+    tier_of: dict[str, str] = {}
+    for row in label_rows:
+        tier = row["label_quality"]
+        if tier and tier not in STATION_TIERS:
+            raise ValueError(
+                f"refusing to write tier {tier!r} for {row['photo_id']} into the manifest: "
+                f"only {sorted(STATION_TIERS)} are station tiers"
+            )
+        tier_of[row["photo_id"]] = tier or "unlabelled"
+
+    with manifest_path.open(newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames != MANIFEST_COLUMNS:
+            raise RuntimeError(
+                f"manifest header is {reader.fieldnames}, expected {MANIFEST_COLUMNS}; "
+                "not rewriting it"
+            )
+        rows = list(reader)
+
+    counts = {"rows": len(rows), "changed": 0, "cleared": 0, "not_matched": 0}
+    for row in rows:
+        if row["id"] not in tier_of:
+            # A photo the matcher never saw (another dataset, or ingested after this
+            # run): leave its cell exactly as it is.
+            continue
+        tier = tier_of[row["id"]]
+        if row["label_quality"] == tier:
+            continue
+        if tier == "unlabelled":
+            counts["cleared"] += 1
+        else:
+            counts["changed"] += 1
+        row["label_quality"] = tier
+
+    counts["not_matched"] = sum(1 for r in rows if r["id"] not in tier_of)
+    assert len(rows) == counts["rows"], "row count changed; refusing to write"
+
+    directory = manifest_path.parent
+    with tempfile.NamedTemporaryFile(
+        "w", newline="", encoding="utf-8", dir=directory, delete=False,
+        prefix=manifest_path.name + ".", suffix=".tmp",
+    ) as tmp:
+        writer = csv.DictWriter(tmp, fieldnames=MANIFEST_COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+        tmp_path = Path(tmp.name)
+    os.replace(tmp_path, manifest_path)
+    return counts
+
+
 def match(
     config: dict,
     manifest_path: Path = MANIFEST_PATH,
     measurements_path: Path = INTERIM_PATH,
     out_path: Path = OUTPUT_PATH,
-) -> dict[str, int]:
-    """Match every own photo in the manifest. Returns counts for the run summary."""
+) -> tuple[dict[str, int], list[dict[str, str]]]:
+    """Match every own photo in the manifest.
+
+    Returns the counts for the run summary and the label rows that were written, so the
+    caller can pass them to `write_back_tiers` without re-reading the output file.
+    """
     measurements = load_measurements(measurements_path)
     grouped = readings_by_station(measurements)
     positions = station_positions(measurements)
@@ -257,7 +334,7 @@ def match(
         writer = csv.DictWriter(f, fieldnames=COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
-    return counts
+    return counts, rows
 
 
 def load_config(path: Path = DEFAULT_CONFIG) -> dict:
@@ -272,14 +349,28 @@ def main() -> int:
     parser.add_argument("--manifest", type=Path, default=MANIFEST_PATH)
     parser.add_argument("--measurements", type=Path, default=INTERIM_PATH)
     parser.add_argument("--out", type=Path, default=OUTPUT_PATH)
+    parser.add_argument(
+        "--no-write-back", dest="write_back", action="store_false",
+        help="leave data/manifest.csv alone instead of refreshing its label_quality column",
+    )
     args = parser.parse_args()
 
-    counts = match(load_config(args.config), args.manifest, args.measurements, args.out)
+    counts, rows = match(
+        load_config(args.config), args.manifest, args.measurements, args.out
+    )
     print(f"Wrote {args.out}")
     for key, value in counts.items():
         print(f"  {key:14s} {value}")
     if counts["own_photos"] == 0:
         print("  (no own photos in the manifest yet - ingest some with /add-photo-batch)")
+
+    if args.write_back:
+        written = write_back_tiers(rows, args.manifest)
+        print(f"\nRefreshed label_quality in {args.manifest}")
+        print(f"  {'rows':14s} {written['rows']}")
+        print(f"  {'tier set':14s} {written['changed']}")
+        print(f"  {'tier cleared':14s} {written['cleared']}")
+        print(f"  {'left alone':14s} {written['not_matched']} (not this run\'s dataset)")
     return 0
 
 

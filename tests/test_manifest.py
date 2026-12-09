@@ -35,15 +35,25 @@ def test_unknown_label_quality_rejected():
     assert any("label_quality" in p for p in validate_row(make_row(label_quality="E")))
 
 
-def test_own_photo_cannot_have_label_in_manifest():
-    assert validate_row(make_row(label_quality="A")) != []
+def test_own_photo_may_carry_a_station_tier_written_back_by_the_labeller():
+    # label_quality is the manifest's one derived column: the labeller refreshes it in
+    # place once a station reading is matched (src.label.match_station --write-back).
+    assert validate_row(make_row(label_quality="A")) == []
+    assert validate_row(make_row(label_quality="L")) == []
 
 
-def test_mapillary_photo_cannot_have_label_in_manifest():
-    # Mapillary labels are assigned by the dataset build, not at ingest.
+def test_own_photo_cannot_carry_a_pretraining_tier():
+    # Tier D means a daily mean or forecast value. No station match can produce it, so
+    # it must never appear on a photo we label ourselves.
+    assert any("station tier" in p for p in validate_row(make_row(label_quality="D")))
+
+
+def test_mapillary_photo_may_carry_a_station_tier():
+    # Mapillary tiers come from the dataset build rather than ingest, but they are the
+    # same A/B/C/L letters and land in the same column.
     row = make_row(id="mapillary_x", dataset="mapillary", source="mapillary",
                    sequence="seq123", label_quality="B")
-    assert any("unlabelled" in p for p in validate_row(row))
+    assert validate_row(row) == []
 
 
 def test_mapillary_photo_is_valid_while_unlabelled():
