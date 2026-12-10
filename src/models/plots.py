@@ -108,3 +108,29 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def season_learning_curve(path: Path, out: Path) -> None:
+    """Error against in-season training days, for each season that has enough of them."""
+    import json
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    fig, ax = plt.subplots(figsize=(7, 4.6))
+    for season, curve in data["curves"].items():
+        points = curve.get("points") or []
+        if len(points) < 3:
+            continue
+        x = [p["train_days_in_season"] for p in points]
+        y = [p["mae_ugm3_mean"] for p in points]
+        err = [p["mae_ugm3_stdev"] for p in points]
+        ax.errorbar(x, y, yerr=err, marker="o", capsize=3, linewidth=1.6,
+                    label=f"{season} (n={curve['total_groups']})")
+    ax.set_xlabel("days of that season in the training set")
+    ax.set_ylabel("mean absolute error on held-out days of that season (ug/m3)")
+    ax.set_title("Every in-season day buys accuracy, and 16 days is not yet enough\n"
+                 "winter currently has 7 days in total")
+    ax.legend(fontsize=8)
+    ax.grid(alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150)
+    plt.close(fig)

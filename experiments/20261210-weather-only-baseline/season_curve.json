@@ -1,0 +1,207 @@
+{
+  "setup": {
+    "seed": 20261210,
+    "repeats": 25,
+    "k_days": [
+      0,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "unit": "label groups; k counted in DAYS of the target season"
+  },
+  "season_sizes": {
+    "monsoon": {
+      "groups": 202,
+      "days": 44
+    },
+    "post-monsoon": {
+      "groups": 184,
+      "days": 28
+    },
+    "pre-monsoon": {
+      "groups": 75,
+      "days": 22
+    },
+    "winter": {
+      "groups": 10,
+      "days": 7
+    }
+  },
+  "curves": {
+    "post-monsoon": {
+      "season": "post-monsoon",
+      "total_groups": 184,
+      "total_days": 28,
+      "test_day_fraction": 0.3,
+      "repeats": 25,
+      "points": [
+        {
+          "train_days_in_season": 0,
+          "approx_groups_added": 0,
+          "mae_ugm3_mean": 24.07932110128393,
+          "mae_ugm3_stdev": 8.245376765013322,
+          "spearman_mean": 0.41347645854136766,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 2,
+          "approx_groups_added": 8,
+          "mae_ugm3_mean": 20.659207574435435,
+          "mae_ugm3_stdev": 7.284746136817294,
+          "spearman_mean": 0.4612010419383959,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 4,
+          "approx_groups_added": 15,
+          "mae_ugm3_mean": 20.19508972537826,
+          "mae_ugm3_stdev": 6.213050064683336,
+          "spearman_mean": 0.4234975549973444,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 8,
+          "approx_groups_added": 55,
+          "mae_ugm3_mean": 17.680819501890756,
+          "mae_ugm3_stdev": 4.70946184739178,
+          "spearman_mean": 0.540676405906706,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 16,
+          "approx_groups_added": 124,
+          "mae_ugm3_mean": 16.54482083530421,
+          "mae_ugm3_stdev": 4.439023940621718,
+          "spearman_mean": 0.5311955095958423,
+          "n_fits": 25
+        }
+      ]
+    },
+    "monsoon": {
+      "season": "monsoon",
+      "total_groups": 202,
+      "total_days": 44,
+      "test_day_fraction": 0.3,
+      "repeats": 25,
+      "points": [
+        {
+          "train_days_in_season": 0,
+          "approx_groups_added": 0,
+          "mae_ugm3_mean": 10.154188968485043,
+          "mae_ugm3_stdev": 1.868832393221972,
+          "spearman_mean": 0.18018077543379596,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 2,
+          "approx_groups_added": 3,
+          "mae_ugm3_mean": 9.464345215598861,
+          "mae_ugm3_stdev": 2.9740159882369297,
+          "spearman_mean": 0.211501810581044,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 4,
+          "approx_groups_added": 42,
+          "mae_ugm3_mean": 9.040329502133414,
+          "mae_ugm3_stdev": 2.4334335571927594,
+          "spearman_mean": 0.2768642510877739,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 8,
+          "approx_groups_added": 50,
+          "mae_ugm3_mean": 8.457619071242679,
+          "mae_ugm3_stdev": 2.269339581473636,
+          "spearman_mean": 0.2625116581269677,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 16,
+          "approx_groups_added": 77,
+          "mae_ugm3_mean": 7.8635895418145445,
+          "mae_ugm3_stdev": 1.723930476105139,
+          "spearman_mean": 0.19889539786703025,
+          "n_fits": 25
+        }
+      ]
+    },
+    "pre-monsoon": {
+      "season": "pre-monsoon",
+      "total_groups": 75,
+      "total_days": 22,
+      "test_day_fraction": 0.3,
+      "repeats": 25,
+      "points": [
+        {
+          "train_days_in_season": 0,
+          "approx_groups_added": 0,
+          "mae_ugm3_mean": 22.07743370269634,
+          "mae_ugm3_stdev": 5.987262784059353,
+          "spearman_mean": 0.09893058646194991,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 2,
+          "approx_groups_added": 15,
+          "mae_ugm3_mean": 22.6942479418998,
+          "mae_ugm3_stdev": 5.52494083075002,
+          "spearman_mean": 0.043367969632794524,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 4,
+          "approx_groups_added": 25,
+          "mae_ugm3_mean": 21.333163210941557,
+          "mae_ugm3_stdev": 6.014329659376654,
+          "spearman_mean": 0.11026176244939288,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 8,
+          "approx_groups_added": 31,
+          "mae_ugm3_mean": 20.345458484980934,
+          "mae_ugm3_stdev": 4.699663768355649,
+          "spearman_mean": 0.029555182986987255,
+          "n_fits": 25
+        }
+      ]
+    },
+    "winter": {
+      "season": "winter",
+      "total_groups": 10,
+      "total_days": 7,
+      "test_day_fraction": 0.3,
+      "repeats": 25,
+      "points": [
+        {
+          "train_days_in_season": 0,
+          "approx_groups_added": 0,
+          "mae_ugm3_mean": 27.495879944102175,
+          "mae_ugm3_stdev": 17.88248632376029,
+          "spearman_mean": 0.38812213007960683,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 2,
+          "approx_groups_added": 2,
+          "mae_ugm3_mean": 27.562920775504434,
+          "mae_ugm3_stdev": 19.775949152108833,
+          "spearman_mean": 0.2704750712560774,
+          "n_fits": 25
+        },
+        {
+          "train_days_in_season": 4,
+          "approx_groups_added": 5,
+          "mae_ugm3_mean": 29.310426246831472,
+          "mae_ugm3_stdev": 21.060773424679482,
+          "spearman_mean": 0.2704750712560774,
+          "n_fits": 25
+        }
+      ]
+    }
+  }
+}
