@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import statistics
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
@@ -47,6 +48,8 @@ CANDIDATE_COLUMNS = [
     "image_id", "sequence", "captured_at_utc", "local_date", "local_hour",
     "latitude", "longitude", "geometry_source", "sun_elevation_deg",
     "label_group", "pm25", "us_aqi", "aqi_category", "label_tier",
+    # which of the four sources won, and at what time resolution (D60)
+    "label_source", "label_resolution",
     "nearest_station", "nearest_station_type", "nearest_km", "hour_gap",
     "n_stations_in_range", "station_spread",
     "city", "region", "in_kathmandu_valley", "season", "make", "model",
@@ -260,13 +263,91 @@ def match_photo(photo: dict, stations: list[dict], readings: dict,
     }
 
 
+def match_photo_all_sources(
+    photo: dict, adapters: dict, label_config: dict,
+    excluded: tuple[set[str], set[str]] | None = None,
+    settings_by_source: dict[str, dict] | None = None,
+) -> dict[str, str]:
+    """Label one photo from ALL FOUR PM2.5 sources, best offer wins (D60).
+
+    Why this exists, and why it replaced the OpenAQ-only default
+    ------------------------------------------------------------
+    `match_photo` above reads one source: `data/interim/aq_hourly.csv`, which is OpenAQ.
+    So every coverage figure this project has ever quoted - 481 label groups, 4 cities,
+    7 winter groups - was OpenAQ-only, while `src/label/match_all.py` has labelled against
+    four sources since D52. **The report that authorises the image download was describing
+    a smaller dataset than the labeller can actually produce**, which is the wrong
+    direction for a gate to be wrong in.
+
+    Measured difference on the real data (D60): 481 -> 494 label groups, tier A 72 -> 89,
+    **Pokhara 1 -> 10**, winter 7 -> 10, and the share of groups depending on the one
+    station that failed validation drops from 58% to 52%. The gain is almost entirely
+    `doenv_realtime`: official, 10-minute, native ug/m3, 2018-12-31 to 2020-05-09.
+
+    It delegates ranking to `match_all.rank_candidates`, so coverage and labelling cannot
+    disagree about what a label is worth. It also means coverage now respects
+    `excluded_stations`, which it never did before - the brick-kiln monitors (D51) and
+    Sundarighat (D58) were silently labelling photos in this report.
+    """
+    from src.label.match_all import excluded_sets, rank_candidates
+
+    moment = parse_utc(photo["captured_at_utc"])
+    latitude, longitude = float(photo["latitude"]), float(photo["longitude"])
+    # Both of these are constant across photos, so they are computed once by the caller.
+    # Recomputing them per photo cost 144,211 redundant config walks on the real data.
+    excluded_ids, excluded_names = excluded or excluded_sets(label_config)
+    settings_by_source = settings_by_source or {
+        name: (label_config.get("sources") or {}).get(name) or {} for name in adapters
+    }
+
+    candidates = []
+    for name, adapter in adapters.items():
+        settings = settings_by_source[name]
+        candidates += adapter.candidates(
+            latitude, longitude, moment, settings, excluded_ids, excluded_names,
+        )
+    ranked, _dropped = rank_candidates(candidates, label_config)
+    if not ranked:
+        return {}
+
+    best, tier = ranked[0]
+    # Spread across every offer in range, the same quantity the old matcher reported:
+    # a coefficient of variation, so it is comparable between clean and filthy hours.
+    values = [candidate.pm25_ugm3 for candidate, _ in ranked]
+    spread = (statistics.pstdev(values) / statistics.fmean(values)
+              if len(values) > 1 and statistics.fmean(values) else 0.0)
+    index, category = us_aqi(best.pm25_ugm3)
+    return {
+        "pm25": f"{best.pm25_ugm3:.2f}",
+        "us_aqi": str(index),
+        "aqi_category": category,
+        "label_tier": tier,
+        "label_source": best.source,
+        "label_resolution": best.resolution,
+        "nearest_station": best.station_name or best.station_id,
+        "nearest_station_type": best.station_type,
+        "nearest_km": f"{best.distance_km:.2f}",
+        # Kept for the report's own sections. A daily mean has no hour gap, so it reports
+        # an empty string rather than a 0 that would read as a perfect match.
+        "hour_gap": "" if best.time_gap_min is None else str(int(round(best.abs_gap_min / 60))),
+        "n_stations_in_range": str(len(ranked)),
+        "station_spread": f"{spread:.3f}",
+    }
+
+
 # --------------------------------------------------------------------------
 # Pipeline
 # --------------------------------------------------------------------------
 
-def build(config: dict, meta_path: Path, stations_path: Path, hourly_path: Path
+def build(config: dict, meta_path: Path, stations_path: Path, hourly_path: Path,
+          adapters: dict | None = None, label_config: dict | None = None,
           ) -> tuple[list[dict], Counter]:
-    """Run the metadata-only pipeline. Returns (surviving photos, step counts)."""
+    """Run the metadata-only pipeline. Returns (surviving photos, step counts).
+
+    With `adapters` and `label_config` it labels from all four sources via
+    `match_photo_all_sources`; without them it keeps the original OpenAQ-only behaviour,
+    which `--openaq-only` exposes so the old report can still be reproduced.
+    """
     valley = tuple(config["area"]["kathmandu_valley_bbox"])
     radius_km = config["stations"]["radius_km"]
     min_sun = config["exclusions"]["min_sun_elevation_deg"]
@@ -285,7 +366,31 @@ def build(config: dict, meta_path: Path, stations_path: Path, hourly_path: Path
         photos = [p for p in photos if p["is_pano"] != "true"]
     counts["after_panoramas"] = len(photos)
 
+    if adapters is not None and label_config is not None:
+        from src.label.match_all import excluded_sets as _excluded_sets
+        shared_excluded = _excluded_sets(label_config)
+        shared_settings = {
+            name: (label_config.get("sources") or {}).get(name) or {} for name in adapters
+        }
+    else:
+        shared_excluded = shared_settings = None
+
+    # City and region come from the station tables, and with four sources the winning
+    # station may be a DoENV one that is NOT in stations.csv - Pulchowk, GBS Pokhara,
+    # Ratnapark. Looking it up in stations.csv alone left `city` blank for exactly those,
+    # which would have emptied the per-city table that leave-one-city-out depends on.
+    places: dict[str, dict] = {}
+    for table in (stations_path, Path("data/interim/doenv_stations.csv")):
+        if not table.exists():
+            continue
+        with table.open(newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                for key in (row.get("name"), row.get("station_id")):
+                    if key:
+                        places.setdefault(key, row)
+
     # 7.1.1 night and twilight
+
     survivors = []
     for photo in photos:
         elevation = solar_elevation_deg(
@@ -300,7 +405,12 @@ def build(config: dict, meta_path: Path, stations_path: Path, hourly_path: Path
     # 7.1.3 no usable label
     labelled = []
     for photo in photos:
-        label = match_photo(photo, stations, readings, radius_km)
+        if adapters is not None and label_config is not None:
+            label = match_photo_all_sources(
+                photo, adapters, label_config, shared_excluded, shared_settings,
+            )
+        else:
+            label = match_photo(photo, stations, readings, radius_km)
         if not label:
             continue
         local_date, local_hour = local_parts(parse_utc(photo["captured_at_utc"]))
@@ -313,11 +423,12 @@ def build(config: dict, meta_path: Path, stations_path: Path, hourly_path: Path
             "in_kathmandu_valley": str(in_bbox(
                 float(photo["latitude"]), float(photo["longitude"]), valley)).lower(),
         })
-        matched = next((s for s in stations
-                        if (s.get("name") or s["station_id"]) == photo["nearest_station"]), {})
+        matched = places.get(photo["nearest_station"], {})
         photo["city"] = matched.get("city", "")
         photo["region"] = matched.get("region", "")
         labelled.append(photo)
+        if adapters is not None and len(labelled) % 5000 == 0:
+            print(f"    ... {len(labelled):,} labelled of {len(photos):,} daylight photos")
     photos = labelled
     counts["after_label"] = len(photos)
 
@@ -471,12 +582,40 @@ def report(photos: list[dict], counts: Counter, config: dict,
                         ("year", "labels")))
 
     # ---- tiers
-    by_tier: dict[str, set[str]] = defaultdict(set)
+    #
+    # ONE TIER PER LABEL GROUP. Photos in one sequence-hour are matched individually, so a
+    # group can contain two tiers - the car moved, a different station became nearest. The
+    # first four-source run counted group-tier pairs and reported 933 tiers for 874 groups,
+    # inflating the sample size by 59. A group is one observation sharing one label
+    # (CLAUDE.md), so it is counted once, at the BEST tier any of its photos earned, which
+    # is the label you would actually use.
+    TIER_BEST = {"A": 0, "B": 1, "C": 2, "L": 3, "W": 4}
+    best_tier: dict[str, str] = {}
     for photo in photos:
-        by_tier[photo["label_tier"]].add(photo["label_group"])
-    lines.extend(_table("9. LABELS BY QUALITY TIER  (log.md D23)",
-                        [(t, str(len(by_tier[t]))) for t in ("A", "B", "C", "L") if t in by_tier],
+        group, tier = photo["label_group"], photo["label_tier"]
+        current = best_tier.get(group)
+        if current is None or TIER_BEST.get(tier, 9) < TIER_BEST.get(current, 9):
+            best_tier[group] = tier
+    by_tier: dict[str, set[str]] = defaultdict(set)
+    for group, tier in best_tier.items():
+        by_tier[tier].add(group)
+    # Tier order, A best. W (a DAILY mean, D46) must appear: with four sources it is the
+    # largest single tier, and the first four-source run hid 380 of 874 labels by listing
+    # only A-L. Any unexpected letter is appended rather than dropped, so a new tier can
+    # never go missing from the report that gates the download.
+    tier_order = [t for t in ("A", "B", "C", "L", "W") if t in by_tier]
+    tier_order += [t for t in sorted(by_tier) if t not in tier_order]
+    lines.extend(_table("9. LABELS BY QUALITY TIER  (log.md D23, D46)",
+                        [(t, str(len(by_tier[t]))) for t in tier_order],
                         ("tier", "labels")))
+    sub_daily = sum(len(by_tier[t]) for t in ("A", "B", "C", "L") if t in by_tier)
+    daily = sum(len(groups) for tier, groups in by_tier.items() if tier not in ("A", "B", "C", "L"))
+    if daily:
+        add(f"  Of {sub_daily + daily} labels, {sub_daily} are sub-daily (A-L) and "
+            f"{daily} are DAILY means (tier W).")
+        add("  Report these separately, never pooled (log.md D53): a daily mean standing in")
+        add("  for one hour costs ~15.2 ug/m3, and mostly as bias rather than noise.")
+        add("")
     if set(by_tier) <= {"L"} and by_tier:
         add("  WARNING: every label is tier L, so no station was recognised as official.")
         add("  Check `official_providers` in the config against the provider names in")
@@ -591,6 +730,14 @@ def main() -> int:
     parser.add_argument("--hourly", type=Path, default=HOURLY_PATH)
     parser.add_argument("--candidates-out", type=Path, default=CANDIDATES_PATH)
     parser.add_argument("--report-out", type=Path, default=REPORT_PATH)
+    parser.add_argument(
+        "--label-config", type=Path, default=Path("configs/label_all.yaml"),
+        help="the labelling config whose sources and tiers this report should reflect",
+    )
+    parser.add_argument(
+        "--openaq-only", action="store_true",
+        help="the pre-D60 behaviour: label from data/interim/aq_hourly.csv alone",
+    )
     args = parser.parse_args()
 
     for path in (args.meta, args.stations, args.hourly):
@@ -599,7 +746,28 @@ def main() -> int:
                 f"{path} not found. Run src.label.fetch_aq and src.ingest.fetch_mapillary first.")
 
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
-    photos, counts = build(config, args.meta, args.stations, args.hourly)
+
+    # All four PM2.5 sources by default (D60). The report gates the image download, so it
+    # must describe the labels the labeller can actually produce, not a subset of them.
+    adapters = label_config = None
+    if not args.openaq_only:
+        from src.label.match_all import load_config as load_label_config
+        from src.label.sources import build_sources
+
+        label_config = load_label_config(args.label_config)
+        adapters = build_sources(label_config, {
+            "stations": args.stations,
+            "hourly": args.hourly,
+            "measurements": Path("data/interim/measurements.csv"),
+            "doenv_stations": Path("data/interim/doenv_stations.csv"),
+            "daily": Path("data/interim/aq_daily.csv"),
+            "doenv_realtime": Path("data/raw/aqms/opendatanepal_realtime"),
+        })
+        print(f"Labelling from {len(adapters)} source(s): {', '.join(sorted(adapters))}")
+    else:
+        print("--openaq-only: labelling from data/interim/aq_hourly.csv alone (pre-D60)")
+
+    photos, counts = build(config, args.meta, args.stations, args.hourly, adapters, label_config)
 
     args.candidates_out.parent.mkdir(parents=True, exist_ok=True)
     with args.candidates_out.open("w", newline="", encoding="utf-8") as f:
@@ -614,8 +782,18 @@ def main() -> int:
     args.report_out.parent.mkdir(parents=True, exist_ok=True)
     args.report_out.write_text(text + "\n", encoding="utf-8")
 
+    # The step counts, saved next to the candidates. With four sources a full run takes
+    # about 20 minutes, so anything else that needs these numbers reads them from here
+    # instead of matching again - and therefore cannot disagree with this report.
+    counts_path = args.candidates_out.with_name("coverage_counts.json")
+    counts_path.write_text(
+        json.dumps({"counts": dict(counts),
+                    "sources": sorted(adapters) if adapters else ["openaq_hourly"],
+                    "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
+                   indent=2) + "\n", encoding="utf-8")
+
     print(text)
-    print(f"\nWrote {args.candidates_out} and {args.report_out}")
+    print(f"\nWrote {args.candidates_out}, {args.report_out} and {counts_path}")
     return 0
 
 

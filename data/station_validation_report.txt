@@ -1,0 +1,68 @@
+======================================================================================
+STATION VALIDATION REPORT
+generated 2026-12-10T15:59:50Z
+======================================================================================
+
+A REPORT, NOT AN EXCLUSION LIST. Adding a station to excluded_stations in
+configs/label_station.yaml is a log.md decision taken with the user (CLAUDE.md).
+
+--------------------------------------------------------------------------------------
+VERDICTS
+--------------------------------------------------------------------------------------
+  fail                 2 stations,   56026 hourly readings
+  suspect              7 stations,   27337 hourly readings
+  insufficient_data   10 stations,     988 hourly readings
+  pass                73 stations,  500100 hourly readings
+
+--------------------------------------------------------------------------------------
+FAILED - a defect no distance weighting can repair (2)
+--------------------------------------------------------------------------------------
+  Phora Durbar Kathman [3460]
+    official, AirNow, kathmandu_valley/valley, 47101 hours, median 41.0 ug/m3
+    - stuck on exactly 92.0 for 452 consecutive hours (18.8 days)
+
+  Sundarighat (SC-23) - GD Labs [6094668]
+    lowcost, AirGradient, kathmandu_valley/valley, 8925 hours, median 26.3 ug/m3
+    - reports exactly 0.0 in 25.9% of hours (a fault, not clean air)
+
+--------------------------------------------------------------------------------------
+SUSPECT - needs a human look at the station's own page (7)
+--------------------------------------------------------------------------------------
+   Shree Vindhyavasini Secondary School, Pokhara [6118806]
+    lowcost, AirGradient, pokhara/hills, 9428 hours, median 36.2 ug/m3
+    - reports exactly 0.0 in 2.1% of hours
+
+   Pokhara Metropolitan City Ward No. 7 Office [6097220]
+    lowcost, AirGradient, pokhara/hills, 6588 hours, median 33.7 ug/m3
+    - reports exactly 0.0 in 2.1% of hours
+
+  FHI-OU-05: Nayagaun Secondary School, BSMC [6439605]
+    lowcost, AirGradient, butwal/terai, 3348 hours, median 38.8 ug/m3
+    - shares a coordinate with FHI-OU-06: Semlar Health Post, BSMC (6446759) but agrees with it at only rho = +0.929 over 2645 hours - two sensors on one roof cannot disagree this much, so one position is wrong, and distance decides which station labels a photo
+
+  FHI-OU-01: Butwal Sub-metro City Office [6452195]
+    lowcost, AirGradient, butwal/terai, 3168 hours, median 31.9 ug/m3
+    - reports exactly 0.0 in 2.5% of hours
+
+  FHI-OU-06: Semlar Health Post, BSMC [6446759]
+    lowcost, AirGradient, butwal/terai, 2865 hours, median 31.6 ug/m3
+    - shares a coordinate with FHI-OU-05: Nayagaun Secondary School, BSMC (6439605) but agrees with it at only rho = +0.929 over 2645 hours - two sensors on one roof cannot disagree this much, so one position is wrong, and distance decides which station labels a photo
+
+  Farsidol Relocated [5699844]
+    lowcost, AirGradient, kathmandu_valley/valley, 1940 hours, median 47.6 ug/m3
+    - shares a coordinate with a differently named place, and the two series overlap too little to test whether they see the same air
+
+  Farsidol Brick Industry Area [6551523]
+    lowcost, AirGradient, kathmandu_valley/valley, 0 hours, median  ug/m3
+    - no readings at all
+    - shares a coordinate with a differently named place, and the two series overlap too little to test whether they see the same air
+
+--------------------------------------------------------------------------------------
+THE THREE CHECKS, AND WHAT EACH CAN PROVE
+--------------------------------------------------------------------------------------
+  A internal   faults in the series alone (zeros, flatlines, artefact codes).
+               Strongest: needs no reference to argue with.
+  B neighbour  agreement with the median of stations within 10 km.
+               Caught Kalikasthan (D19). Blind to a whole cluster drifting.
+  C CAMS       a ~40 km global model: cannot resolve the valley, so it only ever
+               raises `suspect`. Catches a station ignoring the regional signal.

@@ -1,6 +1,6 @@
 ==============================================================================
 MAPILLARY + STATION PM2.5 COVERAGE REPORT
-generated 2026-12-08 22:05 UTC
+generated 2026-12-10 16:41 UTC
 plan: docs/data_collection.md 6   decisions: log.md D22, D23
 ==============================================================================
 
@@ -11,88 +11,104 @@ NO IMAGES HAVE BEEN DOWNLOADED. Read this first (plan 12.2 rule 1).
   metadata fetched                                             230074
   minus 360 panoramas (7.1.2)                                  211460  (-18614)
   minus sun below 5.0 deg (7.1.1)                              144211  (-67249)
-  minus no station label (7.1.3)                                41056  (-103155)
-  minus closer than 25.0 m in sequence (7.2)                     9392  (-31664)
-  minus over 30 per label group (7.2)                            5680  (-3712)
+  minus no station label (7.1.3)                                70432  (-73779)
+  minus closer than 25.0 m in sequence (7.2)                    17259  (-53173)
+  minus over 30 per label group (7.2)                           10306  (-6953)
 
 2. INDEPENDENT LABELS  (label_group = sequence + hour)
 ------------------------------------------------------------------------------
   This, not the photo count, is the sample size (plan 6.6).
-  photos surviving              5680
-  INDEPENDENT LABELS             481
-  distinct local dates            95
-  distinct sequences             460
+  photos surviving             10306
+  INDEPENDENT LABELS             874
+  distinct local dates           147
+  distinct sequences             833
   photos per label (mean)       11.8
 
 3. INDEPENDENT LABELS BY CITY
 ----------------  ------  ------
 city              labels  photos
 ----------------  ------  ------
-kathmandu_valley  473     5505  
-dhangadhi         4       77    
+kathmandu_valley  829     9940  
+pokhara           33      153   
+bharatpur         3       37    
 biratnagar        3       68    
-pokhara           1       30    
+dhangadhi         3       61    
+(unknown)         2       46    
+dhulikhel         1       1     
 ----------------  ------  ------
 
 4. INDEPENDENT LABELS BY REGION
-------  ------  ------
-region  labels  photos
-------  ------  ------
-valley  473     5505  
-terai   7       145   
-hills   1       30    
-------  ------  ------
+---------  ------  ------
+region     labels  photos
+---------  ------  ------
+valley     829     9940  
+hills      34      154   
+terai      9       166   
+(unknown)  2       46    
+---------  ------  ------
 
 5. KATHMANDU VALLEY SUBSET
 ------------------------------------------------------------------------------
-  independent labels in the valley        473   (98% of all)
+  independent labels in the valley        829   (95% of all)
 
 6. LABELS BY SEASON  (winter high-PM and monsoon low-PM both needed)
 ------------  ------  ------
 season        labels  photos
 ------------  ------  ------
-monsoon       210     2559  
-post-monsoon  192     2363  
-pre-monsoon   72      679   
-winter        7       79    
+post-monsoon  312     4017  
+monsoon       293     3468  
+pre-monsoon   244     2674  
+winter        25      147   
 ------------  ------  ------
 
 7. LABELS BY MONTH
 -------  ------
 month    labels
 -------  ------
+2017-02  3     
 2017-05  24    
 2017-06  3     
-2017-09  52    
-2017-10  14    
-2017-11  112   
-2018-03  8     
+2017-08  15    
+2017-09  63    
+2017-10  22    
+2017-11  213   
+2018-02  4     
+2018-03  16    
+2018-04  1     
 2018-09  6     
-2018-10  1     
+2018-10  3     
 2019-02  1     
-2019-03  1     
-2019-06  20    
+2019-03  3     
+2019-05  1     
+2019-06  23    
 2019-07  3     
 2019-09  1     
+2020-02  3     
+2020-03  3     
+2020-04  1     
 2021-03  1     
 2021-04  2     
 2021-11  5     
-2022-03  18    
-2022-04  1     
-2022-05  8     
+2021-12  1     
+2022-01  2     
+2022-02  3     
+2022-03  53    
+2022-04  76    
+2022-05  54    
 2022-06  7     
-2022-07  7     
-2022-08  50    
-2022-09  19    
+2022-07  14    
+2022-08  57    
+2022-09  34    
 2022-10  7     
 2022-11  5     
 2022-12  1     
+2023-01  2     
 2023-06  1     
-2023-07  9     
-2024-06  1     
+2023-07  29    
+2024-06  6     
 2024-07  12    
 2024-10  7     
-2024-11  11    
+2024-11  20    
 2024-12  4     
 2025-02  1     
 2025-03  3     
@@ -111,32 +127,38 @@ month    labels
 ----  ------
 year  labels
 ----  ------
-2017  205   
-2018  15    
-2019  26    
-2021  8     
-2022  123   
-2023  10    
-2024  35    
+2017  343   
+2018  30    
+2019  32    
+2020  7     
+2021  9     
+2022  313   
+2023  32    
+2024  49    
 2025  17    
 2026  42    
 ----  ------
 
-9. LABELS BY QUALITY TIER  (log.md D23)
+9. LABELS BY QUALITY TIER  (log.md D23, D46)
 ----  ------
 tier  labels
 ----  ------
-A     82    
-B     314   
-C     52    
-L     54    
+A     100   
+B     308   
+C     12    
+L     51    
+W     403   
 ----  ------
+
+  Of 874 labels, 471 are sub-daily (A-L) and 403 are DAILY means (tier W).
+  Report these separately, never pooled (log.md D53): a daily mean standing in
+  for one hour costs ~15.2 ug/m3, and mostly as bias rather than noise.
 
 10. STATION DISTANCE
 ------------------------------------------------------------------------------
-  median                     3.27 km
-  90th percentile            4.72 km
-  photos within 2 km         1374  (24%)
+  median                     2.09 km
+  90th percentile            4.37 km
+  photos within 2 km         4852  (47%)
 
 11. PM2.5 DISTRIBUTION BY REGION  (ug/m3)
 ------------------------------------------------------------------------------
@@ -145,24 +167,25 @@ L     54
   far worse. Compare these against the station history in section 13.
 
 
-------  ------  ----  ----  ------  ----  ----  -----
-region  labels  min   p25   median  p75   p95   max  
-------  ------  ----  ----  ------  ----  ----  -----
-valley  473     2.5   15.1  28.0    46.0  88.0  159.0
-terai   7       7.5   12.3  20.6    65.2  80.7  80.7 
-hills   1       32.9  32.9  32.9    32.9  32.9  32.9 
-------  ------  ----  ----  ------  ----  ----  -----
+---------  ------  ----  ----  ------  ----  ----  -----
+region     labels  min   p25   median  p75   p95   max  
+---------  ------  ----  ----  ------  ----  ----  -----
+valley     829     2.5   17.5  34.9    50.0  76.6  159.0
+hills      34      10.1  17.1  22.4    30.4  46.7  75.4 
+terai      9       12.3  20.6  80.7    82.8  82.8  82.8 
+(unknown)  2       7.5   7.5   20.2    32.9  32.9  32.9 
+---------  ------  ----  ----  ------  ----  ----  -----
 
 
-  19 of 481 labels hold more than one station value,
+  76 of 874 labels hold more than one station value,
   because the nearest station is chosen per photo and a sequence can
   cross catchments inside the hour. Median spread 14.0,
-  worst 32.6 ug/m3. The label is the median of the group (D43).
+  worst 88.8 ug/m3. The label is the median of the group (D43).
 12. CLEAR-DAY BIAS CHECK
 ------------------------------------------------------------------------------
   threshold set in the config BEFORE seeing the data: at least 50 labels at or above 100 ug/m3
-  labels at or above 100 ug/m3            16
-  share of labels above it             3.3%
+  labels at or above 100 ug/m3            13
+  share of labels above it             1.5%
 
   >>> FAILED. The dataset cannot support a regression claim across the
       full range. Options, in order (log.md D31): weight the sampler
@@ -210,14 +233,14 @@ Mahankal (SC-16) - GD Labs              lowcost   valley  7732   2025-10-13  202
 
 14. SEQUENCES NEEDING MOUNT TAGGING  (plan 7.3)
 ------------------------------------------------------------------------------
-  460 sequences need one hand-tagged frame each (windscreen /
+  833 sequences need one hand-tagged frame each (windscreen /
   outside / handheld). This is manual work and it gates the glass-free
   subset, which is the paper's only honest answer to 'ordinary photo'.
 
 ==============================================================================
 15. DATA STRATEGY  (plan 6, counted in independent labels)
 ==============================================================================
-  PRETRAIN ON FOREIGN DATA, FINE-TUNE ON MAPILLARY (481 independent labels)
+  PRETRAIN ON FOREIGN DATA, FINE-TUNE ON MAPILLARY (874 independent labels)
 
   Before downloading anything, check:
     - section 12 passed, or you have chosen one of its options

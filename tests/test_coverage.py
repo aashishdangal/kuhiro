@@ -267,3 +267,128 @@ def test_group_pm25_is_the_median_and_reports_its_spread():
 def test_group_pm25_on_a_single_value_has_no_spread():
     value, spread = group_pm25([{"pm25": "42.0"}, {"pm25": "42.0"}])
     assert (value, spread) == (42.0, 0.0)
+
+
+# ---- labelling from all four sources (D60) -------------------------------
+
+from src.ingest.coverage import match_photo_all_sources
+from src.label.sources import Candidate
+
+LABEL_CONFIG = {
+    "tiers": {
+        "A": {"max_distance_km": 2.0, "max_time_gap_min": 30, "station_type": "official"},
+        "B": {"max_distance_km": 5.0, "max_time_gap_min": 30, "station_type": "official"},
+        "C": {"max_distance_km": 5.0, "max_time_gap_min": 60, "station_type": "official"},
+        "L": {"max_distance_km": 5.0, "max_time_gap_min": 60, "station_type": "lowcost"},
+    },
+    "daily_tier_letter": "W",
+    "plausibility": {"min_pm25_ugm3": 0.1, "max_pm25_ugm3": 1000.0},
+    "excluded_stations": [],
+    "sources": {},
+}
+
+MAPILLARY_PHOTO = {
+    "image_id": "1",
+    "sequence": "seq",
+    "captured_at_utc": "2026-12-01T05:30:00Z",
+    "latitude": "27.70",
+    "longitude": "85.30",
+}
+
+
+def offer(source, pm25, station, kind="official", km=1.0, resolution="hourly",
+          temporal="sub_daily", gap=0.0, basis="same_clock_hour", native=True):
+    return Candidate(
+        source=source, pm25_ugm3=pm25, resolution=resolution, temporal_class=temporal,
+        station_id=station.lower(), station_name=station, station_type=kind,
+        provider="test", distance_km=km, reading_time_utc="2026-12-01T05:00:00Z",
+        time_gap_min=gap, native_units=native, match_basis=basis,
+    )
+
+
+class FakeSource:
+    """One adapter that always offers the candidates it was given."""
+
+    def __init__(self, *candidates):
+        self._candidates = list(candidates)
+
+    def candidates(self, latitude, longitude, taken_at, settings, excluded_ids, excluded_names):
+        return [
+            c for c in self._candidates
+            if c.station_id not in excluded_ids and c.station_name not in excluded_names
+        ]
+
+
+def test_the_best_offer_across_sources_wins():
+    """Four sources, and the label is the strongest one - not the first, not an average."""
+    adapters = {
+        "doenv_daily": FakeSource(
+            offer("doenv_daily", 90.0, "Ratnapark", resolution="daily",
+                  temporal="daily", gap=None, basis="same_day")
+        ),
+        "openaq_hourly": FakeSource(offer("openaq_hourly", 50.0, "Lowcost A", "lowcost", km=0.5)),
+        "doenv_realtime": FakeSource(offer("doenv_realtime", 61.0, "Pulchowk", km=1.5)),
+    }
+    label = match_photo_all_sources(MAPILLARY_PHOTO, adapters, LABEL_CONFIG)
+    # the official sub-hourly reading wins, even though a low-cost station is 1 km closer
+    assert label["label_source"] == "doenv_realtime"
+    assert label["label_tier"] == "A"
+    assert label["pm25"] == "61.00"
+    assert label["nearest_station"] == "Pulchowk"
+    assert label["n_stations_in_range"] == "3"
+
+
+def test_a_daily_mean_loses_to_any_sub_daily_reading():
+    adapters = {
+        "doenv_daily": FakeSource(
+            offer("doenv_daily", 90.0, "Ratnapark", resolution="daily",
+                  temporal="daily", gap=None, basis="same_day")
+        ),
+        "openaq_hourly": FakeSource(offer("openaq_hourly", 44.0, "Lowcost A", "lowcost", km=4.0)),
+    }
+    label = match_photo_all_sources(MAPILLARY_PHOTO, adapters, LABEL_CONFIG)
+    assert label["label_source"] == "openaq_hourly"
+    assert label["label_tier"] == "L"
+
+
+def test_a_daily_mean_still_labels_when_it_is_all_there_is():
+    """Tier W exists so a daily-only city is reported, not silently dropped."""
+    adapters = {
+        "doenv_daily": FakeSource(
+            offer("doenv_daily", 90.0, "Ratnapark", resolution="daily",
+                  temporal="daily", gap=None, basis="same_day")
+        )
+    }
+    label = match_photo_all_sources(MAPILLARY_PHOTO, adapters, LABEL_CONFIG)
+    assert label["label_tier"] == "W"
+    assert label["label_resolution"] == "daily"
+    # a daily mean has no hour gap, and must not report 0, which would read as exact
+    assert label["hour_gap"] == ""
+
+
+def test_coverage_now_respects_excluded_stations():
+    """It never did before D60: the brick-kiln monitors were labelling this report."""
+    config = {**LABEL_CONFIG, "excluded_stations": [{"id": "kiln"}]}
+    adapters = {"openaq_hourly": FakeSource(offer("openaq_hourly", 300.0, "Kiln", "lowcost"))}
+    assert match_photo_all_sources(MAPILLARY_PHOTO, adapters, config) == {}
+
+
+def test_an_implausible_reading_is_dropped_not_labelled():
+    adapters = {"openaq_hourly": FakeSource(offer("openaq_hourly", 0.0, "Broken", "lowcost"))}
+    assert match_photo_all_sources(MAPILLARY_PHOTO, adapters, LABEL_CONFIG) == {}
+
+
+def test_no_offers_means_no_label():
+    assert match_photo_all_sources(MAPILLARY_PHOTO, {"openaq_hourly": FakeSource()}, LABEL_CONFIG) == {}
+
+
+def test_station_spread_is_reported_across_every_offer():
+    adapters = {
+        "openaq_hourly": FakeSource(
+            offer("openaq_hourly", 40.0, "A", "lowcost", km=1.0),
+            offer("openaq_hourly", 80.0, "B", "lowcost", km=2.0),
+        )
+    }
+    label = match_photo_all_sources(MAPILLARY_PHOTO, adapters, LABEL_CONFIG)
+    assert label["n_stations_in_range"] == "2"
+    assert float(label["station_spread"]) > 0.0

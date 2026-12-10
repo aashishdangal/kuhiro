@@ -440,23 +440,44 @@ def mapillary_usability() -> list[str]:
     This reuses `src.ingest.coverage.build` rather than reimplementing the filters, so the
     page can never disagree with `data/coverage_report.txt`. It costs about 8 seconds.
     """
-    if not (COLLECT_CONFIG.exists() and MAPILLARY.exists() and STATIONS.exists() and HOURLY.exists()):
+    # Prefer the saved result of the last `python -m src.ingest.coverage` run. Since D60
+    # that run labels from all four PM2.5 sources and takes ~20 minutes, while calling
+    # build() here would default to OpenAQ alone - so re-deriving it would silently print
+    # a SMALLER dataset than data/coverage_report.txt on the same page. Read, never redo.
+    import json
+
+    candidates = Path("data/processed/coverage_candidates.csv")
+    counts_file = Path("data/processed/coverage_counts.json")
+    if candidates.exists() and counts_file.exists():
+        with candidates.open(newline="", encoding="utf-8") as f:
+            photos = list(csv.DictReader(f))
+        saved = json.loads(counts_file.read_text(encoding="utf-8"))
+        counts = Counter(saved["counts"])
+        sources = saved.get("sources") or []
+    elif COLLECT_CONFIG.exists() and MAPILLARY.exists() and STATIONS.exists() and HOURLY.exists():
+        import yaml
+
+        from src.ingest import coverage
+
+        with COLLECT_CONFIG.open(encoding="utf-8") as f:
+            config = yaml.safe_load(f)
+        photos, counts = coverage.build(config, MAPILLARY, STATIONS, HOURLY)
+        sources = ["openaq_hourly"]
+    else:
         return ["_Inputs not present; run the fetchers and the coverage report first._"]
-
-    import yaml
-
-    from src.ingest import coverage
-
-    with COLLECT_CONFIG.open(encoding="utf-8") as f:
-        config = yaml.safe_load(f)
-    photos, counts = coverage.build(config, MAPILLARY, STATIONS, HOURLY)
 
     groups: dict[str, list[dict]] = defaultdict(list)
     for photo in photos:
         groups[photo["label_group"]].append(photo)
     fetched = counts["fetched"]
+    if sources:
+        lines_prefix = [f"Labelled from {len(sources)} PM2.5 source(s): "
+                        f"`{'`, `'.join(sources)}` (log.md D60).", ""]
+    else:
+        lines_prefix = []
 
     lines = [
+        *lines_prefix,
         "| step | photos left | removed | why |",
         "|---|---:|---:|---|",
     ]
@@ -485,13 +506,27 @@ def mapillary_usability() -> list[str]:
         "",
     ]
 
+    # One tier per label group, taken as the BEST any of its photos earned. A group is one
+    # observation sharing one label, but its photos are matched individually, so a drive-hour
+    # can hold two tiers; counting pairs reported 933 tiers for 874 groups.
+    TIER_BEST = {"A": 0, "B": 1, "C": 2, "L": 3, "W": 4}
+    group_tier = {
+        gid: min((m["label_tier"] for m in members), key=lambda t: TIER_BEST.get(t, 9))
+        for gid, members in groups.items()
+    }
+
     # by tier, by city, by season - all counted in GROUPS, never photos
     def table(title: str, field: str, note: str = "") -> list[str]:
-        counter = Counter(members[0][field] for members in groups.values())
+        if field == "label_tier":
+            counter = Counter(group_tier.values())
+        else:
+            counter = Counter(members[0][field] for members in groups.values())
         largest = max(counter.values()) if counter else 0
         out = [f"**{title}**", "", f"| {field.replace('_', ' ')} | label groups | |", "|---|---:|---|"]
         for key, count in counter.most_common():
-            out.append(f"| {key} | {count} | `{bar(count, largest, 22)}` |")
+            # An unnamed place must not render as a blank row: a station with no city is a
+            # thing to go and name (the "NAME THESE SITES" discipline, D53), not a gap.
+            out.append(f"| {key or '_(unnamed station)_'} | {count} | `{bar(count, largest, 22)}` |")
         if note:
             out += ["", note]
         return out + [""]
@@ -500,14 +535,21 @@ def mapillary_usability() -> list[str]:
         "By quality tier",
         "label_tier",
         "Unlike our own handheld photos, Mapillary **does** reach tier A/B/C — because the "
-        "two official AirNow monitors sit inside the valley, within 2 km of many frames.",
+        "official monitors sit inside the valley, within 2 km of many frames. But read the "
+        "split, not the total: **tier W is a DAILY mean** and it is the single largest tier. "
+        "A daily mean cannot represent one hour, and it shows: tier W holds almost no bad "
+        "air (1 group at or above 100 µg/m³, max 107) because averaging a day flattens the "
+        "peak the photo was taken in. Never pool W with A–L (D53).",
     )
     lines += table(
         "By city — the leave-one-city-out reality",
         "city",
-        "**This is the problem.** Outside the valley there are a handful of label groups in "
-        "total. Leave-one-city-out needs a held-out city with enough observations to measure "
-        "anything, and on this source no such city exists.",
+        "**This is still the problem, now measured across all four sources (D61).** Seven "
+        "cities appear, but on *sub-daily* labels (A–L) everything outside the valley is: "
+        "pokhara 9, biratnagar 3, dhangadhi 3, bharatpur 0, dhulikhel 0 — 15 groups against "
+        "the valley's 454. The extra cities arrive almost entirely as tier W daily means. "
+        "**Leave-one-city-out is not supportable as a headline test** (open question 0): it "
+        "would be a claim about 9 groups, or a claim about daily means.",
     )
     lines += table(
         "By season",
