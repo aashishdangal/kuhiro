@@ -114,6 +114,16 @@ excluded_stations:
   - id: "6551523"    # Farsidol Brick Industry Area (second entry, no data). Same site.
   - id: "5710077"    # CEN-SR-02: Farsidol Brick Factories, 6.56 km. Same kiln cluster.
   - id: "5699844"    # Farsidol Relocated, 7.16 km. Same monitoring programme.
+  - id: "6094668"    # Sundarighat (SC-23) - GD Labs, Kathmandu Valley low-cost.
+                     # 2,316 of its 8,925 hours are exactly 0.00 ug/m3 - 25.9% - and they
+                     # are 2,316 of the 4,404 exact zeros in the whole hourly table.
+                     # Excluded on validation evidence, delegated to Claude by the user
+                     # 2026-12-10 (log.md D58, from the D57 report). The D52 plausibility
+                     # floor already stops a zero BECOMING a label; the reason to exclude
+                     # the station is that a sensor failing a quarter of the time does not
+                     # earn trust in its other three quarters. 918 Mapillary label groups
+                     # sit within 5 km of it, but the valley is dense enough that nearly
+                     # all of them have another station just as close.
   - id: "doenv_simara"
     name: "Simara"   # Fails validation against its own daily series (log.md D49): r = 0.585
                      # and a 13.31 ug/m3 median daily difference, where every other DoENV

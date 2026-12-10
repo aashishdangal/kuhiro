@@ -108,6 +108,21 @@ cams:
 # Coordinate sanity. D49 found `Bhaisipati, Kathmandu` shipping Nepalgunj's coordinates,
 # and D20 showed that a few hundred metres decides which station labels a photo. A
 # duplicate coordinate means at least one of the pair is in the wrong place.
+# Two monitors at one point: one site, or a wrong coordinate? THE DATA DECIDES, not the
+# names. Two sensors genuinely sharing a roof breathe the same air and must correlate
+# almost perfectly; if they do not, the shared position is wrong.
+#
+# Measured on the only two real cases, and the names got both wrong:
+#   Bagdol vs "Kathmandu Institute of Applied Sciences" - different names, rho +0.9938
+#     over 5,432 hours. One roof. (Higher than any true neighbour pair: network median
+#     +0.958.) The institute hosts the monitor; Bagdol is the neighbourhood.
+#   "FHI-OU-05: Nayagaun Secondary School" vs "FHI-OU-06: Semlar Health Post" - near
+#     identical names, rho +0.9292 over 2,645 hours. WORSE than stations kilometres apart,
+#     while claiming the same point. One of them is misplaced.
+colocation:
+  min_overlap_hours: 100      # below this there is nothing to test; fall back to names
+  same_site_spearman: 0.97    # between the two measured cases, and clear of both
+
 coordinates:
   duplicate_tolerance_m: 50.0
   nepal_bbox: [79.9, 26.0, 88.5, 30.6]

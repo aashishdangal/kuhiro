@@ -107,7 +107,7 @@ COLUMNS = [
     "cams_bias_ugm3",
     "cams_mae_ugm3",
     "coord_duplicate_of",
-    "coord_collision_different_place",
+    "coord_colocation",
     "coord_outside_nepal",
 ]
 
@@ -523,6 +523,82 @@ def check_cams(
     return metrics, reasons, verdict
 
 
+def check_colocation(
+    station_id: str,
+    twins: list[str],
+    stations: dict[str, dict],
+    series: dict[str, dict[str, float]],
+    config: dict,
+) -> tuple[str, list[str], str]:
+    """Decide whether two monitors at one point are one site or a coordinate error.
+
+    THE NAMES CANNOT SETTLE THIS AND THE DATA CAN. The first version compared normalised
+    names, which got both of the real cases wrong in opposite directions:
+
+    * `Bagdol` and `Kathmandu Institute of Applied Sciences` read as different places, so
+      it raised a collision - but over 5,432 overlapping hours they agree at Spearman
+      **+0.9938**, higher than any genuine neighbour pair in the network (median +0.958).
+      Two units on one roof: the institute hosts the monitor and Bagdol is the
+      neighbourhood. No error.
+    * `FHI-OU-05: Nayagaun Secondary School` and `FHI-OU-06: Semlar Health Post` both
+      begin "FHI-OU-0", and over 2,645 hours they agree at only **+0.9292** - WORSE than
+      typical stations kilometres apart - while claiming the identical point. One of them
+      is misplaced.
+
+    So: two sensors genuinely sharing a roof see the same air and must correlate nearly
+    perfectly. If they do not, the shared coordinate is wrong. Names are kept only as a
+    fallback when there is too little overlap to test.
+    """
+    rules = config.get("colocation", {})
+    threshold = rules.get("same_site_spearman", 0.97)
+    minimum = rules.get("min_overlap_hours", 100)
+    own = series.get(station_id, {})
+    mine = normalise_name(stations[station_id]["name"])
+    worst: tuple[float | None, str, int] = (None, "", 0)
+
+    for twin in twins:
+        other = series.get(twin, {})
+        shared = sorted(set(own) & set(other))
+        if len(shared) < minimum:
+            continue
+        rho = spearman([own[h] for h in shared], [other[h] for h in shared])
+        if rho is None:
+            continue
+        if worst[0] is None or rho < worst[0]:
+            worst = (rho, twin, len(shared))
+
+    if worst[0] is not None:
+        rho, twin, n = worst
+        if rho >= threshold:
+            return (
+                "same_site_two_instruments",
+                [],
+                "pass",
+            )
+        return (
+            "coordinate_error",
+            [
+                f"shares a coordinate with {stations[twin]['name']} ({twin}) but agrees "
+                f"with it at only rho = {rho:+.3f} over {n} hours - two sensors on one "
+                f"roof cannot disagree this much, so one position is wrong, and distance "
+                f"decides which station labels a photo"
+            ],
+            "suspect",
+        )
+
+    # Too little overlap to test: fall back on the names, and say that is what happened.
+    if any(normalise_name(stations[t]["name"]) != mine for t in twins):
+        return (
+            "untested_different_names",
+            [
+                "shares a coordinate with a differently named place, and the two series "
+                "overlap too little to test whether they see the same air"
+            ],
+            "suspect",
+        )
+    return ("untested_same_name", [], "pass")
+
+
 # ---------------------------------------------------------------- coordinate sanity
 
 
@@ -579,14 +655,7 @@ def check_coordinates(stations: dict[str, dict], config: dict) -> dict[str, dict
             found[station_id]["coord_duplicate_of"] = ";".join(
                 f"{stations[t]['name']} ({t})" for t in twins
             )
-            # Two units at one site is ordinary and harmless - "Tarakeswor (SC-14)" and
-            # "Tarakeswor (SC-15)" really are the same rooftop. A collision between
-            # DIFFERENTLY named places is the D49 error, where one station carries
-            # another's coordinates and therefore labels the wrong photos. Only the
-            # latter is worth a human's time, so they are separated here.
-            mine = normalise_name(stations[station_id]["name"])
-            if any(normalise_name(stations[t]["name"]) != mine for t in twins):
-                found[station_id]["coord_collision_different_place"] = "yes"
+            found[station_id]["coord_twin_ids"] = ";".join(twins)
     return found
 
 
@@ -660,14 +729,16 @@ def run(
             reasons += found
             verdict = max(verdict, this, key=lambda v: WORST[v])
 
-        row.update(coordinates.get(station_id, {}))
-        if row.get("coord_collision_different_place"):
-            reasons.append(
-                f"carries the same coordinates as a DIFFERENTLY named place "
-                f"({row['coord_duplicate_of']}) - one of the two is misplaced, and "
-                f"distance decides which station labels a photo"
+        found_coords = dict(coordinates.get(station_id, {}))
+        twin_ids = [t for t in found_coords.pop("coord_twin_ids", "").split(";") if t]
+        row.update(found_coords)
+        if twin_ids:
+            classification, found, this = check_colocation(
+                station_id, twin_ids, stations, series, config
             )
-            verdict = max(verdict, "suspect", key=lambda v: WORST[v])
+            row["coord_colocation"] = classification
+            reasons += found
+            verdict = max(verdict, this, key=lambda v: WORST[v])
         if row.get("coord_outside_nepal"):
             reasons.append("coordinates are outside Nepal")
             verdict = "fail"

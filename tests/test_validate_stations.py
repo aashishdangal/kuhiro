@@ -9,6 +9,7 @@ import pytest
 from src.label.validate_stations import (
     WORST,
     build_report,
+    check_colocation,
     check_coordinates,
     check_internal,
     check_neighbours,
@@ -52,6 +53,7 @@ CONFIG = {
         "min_overlap_hours": 10,
         "spearman_suspect": 0.20,
     },
+    "colocation": {"min_overlap_hours": 100, "same_site_spearman": 0.97},
     "coordinates": {"duplicate_tolerance_m": 50.0, "nepal_bbox": [79.9, 26.0, 88.5, 30.6]},
 }
 
@@ -264,25 +266,73 @@ def test_check_coordinates_finds_a_shared_position():
     assert found["c"] == {}
 
 
-def test_two_instruments_at_one_site_is_not_a_collision():
-    """Tarakeswor SC-14 and SC-15 are one rooftop: harmless, and must not be flagged."""
+def test_check_coordinates_records_twins_for_the_data_test():
     stations = {
         "a": {"station_id": "a", "name": "Tarakeswor (SC-14)-GD Labs", "latitude": "27.70", "longitude": "85.30"},
         "b": {"station_id": "b", "name": "Tarakeswor (SC-15)- GD Labs", "latitude": "27.70", "longitude": "85.30"},
     }
     found = check_coordinates(stations, CONFIG)
-    assert found["a"]["coord_duplicate_of"]  # recorded
-    assert "coord_collision_different_place" not in found["a"]  # but not raised
+    assert found["a"]["coord_twin_ids"] == "b"
 
 
-def test_two_different_places_at_one_point_is_a_collision():
-    """The D49 error: one station carrying another place's coordinates."""
+# ----------------------------------------------- co-location: the DATA decides, not names
+
+
+COLOCATED = {
+    "a": {"station_id": "a", "name": "Bagdol", "latitude": "27.70", "longitude": "85.30"},
+    "b": {
+        "station_id": "b",
+        "name": "Kathmandu Institute of Applied Sciences (KIAS)",
+        "latitude": "27.70",
+        "longitude": "85.30",
+    },
+}
+
+
+def test_differently_named_but_near_perfect_agreement_is_one_site():
+    """The real KIAS/Bagdol numbers: rho +0.9938 over 5,432 hours. One roof, no error."""
+    base = [10.0 + (i * 17) % 90 for i in range(400)]
+    series = {"a": series_of(base), "b": series_of([v * 1.1 + 1 for v in base])}
+    classification, reasons, verdict = check_colocation("a", ["b"], COLOCATED, series, CONFIG)
+    assert classification == "same_site_two_instruments"
+    assert verdict == "pass"
+    assert reasons == []
+
+
+def test_similarly_named_but_poor_agreement_is_a_coordinate_error():
+    """The real FHI-OU-05/06 numbers: rho +0.929 while claiming the identical point."""
     stations = {
-        "a": {"station_id": "a", "name": "Bagdol", "latitude": "27.70", "longitude": "85.30"},
-        "b": {"station_id": "b", "name": "Kathmandu Institute of Applied Sciences (KIAS)", "latitude": "27.70", "longitude": "85.30"},
+        "a": {"station_id": "a", "name": "FHI-OU-05: Nayagaun Secondary School", "latitude": "27.70", "longitude": "85.30"},
+        "b": {"station_id": "b", "name": "FHI-OU-06: Semlar Health Post", "latitude": "27.70", "longitude": "85.30"},
     }
-    found = check_coordinates(stations, CONFIG)
-    assert found["a"]["coord_collision_different_place"] == "yes"
+    base = [10.0 + (i * 17) % 90 for i in range(400)]
+    scrambled = [base[(i * 7 + 3) % 400] for i in range(400)]
+    series = {
+        "a": series_of(base),
+        # mostly the same, but shuffled often enough to fall below 0.97
+        "b": series_of([base[i] if i % 3 else scrambled[i] for i in range(400)]),
+    }
+    classification, reasons, verdict = check_colocation("a", ["b"], COLOCATED, series, CONFIG)
+    assert classification == "coordinate_error"
+    assert verdict == "suspect"
+    assert "one position is wrong" in reasons[0]
+
+
+def test_too_little_overlap_falls_back_to_names_and_says_so():
+    series = {"a": series_of([30.0] * 10), "b": series_of([31.0] * 10)}
+    classification, reasons, verdict = check_colocation("a", ["b"], COLOCATED, series, CONFIG)
+    assert classification == "untested_different_names"
+    assert "overlap too little to test" in reasons[0]
+
+
+def test_same_name_and_no_overlap_is_left_alone():
+    stations = {
+        "a": {"station_id": "a", "name": "Kathmandu University", "latitude": "27.6", "longitude": "85.5"},
+        "b": {"station_id": "b", "name": "Kathmandu University", "latitude": "27.6", "longitude": "85.5"},
+    }
+    series = {"a": series_of([30.0] * 3), "b": series_of([31.0] * 3)}
+    classification, reasons, verdict = check_colocation("a", ["b"], stations, series, CONFIG)
+    assert (classification, reasons, verdict) == ("untested_same_name", [], "pass")
 
 
 def test_normalise_name_separates_unit_codes_from_places():
