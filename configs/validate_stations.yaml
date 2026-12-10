@@ -1,0 +1,113 @@
+# Per-station validation of every PM2.5 monitor that could label a photo.
+# Used by: python -m src.label.validate_stations --config configs/validate_stations.yaml
+#
+# Why this exists: open question 3 in CLAUDE.md. `excluded_stations` holds the handful of
+# bad monitors found BY HAND, and D53 added a per-reading outlier flag - but flagging is
+# not screening, and "nothing yet validates the ~92 stations that will label Mapillary
+# photos across Nepal". A blind nearest-station rule inherits every one of their faults.
+# D19 caught Kalikasthan reading ~27 ug/m3 high with zero correlation; D49 caught Simara
+# failing against its own daily series. Both were found one station at a time. This does
+# all of them, with the same three kinds of evidence.
+#
+# IT PRODUCES A REPORT, NOT AN EXCLUSION. Adding a station to `excluded_stations` is a
+# log.md decision taken with the user, never an automatic edit (CLAUDE.md).
+
+# ---------------------------------------------------------------------------------------
+# A. Internal defects. No external data needed: these are faults visible in the series
+#    itself, and they are the ones that matter most because a stuck or zero-reporting
+#    sensor is wrong in a way no amount of distance weighting can fix.
+internal:
+  # A sensor that reports exactly 0.0 is faulty, not clean (the label-time floor in
+  # configs/label_all.yaml already rejects single zeros; this measures the habit).
+  # 4,404 exact zeros exist in our table and ONE station contributes 2,316 of them.
+  zero_fraction_suspect: 0.02
+  zero_fraction_fail: 0.10
+
+  # Flatlines: a stuck sensor repeats one value for hours. The value threshold matters -
+  # at 4 ug/m3 in the monsoon, six identical integer-rounded hours are ordinary clean air,
+  # while 452 consecutive hours of exactly 92.0 (Phora Durbar, 2024-01-06 to 01-26) is a
+  # broken instrument. So runs only count above flat_min_value.
+  flat_run_hours: 6
+  flat_min_value: 20.0
+  flat_run_suspect: 12       # a run this long is already not weather
+  flat_run_fail: 48          # two days stuck
+  flat_fraction_suspect: 0.02
+
+  # Physically implausible. Kathmandu winter can genuinely exceed 400; 1000+ cannot be
+  # ambient PM2.5 at an urban background site.
+  implausible_above: 1000.0
+  implausible_count_suspect: 1
+
+  # A value repeating implausibly often is an artefact code, not air: the D49 signature
+  # (1310.7 and its exact multiples, at three unrelated stations).
+  #
+  # The test is RELATIVE and the first version of it was wrong. An absolute count of 30
+  # above 100 ug/m3 flagged 101.0 at nine healthy stations, because in a 47,101-hour
+  # integer-rounded series every value near the median occurs ~150 times - Phora Durbar's
+  # 101.0 appeared 182 times against a neighbour median of 146.5, a ratio of 1.2. What
+  # makes an artefact code is that its NEIGHBOURS never occur: nothing reads 1310.6.
+  # So a value is only suspect if it beats the median count of values within
+  # +/- repeat_value_window by repeat_value_ratio_suspect times.
+  repeat_value_above: 150.0
+  repeat_value_window: 5
+  repeat_value_count_suspect: 20
+  repeat_value_ratio_suspect: 5.0
+
+  # Too little data to say anything, or to label much.
+  min_hours_to_judge: 500
+
+# ---------------------------------------------------------------------------------------
+# B. Neighbour agreement. The check that caught Kalikasthan: a station that does not
+#    correlate with monitors a few km away is measuring something other than the city's
+#    air - its own kiln, its own wall, or nothing at all.
+#
+#    Its blind spot, stated because it is real: if a whole cluster drifts together, they
+#    all agree and all pass. That is what section C is for.
+neighbour:
+  radius_km: 10.0
+  min_overlap_hours: 500
+  min_neighbours: 2
+  # Correlation against the neighbour MEDIAN series, not a single neighbour, so one bad
+  # neighbour cannot condemn a good station.
+  spearman_suspect: 0.35
+  spearman_fail: 0.15
+  # Bias against the neighbour median, in ug/m3. Real local variation exists - a kerbside
+  # monitor IS dirtier than a rooftop 3 km away - so these are deliberately wide, and a
+  # bias alone never fails a station: it has to fail correlation too.
+  bias_suspect: 20.0
+  bias_fail: 35.0
+
+# ---------------------------------------------------------------------------------------
+# C. An external, independent reference: CAMS global modelled PM2.5, hourly, gap-free, in
+#    native ug/m3, fetched per station coordinate from the Open-Meteo air-quality archive.
+#    This is D19's method applied to every station instead of four.
+#
+#    What it can and cannot do. CAMS is a ~40 km model: it CANNOT resolve the Kathmandu
+#    bowl, so a poor correlation against it is weak evidence on its own and a bias against
+#    it is expected. What it CAN do is catch a station, or a whole cluster, that does not
+#    track the regional signal at all - the failure mode section B is blind to. So it only
+#    ever contributes `suspect`, never `fail`.
+cams:
+  enabled: true
+  cache_dir: data/raw/weather/cams_stations
+  min_overlap_hours: 500
+  spearman_suspect: 0.20
+  # bias_suspect is GONE on purpose. The first run flagged ten stations on CAMS bias and
+  # every one was a terai city - Birgunj +64.7, Siddharthanagar +54.2, Janakpur +48.7 -
+  # each with good CAMS correlation (0.63-0.82) and neighbour agreement of 0.92-0.95. They
+  # track the signal and agree with each other; CAMS simply under-predicts the
+  # Indo-Gangetic Plain at 40 km. Flagging that would have cast doubt on precisely the
+  # non-valley cities leave-one-city-out needs. The bias is recorded as a metric instead.
+  request:
+    timeout_seconds: 120
+    pause_seconds: 1.5
+    max_retries: 4
+    backoff_seconds: 10
+
+# ---------------------------------------------------------------------------------------
+# Coordinate sanity. D49 found `Bhaisipati, Kathmandu` shipping Nepalgunj's coordinates,
+# and D20 showed that a few hundred metres decides which station labels a photo. A
+# duplicate coordinate means at least one of the pair is in the wrong place.
+coordinates:
+  duplicate_tolerance_m: 50.0
+  nepal_bbox: [79.9, 26.0, 88.5, 30.6]
