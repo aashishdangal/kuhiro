@@ -1,0 +1,1068 @@
+{
+  "month_hour_mean": {
+    "holdout": {
+      "n": 40,
+      "mae_ugm3": 17.73493827436931,
+      "rmse_ugm3": 23.264880045527722,
+      "bias_ugm3": -13.530336001642036,
+      "r2": 0.06383809504959403,
+      "spearman": 0.6129192360738881,
+      "category_accuracy": 0.3,
+      "actual_median": 39.1
+    },
+    "by": {
+      "tier": {
+        "L": {
+          "n": 40,
+          "mae_ugm3": 17.73493827436931,
+          "rmse_ugm3": 23.264880045527722,
+          "bias_ugm3": -13.530336001642036,
+          "r2": 0.06383809504959403,
+          "spearman": 0.6129192360738881,
+          "category_accuracy": 0.3,
+          "actual_median": 39.1
+        }
+      },
+      "season": {
+        "monsoon": {
+          "n": 19,
+          "mae_ugm3": 9.46938995215311,
+          "rmse_ugm3": 12.903477030100998,
+          "bias_ugm3": -0.6175956937799045,
+          "r2": -0.2784705659203732,
+          "spearman": -0.09490347323336382,
+          "category_accuracy": 0.5263157894736842,
+          "actual_median": 15.1
+        },
+        "post-monsoon": {
+          "n": 17,
+          "mae_ugm3": 22.52319255288322,
+          "rmse_ugm3": 26.576165651139636,
+          "bias_ugm3": -22.52319255288322,
+          "r2": -2.5288498452211736,
+          "spearman": -0.33661130455459926,
+          "category_accuracy": 0.11764705882352941,
+          "actual_median": 47.9
+        },
+        "pre-monsoon": {
+          "n": 4,
+          "mae_ugm3": 36.64621212121212,
+          "rmse_ugm3": 40.24834530532088,
+          "bias_ugm3": -36.64621212121212,
+          "r2": -4.527967103121032,
+          "spearman": 0.816496580927726,
+          "category_accuracy": 0.0,
+          "actual_median": 72.95
+        }
+      },
+      "city": {
+        "(unnamed)": {
+          "n": 2,
+          "mae_ugm3": 13.225862068965515,
+          "rmse_ugm3": 18.387550879559647,
+          "bias_ugm3": 12.774137931034485,
+          "r2": -1.0962367620335716,
+          "spearman": NaN,
+          "category_accuracy": 0.5,
+          "actual_median": 20.2
+        },
+        "biratnagar": {
+          "n": 3,
+          "mae_ugm3": 45.53333333333334,
+          "rmse_ugm3": 46.11586856314574,
+          "bias_ugm3": -45.53333333333334,
+          "r2": -38.83363163371489,
+          "spearman": NaN,
+          "category_accuracy": 0.0,
+          "actual_median": 80.7
+        },
+        "dhangadhi": {
+          "n": 3,
+          "mae_ugm3": 2.679166666666667,
+          "rmse_ugm3": 3.9844522051343527,
+          "bias_ugm3": -1.8875000000000004,
+          "r2": -0.0370353779576138,
+          "spearman": 1.0,
+          "category_accuracy": 1.0,
+          "actual_median": 12.3
+        },
+        "kathmandu_valley": {
+          "n": 32,
+          "mae_ugm3": 16.82213458865129,
+          "rmse_ugm3": 21.32071623774191,
+          "bias_ugm3": -13.2656004977422,
+          "r2": 0.09968668420615912,
+          "spearman": 0.736647180342861,
+          "category_accuracy": 0.25,
+          "actual_median": 39.5
+        }
+      },
+      "humidity_bucket": {
+        "60-80": {
+          "n": 4,
+          "mae_ugm3": 4.185,
+          "rmse_ugm3": 5.2076530222356405,
+          "bias_ugm3": -3.085,
+          "r2": -3.9806519742883353,
+          "spearman": -0.7777777777777778,
+          "category_accuracy": 0.75,
+          "actual_median": 16.75
+        },
+        "80-90": {
+          "n": 8,
+          "mae_ugm3": 22.775000000000002,
+          "rmse_ugm3": 29.452886106458227,
+          "bias_ugm3": -11.375000000000002,
+          "r2": 0.2198785518115003,
+          "spearman": 0.9808288925473679,
+          "category_accuracy": 0.25,
+          "actual_median": 17.3
+        },
+        "<60": {
+          "n": 13,
+          "mae_ugm3": 26.118127131489203,
+          "rmse_ugm3": 29.7309778859356,
+          "bias_ugm3": -26.118127131489203,
+          "r2": -2.8561626279359107,
+          "spearman": 0.3369391577181473,
+          "category_accuracy": 0.15384615384615385,
+          "actual_median": 55.0
+        },
+        ">90": {
+          "n": 15,
+          "mae_ugm3": 11.394791884360849,
+          "rmse_ugm3": 14.400980389334299,
+          "bias_ugm3": -6.555852490421455,
+          "r2": 0.07006239915094181,
+          "spearman": 0.43304829246490856,
+          "category_accuracy": 0.3333333333333333,
+          "actual_median": 38.8
+        }
+      },
+      "distance_bin": {
+        "2-3km": {
+          "n": 4,
+          "mae_ugm3": 10.762230603448275,
+          "rmse_ugm3": 12.259347732351012,
+          "bias_ugm3": -10.465355603448275,
+          "r2": 0.3186892906971307,
+          "spearman": 1.0,
+          "category_accuracy": 0.25,
+          "actual_median": 46.6
+        },
+        "3-5km": {
+          "n": 5,
+          "mae_ugm3": 18.759094827586207,
+          "rmse_ugm3": 27.774121385776688,
+          "bias_ugm3": -18.521594827586206,
+          "r2": -0.1153188681779167,
+          "spearman": 0.6668859288553503,
+          "category_accuracy": 0.6,
+          "actual_median": 32.9
+        },
+        "<2km": {
+          "n": 31,
+          "mae_ugm3": 18.46945594913059,
+          "rmse_ugm3": 23.54954298595093,
+          "bias_ugm3": -13.12077559722443,
+          "r2": 0.07934179308835854,
+          "spearman": 0.6389775450478522,
+          "category_accuracy": 0.25806451612903225,
+          "actual_median": 39.1
+        }
+      }
+    }
+  },
+  "weather_only_xgboost": {
+    "holdout": {
+      "n": 40,
+      "mae_ugm3": 14.303286897254836,
+      "rmse_ugm3": 19.95506653365478,
+      "bias_ugm3": -5.853218383838181,
+      "r2": 0.31125939226085875,
+      "spearman": 0.6945283947450247,
+      "category_accuracy": 0.35,
+      "actual_median": 39.1
+    },
+    "by": {
+      "tier": {
+        "L": {
+          "n": 40,
+          "mae_ugm3": 14.303286897254836,
+          "rmse_ugm3": 19.95506653365478,
+          "bias_ugm3": -5.853218383838181,
+          "r2": 0.31125939226085875,
+          "spearman": 0.6945283947450247,
+          "category_accuracy": 0.35,
+          "actual_median": 39.1
+        }
+      },
+      "season": {
+        "monsoon": {
+          "n": 19,
+          "mae_ugm3": 9.538402206994343,
+          "rmse_ugm3": 13.251715830854915,
+          "bias_ugm3": -2.137746141505044,
+          "r2": -0.3484084216650001,
+          "spearman": -0.28394518478193287,
+          "category_accuracy": 0.47368421052631576,
+          "actual_median": 15.1
+        },
+        "post-monsoon": {
+          "n": 17,
+          "mae_ugm3": 13.351059714506313,
+          "rmse_ugm3": 16.151414109698095,
+          "bias_ugm3": -1.7398670502492823,
+          "r2": -0.3033757592598201,
+          "spearman": 0.2395567027864663,
+          "category_accuracy": 0.29411764705882354,
+          "actual_median": 47.9
+        },
+        "pre-monsoon": {
+          "n": 4,
+          "mae_ugm3": 40.98345470267339,
+          "rmse_ugm3": 45.157714501789286,
+          "bias_ugm3": -40.98345470267339,
+          "r2": -5.958783040088417,
+          "spearman": -0.816496580927726,
+          "category_accuracy": 0.0,
+          "actual_median": 72.95
+        }
+      },
+      "city": {
+        "(unnamed)": {
+          "n": 2,
+          "mae_ugm3": 14.878299497275261,
+          "rmse_ugm3": 16.74226182241531,
+          "bias_ugm3": 14.878299497275261,
+          "r2": -0.7378841275361472,
+          "spearman": NaN,
+          "category_accuracy": 0.0,
+          "actual_median": 20.2
+        },
+        "biratnagar": {
+          "n": 3,
+          "mae_ugm3": 51.3038867509997,
+          "rmse_ugm3": 51.82159477137201,
+          "bias_ugm3": -51.3038867509997,
+          "r2": -49.300310430457074,
+          "spearman": NaN,
+          "category_accuracy": 0.0,
+          "actual_median": 80.7
+        },
+        "dhangadhi": {
+          "n": 3,
+          "mae_ugm3": 3.069418736855484,
+          "rmse_ugm3": 3.646404878744026,
+          "bias_ugm3": 3.069418736855484,
+          "r2": 0.13146743462364585,
+          "spearman": 0.8660254037844387,
+          "category_accuracy": 1.0,
+          "actual_median": 12.3
+        },
+        "kathmandu_valley": {
+          "n": 32,
+          "mae_ugm3": 11.851717513502416,
+          "rmse_ugm3": 15.074045049644614,
+          "bias_ugm3": -3.724435322051409,
+          "r2": 0.5499614559148733,
+          "spearman": 0.7458855526593348,
+          "category_accuracy": 0.34375,
+          "actual_median": 39.5
+        }
+      },
+      "humidity_bucket": {
+        "60-80": {
+          "n": 4,
+          "mae_ugm3": 2.8845927318039006,
+          "rmse_ugm3": 4.5949259801645805,
+          "bias_ugm3": -2.6599770795941478,
+          "r2": -2.877565613074641,
+          "spearman": 0.3333333333333333,
+          "category_accuracy": 0.75,
+          "actual_median": 16.75
+        },
+        "80-90": {
+          "n": 8,
+          "mae_ugm3": 25.416506444374235,
+          "rmse_ugm3": 32.9967564021954,
+          "bias_ugm3": -13.855053439238409,
+          "r2": 0.02085050664940158,
+          "spearman": 0.8259611726714677,
+          "category_accuracy": 0.25,
+          "actual_median": 17.3
+        },
+        "<60": {
+          "n": 13,
+          "mae_ugm3": 13.312057144624902,
+          "rmse_ugm3": 16.787516020257538,
+          "bias_ugm3": -5.8328436067178,
+          "r2": -0.22944706302151907,
+          "spearman": 0.45823725449668035,
+          "category_accuracy": 0.38461538461538464,
+          "actual_median": 55.0
+        },
+        ">90": {
+          "n": 15,
+          "mae_ugm3": 12.28028736852401,
+          "rmse_ugm3": 15.20915809028442,
+          "bias_ugm3": -2.4547621755941305,
+          "r2": -0.03724186780952765,
+          "spearman": 0.6123198453586887,
+          "category_accuracy": 0.26666666666666666,
+          "actual_median": 38.8
+        }
+      },
+      "distance_bin": {
+        "2-3km": {
+          "n": 4,
+          "mae_ugm3": 13.81855921047509,
+          "rmse_ugm3": 14.688328455615741,
+          "bias_ugm3": 13.81855921047509,
+          "r2": 0.02196310349122743,
+          "spearman": 1.0,
+          "category_accuracy": 0.25,
+          "actual_median": 46.6
+        },
+        "3-5km": {
+          "n": 5,
+          "mae_ugm3": 24.802176830745104,
+          "rmse_ugm3": 32.83038808172484,
+          "bias_ugm3": -14.174265903387987,
+          "r2": -0.5583694429327362,
+          "spearman": 0.6668859288553503,
+          "category_accuracy": 0.4,
+          "actual_median": 32.9
+        },
+        "<2km": {
+          "n": 31,
+          "mae_ugm3": 12.672463061115081,
+          "rmse_ugm3": 17.667198817016853,
+          "bias_ugm3": -7.04940782833831,
+          "r2": 0.48183406929393124,
+          "spearman": 0.7244049448782125,
+          "category_accuracy": 0.3548387096774194,
+          "actual_median": 39.1
+        }
+      }
+    },
+    "smearing_factor": 1.0032716711372844
+  },
+  "cross_validation_by_day": {
+    "month_hour_mean": {
+      "folds": [
+        {
+          "n": 95,
+          "mae_ugm3": 16.00006753146603,
+          "rmse_ugm3": 22.27038442366902,
+          "bias_ugm3": -0.9033959659872828,
+          "r2": -0.022671671840532426,
+          "spearman": 0.18140828639380385,
+          "category_accuracy": 0.45263157894736844,
+          "actual_median": 18.5
+        },
+        {
+          "n": 94,
+          "mae_ugm3": 16.42660888153372,
+          "rmse_ugm3": 24.365694515721515,
+          "bias_ugm3": -9.730995068632673,
+          "r2": 0.1836433811500251,
+          "spearman": 0.49707891475060695,
+          "category_accuracy": 0.43617021276595747,
+          "actual_median": 23.85
+        },
+        {
+          "n": 94,
+          "mae_ugm3": 17.409316454231348,
+          "rmse_ugm3": 20.901174665723342,
+          "bias_ugm3": 14.021695795929839,
+          "r2": -1.593508515522747,
+          "spearman": 0.12618981115660258,
+          "category_accuracy": 0.32978723404255317,
+          "actual_median": 13.0
+        },
+        {
+          "n": 94,
+          "mae_ugm3": 9.337832347477999,
+          "rmse_ugm3": 14.295078537927338,
+          "bias_ugm3": -0.7960947588255161,
+          "r2": 0.531312907105095,
+          "spearman": 0.5768367915847278,
+          "category_accuracy": 0.5638297872340425,
+          "actual_median": 27.0
+        },
+        {
+          "n": 94,
+          "mae_ugm3": 13.856244786971319,
+          "rmse_ugm3": 19.603339725994285,
+          "bias_ugm3": 0.5008415135640301,
+          "r2": 0.442187289488448,
+          "spearman": 0.5543627247186782,
+          "category_accuracy": 0.648936170212766,
+          "actual_median": 45.85
+        }
+      ],
+      "mae_ugm3_mean": 14.606014000336083,
+      "mae_ugm3_stdev": 2.8786228449706392,
+      "rmse_ugm3_mean": 20.2871343738071,
+      "r2_mean": -0.09180732192394228,
+      "spearman_mean": 0.3871753057208839
+    },
+    "weather_only_xgboost": {
+      "folds": [
+        {
+          "n": 95,
+          "mae_ugm3": 12.749322736602066,
+          "rmse_ugm3": 19.423411592033094,
+          "bias_ugm3": -0.7354115348498084,
+          "r2": 0.22208557459721756,
+          "spearman": 0.6956129402813291,
+          "category_accuracy": 0.6,
+          "actual_median": 18.5
+        },
+        {
+          "n": 94,
+          "mae_ugm3": 16.344137245602976,
+          "rmse_ugm3": 24.63880889382925,
+          "bias_ugm3": -3.800248093944284,
+          "r2": 0.16523977692149072,
+          "spearman": 0.4300994292554885,
+          "category_accuracy": 0.44680851063829785,
+          "actual_median": 23.85
+        },
+        {
+          "n": 94,
+          "mae_ugm3": 8.701236321898431,
+          "rmse_ugm3": 10.722876117159819,
+          "bias_ugm3": 2.7661129447890955,
+          "r2": 0.3173959411966647,
+          "spearman": 0.4591313554916357,
+          "category_accuracy": 0.46808510638297873,
+          "actual_median": 13.0
+        },
+        {
+          "n": 94,
+          "mae_ugm3": 12.224912701077615,
+          "rmse_ugm3": 15.899611413230954,
+          "bias_ugm3": -7.801902982389895,
+          "r2": 0.4201937095432954,
+          "spearman": 0.5733660520919708,
+          "category_accuracy": 0.6595744680851063,
+          "actual_median": 27.0
+        },
+        {
+          "n": 94,
+          "mae_ugm3": 15.628964010682314,
+          "rmse_ugm3": 19.27509844532228,
+          "bias_ugm3": -5.048831637581462,
+          "r2": 0.460711097959429,
+          "spearman": 0.7008564749876606,
+          "category_accuracy": 0.425531914893617,
+          "actual_median": 45.85
+        }
+      ],
+      "mae_ugm3_mean": 13.129714603172681,
+      "mae_ugm3_stdev": 2.7259326795433325,
+      "rmse_ugm3_mean": 17.99196129231508,
+      "r2_mean": 0.3171252200436195,
+      "spearman_mean": 0.5718132504216169
+    }
+  },
+  "out_of_fold": {
+    "month_hour_mean": {
+      "overall": {
+        "n": 471,
+        "mae_ugm3": 14.608973774287527,
+        "rmse_ugm3": 20.57148847060036,
+        "bias_ugm3": 0.6151792920224246,
+        "r2": 0.292153644629503,
+        "spearman": 0.44395112805571096,
+        "category_accuracy": 0.4861995753715499,
+        "actual_median": 27.0
+      },
+      "by": {
+        "tier": {
+          "A": {
+            "n": 100,
+            "mae_ugm3": 14.674966309234092,
+            "rmse_ugm3": 22.573103137841805,
+            "bias_ugm3": 7.577129846285276,
+            "r2": -0.018885095166121246,
+            "spearman": 0.5668077824833768,
+            "category_accuracy": 0.43,
+            "actual_median": 21.5
+          },
+          "B": {
+            "n": 308,
+            "mae_ugm3": 13.699536019894136,
+            "rmse_ugm3": 18.286298489832625,
+            "bias_ugm3": 1.5098268327757647,
+            "r2": 0.3294236291313051,
+            "spearman": 0.3460442045920296,
+            "category_accuracy": 0.525974025974026,
+            "actual_median": 27.0
+          },
+          "C": {
+            "n": 12,
+            "mae_ugm3": 9.091435185185185,
+            "rmse_ugm3": 11.10927429840684,
+            "bias_ugm3": -7.795138888888889,
+            "r2": 0.8966575732945499,
+            "spearman": 0.7409203239568809,
+            "category_accuracy": 0.5833333333333334,
+            "actual_median": 38.0
+          },
+          "L": {
+            "n": 51,
+            "mae_ugm3": 21.270111772870568,
+            "rmse_ugm3": 29.336939599792235,
+            "bias_ugm3": -16.459775214004598,
+            "r2": 0.0938789275291142,
+            "spearman": 0.6382592508162189,
+            "category_accuracy": 0.3333333333333333,
+            "actual_median": 42.6
+          }
+        },
+        "season": {
+          "monsoon": {
+            "n": 202,
+            "mae_ugm3": 13.198912863557872,
+            "rmse_ugm3": 16.26974061208067,
+            "bias_ugm3": 5.14106481788374,
+            "r2": -1.5112823554030026,
+            "spearman": -0.25959157035756797,
+            "category_accuracy": 0.3564356435643564,
+            "actual_median": 14.0
+          },
+          "post-monsoon": {
+            "n": 184,
+            "mae_ugm3": 14.6392673248355,
+            "rmse_ugm3": 20.053496358384816,
+            "bias_ugm3": -4.179929844524048,
+            "r2": 0.3405723917783583,
+            "spearman": 0.550733175996783,
+            "category_accuracy": 0.5869565217391305,
+            "actual_median": 44.0
+          },
+          "pre-monsoon": {
+            "n": 75,
+            "mae_ugm3": 13.056503041968925,
+            "rmse_ugm3": 20.78417455293886,
+            "bias_ugm3": 0.2757081518551722,
+            "r2": 0.042246458979920964,
+            "spearman": 0.34614500981285007,
+            "category_accuracy": 0.6533333333333333,
+            "actual_median": 37.0
+          },
+          "winter": {
+            "n": 10,
+            "mae_ugm3": 54.17833333333333,
+            "rmse_ugm3": 62.81517885387611,
+            "bias_ugm3": -0.031666666666666995,
+            "r2": -0.7800160809218766,
+            "spearman": -0.6375498105247469,
+            "category_accuracy": 0.0,
+            "actual_median": 55.0
+          }
+        },
+        "city": {
+          "(unnamed)": {
+            "n": 2,
+            "mae_ugm3": 19.52857142857143,
+            "rmse_ugm3": 20.57290669292792,
+            "bias_ugm3": 19.52857142857143,
+            "r2": -1.624121084976864,
+            "spearman": NaN,
+            "category_accuracy": 0.0,
+            "actual_median": 20.2
+          },
+          "biratnagar": {
+            "n": 3,
+            "mae_ugm3": 45.53333333333334,
+            "rmse_ugm3": 46.11586856314574,
+            "bias_ugm3": -45.53333333333334,
+            "r2": -38.83363163371489,
+            "spearman": NaN,
+            "category_accuracy": 0.0,
+            "actual_median": 80.7
+          },
+          "dhangadhi": {
+            "n": 3,
+            "mae_ugm3": 2.679166666666667,
+            "rmse_ugm3": 3.9844522051343527,
+            "bias_ugm3": -1.8875000000000004,
+            "r2": -0.0370353779576138,
+            "spearman": 1.0,
+            "category_accuracy": 1.0,
+            "actual_median": 12.3
+          },
+          "kathmandu_valley": {
+            "n": 454,
+            "mae_ugm3": 14.283954489351576,
+            "rmse_ugm3": 20.2093444016224,
+            "bias_ugm3": 0.39810162338932253,
+            "r2": 0.3221276234720398,
+            "spearman": 0.4471858457963177,
+            "category_accuracy": 0.4889867841409692,
+            "actual_median": 27.0
+          },
+          "pokhara": {
+            "n": 9,
+            "mae_ugm3": 23.579629629629633,
+            "rmse_ugm3": 27.13125191079309,
+            "bias_ugm3": 23.579629629629633,
+            "r2": -49.99422808833088,
+            "spearman": 0.47162021721997655,
+            "category_accuracy": 0.4444444444444444,
+            "actual_median": 21.5
+          }
+        },
+        "humidity_bucket": {
+          "60-80": {
+            "n": 193,
+            "mae_ugm3": 11.711157663609535,
+            "rmse_ugm3": 17.52631625095665,
+            "bias_ugm3": -0.7974570505454882,
+            "r2": 0.4067994401790167,
+            "spearman": 0.550752547549604,
+            "category_accuracy": 0.5284974093264249,
+            "actual_median": 22.9
+          },
+          "80-90": {
+            "n": 97,
+            "mae_ugm3": 17.219170523879654,
+            "rmse_ugm3": 20.46696300798533,
+            "bias_ugm3": 11.008586331439792,
+            "r2": -0.5318689800226768,
+            "spearman": 0.001380336616847088,
+            "category_accuracy": 0.26804123711340205,
+            "actual_median": 12.5
+          },
+          "<60": {
+            "n": 143,
+            "mae_ugm3": 17.00624424080918,
+            "rmse_ugm3": 24.788934177672466,
+            "bias_ugm3": -4.20357901275809,
+            "r2": -0.14237054064385846,
+            "spearman": 0.3743039530123943,
+            "category_accuracy": 0.5804195804195804,
+            "actual_median": 46.0
+          },
+          ">90": {
+            "n": 38,
+            "mae_ugm3": 13.64265135159855,
+            "rmse_ugm3": 17.419969948174714,
+            "bias_ugm3": -0.6069057375634639,
+            "r2": 0.06800604673657673,
+            "spearman": 0.3276081491303358,
+            "category_accuracy": 0.47368421052631576,
+            "actual_median": 14.0
+          }
+        },
+        "distance_bin": {
+          "2-3km": {
+            "n": 63,
+            "mae_ugm3": 14.589035728359523,
+            "rmse_ugm3": 19.45305147488083,
+            "bias_ugm3": 5.335353916387264,
+            "r2": 0.17092997351186734,
+            "spearman": 0.04543746768054149,
+            "category_accuracy": 0.49206349206349204,
+            "actual_median": 13.0
+          },
+          "3-5km": {
+            "n": 273,
+            "mae_ugm3": 14.376578551531514,
+            "rmse_ugm3": 19.9361712302812,
+            "bias_ugm3": -1.3936239811004918,
+            "r2": 0.3568872023652415,
+            "spearman": 0.4545897543390598,
+            "category_accuracy": 0.5311355311355311,
+            "actual_median": 28.0
+          },
+          "<2km": {
+            "n": 135,
+            "mae_ugm3": 15.088232979516086,
+            "rmse_ugm3": 22.273723523423474,
+            "bias_ugm3": 2.474677752967397,
+            "r2": 0.11214183213461537,
+            "spearman": 0.532797392932332,
+            "category_accuracy": 0.3925925925925926,
+            "actual_median": 22.0
+          }
+        }
+      }
+    },
+    "weather_only_xgboost": {
+      "overall": {
+        "n": 471,
+        "mae_ugm3": 13.128906977129006,
+        "rmse_ugm3": 18.56875002357525,
+        "bias_ugm3": -2.9194094567062145,
+        "r2": 0.4232695172738433,
+        "spearman": 0.6605949651877494,
+        "category_accuracy": 0.5201698513800425,
+        "actual_median": 27.0
+      },
+      "by": {
+        "tier": {
+          "A": {
+            "n": 100,
+            "mae_ugm3": 12.968436910133173,
+            "rmse_ugm3": 20.358143857482855,
+            "bias_ugm3": -1.7931968336257886,
+            "r2": 0.17125859901949247,
+            "spearman": 0.5091050645454205,
+            "category_accuracy": 0.52,
+            "actual_median": 21.5
+          },
+          "B": {
+            "n": 308,
+            "mae_ugm3": 12.047834425231727,
+            "rmse_ugm3": 15.710163542233042,
+            "bias_ugm3": -1.1768315668286768,
+            "r2": 0.5050537374635187,
+            "spearman": 0.6505365597694908,
+            "category_accuracy": 0.5324675324675324,
+            "actual_median": 27.0
+          },
+          "C": {
+            "n": 12,
+            "mae_ugm3": 17.612939245457817,
+            "rmse_ugm3": 20.614126386530124,
+            "bias_ugm3": -13.917144562754828,
+            "r2": 0.6441744377720859,
+            "spearman": 0.883756283340437,
+            "category_accuracy": 0.6666666666666666,
+            "actual_median": 38.0
+          },
+          "L": {
+            "n": 51,
+            "mae_ugm3": 18.917318064658403,
+            "rmse_ugm3": 27.948877979391725,
+            "bias_ugm3": -13.063770851171723,
+            "r2": 0.17759570042623563,
+            "spearman": 0.6731858147714175,
+            "category_accuracy": 0.4117647058823529,
+            "actual_median": 42.6
+          }
+        },
+        "season": {
+          "monsoon": {
+            "n": 202,
+            "mae_ugm3": 7.980057982188267,
+            "rmse_ugm3": 10.365452513708581,
+            "bias_ugm3": 2.0736871598339692,
+            "r2": -0.01932064394657118,
+            "spearman": 0.334194620035563,
+            "category_accuracy": 0.5198019801980198,
+            "actual_median": 14.0
+          },
+          "post-monsoon": {
+            "n": 184,
+            "mae_ugm3": 14.589750713788234,
+            "rmse_ugm3": 17.694278901484093,
+            "bias_ugm3": -4.79563568843603,
+            "r2": 0.4866037930624535,
+            "spearman": 0.6862356296272155,
+            "category_accuracy": 0.625,
+            "actual_median": 44.0
+          },
+          "pre-monsoon": {
+            "n": 75,
+            "mae_ugm3": 19.755629915589765,
+            "rmse_ugm3": 26.44960416260799,
+            "bias_ugm3": -10.011903455722369,
+            "r2": -0.5510527137606438,
+            "spearman": -0.3010027735857362,
+            "category_accuracy": 0.32,
+            "actual_median": 37.0
+          },
+          "winter": {
+            "n": 10,
+            "mae_ugm3": 40.55570988194645,
+            "rmse_ugm3": 55.335303737116234,
+            "bias_ugm3": -16.063693454368185,
+            "r2": -0.38133596918890755,
+            "spearman": -0.36923251708114085,
+            "category_accuracy": 0.1,
+            "actual_median": 55.0
+          }
+        },
+        "city": {
+          "(unnamed)": {
+            "n": 2,
+            "mae_ugm3": 14.802983628721748,
+            "rmse_ugm3": 16.504027653413285,
+            "bias_ugm3": 14.802983628721748,
+            "r2": -0.688777536019781,
+            "spearman": NaN,
+            "category_accuracy": 0.0,
+            "actual_median": 20.2
+          },
+          "biratnagar": {
+            "n": 3,
+            "mae_ugm3": 51.37529491612076,
+            "rmse_ugm3": 51.89229053151607,
+            "bias_ugm3": -51.37529491612076,
+            "r2": -49.437644848003025,
+            "spearman": NaN,
+            "category_accuracy": 0.0,
+            "actual_median": 80.7
+          },
+          "dhangadhi": {
+            "n": 3,
+            "mae_ugm3": 4.177001734942571,
+            "rmse_ugm3": 4.255858590436986,
+            "bias_ugm3": 2.137597863618718,
+            "r2": -0.18312520740431548,
+            "spearman": 0.8660254037844387,
+            "category_accuracy": 1.0,
+            "actual_median": 12.3
+          },
+          "kathmandu_valley": {
+            "n": 454,
+            "mae_ugm3": 12.768148371640029,
+            "rmse_ugm3": 18.08474688726779,
+            "bias_ugm3": -3.1886513182844043,
+            "r2": 0.45716435693031976,
+            "spearman": 0.6741349700188619,
+            "category_accuracy": 0.526431718061674,
+            "actual_median": 27.0
+          },
+          "pokhara": {
+            "n": 9,
+            "mae_ugm3": 21.190329810283895,
+            "rmse_ugm3": 24.12510633147244,
+            "bias_ugm3": 21.190329810283895,
+            "r2": -39.319935339103154,
+            "spearman": 0.41921797086220136,
+            "category_accuracy": 0.3333333333333333,
+            "actual_median": 21.5
+          }
+        },
+        "humidity_bucket": {
+          "60-80": {
+            "n": 193,
+            "mae_ugm3": 13.708670234730867,
+            "rmse_ugm3": 18.728313939645986,
+            "bias_ugm3": -1.9694529733069193,
+            "r2": 0.3226429961602624,
+            "spearman": 0.5030185534608311,
+            "category_accuracy": 0.5595854922279793,
+            "actual_median": 22.9
+          },
+          "80-90": {
+            "n": 97,
+            "mae_ugm3": 10.217397731715527,
+            "rmse_ugm3": 15.559095414988896,
+            "bias_ugm3": 1.159194911002302,
+            "r2": 0.11471419460386689,
+            "spearman": 0.14495382647700814,
+            "category_accuracy": 0.4329896907216495,
+            "actual_median": 12.5
+          },
+          "<60": {
+            "n": 143,
+            "mae_ugm3": 15.227009592844064,
+            "rmse_ugm3": 20.955635326575404,
+            "bias_ugm3": -6.640669572005327,
+            "r2": 0.18361888313748387,
+            "spearman": 0.5319216475236019,
+            "category_accuracy": 0.5384615384615384,
+            "actual_median": 46.0
+          },
+          ">90": {
+            "n": 38,
+            "mae_ugm3": 9.72083892556834,
+            "rmse_ugm3": 14.891066360778488,
+            "bias_ugm3": -4.151673363969826,
+            "r2": 0.31896428191512505,
+            "spearman": 0.5174550001983154,
+            "category_accuracy": 0.47368421052631576,
+            "actual_median": 14.0
+          }
+        },
+        "distance_bin": {
+          "2-3km": {
+            "n": 63,
+            "mae_ugm3": 13.552746579750908,
+            "rmse_ugm3": 19.26020487192089,
+            "bias_ugm3": 0.039479702454270904,
+            "r2": 0.18728636281336442,
+            "spearman": 0.35377400090463756,
+            "category_accuracy": 0.42857142857142855,
+            "actual_median": 13.0
+          },
+          "3-5km": {
+            "n": 273,
+            "mae_ugm3": 13.157251346962205,
+            "rmse_ugm3": 17.807495835455097,
+            "bias_ugm3": -3.645100325618916,
+            "r2": 0.48689133993474587,
+            "spearman": 0.7170579220417692,
+            "category_accuracy": 0.5567765567765568,
+            "actual_median": 28.0
+          },
+          "<2km": {
+            "n": 135,
+            "mae_ugm3": 12.873796548020536,
+            "rmse_ugm3": 19.7126958584152,
+            "bias_ugm3": -2.8327161960687564,
+            "r2": 0.3045754985228012,
+            "spearman": 0.5995650980170315,
+            "category_accuracy": 0.4888888888888889,
+            "actual_median": 22.0
+          }
+        }
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "pressure_msl",
+      "permutation_r2_drop": 0.2503
+    },
+    {
+      "feature": "month_sin",
+      "permutation_r2_drop": 0.1177
+    },
+    {
+      "feature": "wind_speed_mean_24h_kmh",
+      "permutation_r2_drop": 0.1052
+    },
+    {
+      "feature": "precip_sum_24h_mm",
+      "permutation_r2_drop": 0.0798
+    },
+    {
+      "feature": "wind_gusts_10m",
+      "permutation_r2_drop": 0.0683
+    },
+    {
+      "feature": "hour_sin",
+      "permutation_r2_drop": 0.0516
+    },
+    {
+      "feature": "temp_range_24h_c",
+      "permutation_r2_drop": 0.0355
+    },
+    {
+      "feature": "dew_point_2m",
+      "permutation_r2_drop": 0.0303
+    },
+    {
+      "feature": "cloud_cover_high",
+      "permutation_r2_drop": 0.02
+    },
+    {
+      "feature": "cloud_cover_mid",
+      "permutation_r2_drop": 0.0131
+    },
+    {
+      "feature": "cloud_cover",
+      "permutation_r2_drop": 0.0112
+    },
+    {
+      "feature": "diffuse_radiation",
+      "permutation_r2_drop": 0.0105
+    }
+  ],
+  "data": {
+    "label_groups": 471,
+    "tiers_included": [
+      "A",
+      "B",
+      "C",
+      "L"
+    ],
+    "tier_counts": {
+      "A": 100,
+      "B": 308,
+      "C": 12,
+      "L": 51
+    },
+    "city_counts": {
+      "kathmandu_valley": 454,
+      "pokhara": 9,
+      "biratnagar": 3,
+      "dhangadhi": 3,
+      "(unnamed)": 2
+    },
+    "season_counts": {
+      "pre-monsoon": 75,
+      "post-monsoon": 184,
+      "monsoon": 202,
+      "winter": 10
+    },
+    "distinct_days": 101,
+    "date_range": [
+      "2017-05-26",
+      "2026-11-25"
+    ],
+    "pm25_median": 27.0,
+    "pm25_at_or_above_100": 13,
+    "train_groups": 431,
+    "test_groups": 40,
+    "test_days": [
+      "2026-04-20",
+      "2026-05-27",
+      "2026-07-06",
+      "2026-07-07",
+      "2026-07-14",
+      "2026-07-23",
+      "2026-07-27",
+      "2026-08-04",
+      "2026-08-19",
+      "2026-08-28",
+      "2026-09-02",
+      "2026-09-27",
+      "2026-10-03",
+      "2026-10-28",
+      "2026-11-25"
+    ],
+    "test_season_counts": {
+      "post-monsoon": 17,
+      "monsoon": 19,
+      "pre-monsoon": 4
+    },
+    "test_tier_counts": {
+      "L": 40
+    }
+  },
+  "setup": {
+    "seed": 20261210,
+    "git_commit": "f96a5661f3413f39304bc25f199c29c92e5c922c",
+    "gradient_boosting": "sklearn_hist_gradient_boosting",
+    "target": "log1p(pm25), back-transformed with Duan smearing",
+    "split": "chronological, last 15% of days",
+    "features": [
+      "relative_humidity_2m",
+      "dew_point_2m",
+      "temperature_2m",
+      "apparent_temperature",
+      "precipitation",
+      "surface_pressure",
+      "pressure_msl",
+      "cloud_cover",
+      "cloud_cover_low",
+      "cloud_cover_mid",
+      "cloud_cover_high",
+      "wind_speed_10m",
+      "wind_direction_10m",
+      "wind_gusts_10m",
+      "shortwave_radiation",
+      "direct_radiation",
+      "diffuse_radiation",
+      "vapour_pressure_deficit",
+      "dew_point_depression_c",
+      "wind_speed_mean_24h_kmh",
+      "temp_range_24h_c",
+      "precip_sum_24h_mm",
+      "month_sin",
+      "month_cos",
+      "hour_sin",
+      "hour_cos"
+    ]
+  }
+}

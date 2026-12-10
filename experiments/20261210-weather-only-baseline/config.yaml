@@ -1,0 +1,43 @@
+# Weather-only baseline — the bar the photo model has to clear.
+# Reproduce with: python -m src.models.weather_baseline && python -m src.models.plots
+experiment: weather-only-baseline
+date: 2026-12-10
+git_commit: f96a566          # the four-source coverage run these labels come from
+seed: 20261210
+
+data:
+  source: data/processed/coverage_candidates.csv   # written by src.ingest.coverage (D61)
+  weather: data/processed/weather.csv              # ERA5 reanalysis, 0.05 deg cache (D56)
+  unit_of_observation: label_group                 # sequence + hour, NOT the photo
+  tiers: [A, B, C, L]        # tier W (daily means) excluded on purpose - see notes.md
+  label_groups: 471
+  distinct_days: 101
+  date_range: [2017-05-26, 2026-11-25]
+
+model:
+  target: log1p(pm25)
+  back_transform: Duan smearing estimator (factor reported in metrics.json)
+  metrics_unit: ug/m3
+  gradient_boosting: sklearn HistGradientBoostingRegressor
+  # XGBoost itself needs `brew install libomp` on macOS. The implementation actually used
+  # is recorded in metrics.json under setup.gradient_boosting, so no number can be quoted
+  # against the wrong library.
+  params: {max_iter: 400, learning_rate: 0.05, max_depth: 4, min_samples_leaf: 5,
+           l2_regularization: 1.0, early_stopping: false}
+
+baselines:
+  - month_hour_mean          # CLAUDE.md requires it; falls back month -> hour -> overall
+
+split:
+  primary: GroupKFold(5) grouped by local_date      # out-of-fold, every tier present
+  secondary: chronological, last 15% of days
+  # The chronological holdout is reported but NOT used for the headline, because it is
+  # 100% tier L: Phora Durbar died 2025-03-24, so recent days have only low-cost labels.
+  never: random split by photo or by group
+
+features:
+  weather: 22 ERA5 variables (humidity, dew point, temp, precip, pressure, cloud, wind,
+           radiation, VPD) plus 24 h wind mean, temp range and precip sum
+  time: [month_sin, month_cos, hour_sin, hour_cos]
+  image: none          # this is the no-image baseline
+  excluded: [station identity, station distance, anything derived from PM2.5]

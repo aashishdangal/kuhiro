@@ -3,3 +3,11 @@ PyYAML>=6
 pillow-heif>=0.16
 pytest>=8
 requests>=2.31
+
+numpy>=2
+pandas>=2
+scikit-learn>=1.5
+matplotlib>=3.8
+# XGBoost needs the OpenMP runtime on macOS (brew install libomp); src/models falls
+# back to scikit-learn gradient boosting when it will not load.
+xgboost>=2
