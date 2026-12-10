@@ -1,0 +1,123 @@
+# Hourly weather for every photo in the project, own and Mapillary alike.
+# Used by: python -m src.label.fetch_weather --config configs/weather.yaml
+#
+# Source: the Open-Meteo ARCHIVE api (archive-api.open-meteo.com), which serves ERA5 /
+# ERA5-Land REANALYSIS. That word matters and must reach the paper: these are not
+# observations from a weather station next to the camera, they are a model's best estimate
+# of the atmosphere on a ~11 km grid, produced after the fact. CLAUDE.md requires it be
+# labelled as such wherever it is reported.
+#
+# Why a GRID CACHE instead of one fetch per photo
+# -----------------------------------------------
+# ERA5-Land's own cell is about 11 km across, so two photos 2 km apart are served the
+# identical series - fetching per photo would be ~230,000 requests for ~39 distinct
+# answers. So each photo is rounded to a grid cell, each (cell, year) is fetched once and
+# cached, and new photos in a cell/year already held cost nothing. That is what makes this
+# cheap to re-run as the Mapillary set arrives, which is the point of building it now.
+#
+# The honest cost of the rounding is recorded per photo rather than hidden: the matcher
+# writes weather_cell_distance_km, the distance from the photo to the grid point the API
+# actually served. It is a covariate, exactly as station distance is (D53).
+
+api_url: https://archive-api.open-meteo.com/v1/archive
+
+# Degrees. 0.05 deg ~ 5.5 km at this latitude.
+#
+# This was 0.1 for the first full fetch and that was WRONG, measured rather than argued
+# (2026-12-10, log.md D56). ERA5-Land's native cell is about 0.1 deg, so rounding the
+# REQUEST to 0.1 can land the request nearer a neighbouring native cell than the one the
+# photo is actually in - and the API serves whichever is nearest to the point you ask for.
+# For a real Imadol photo the 0.1 cell centre (27.7, 85.3) was served from 27.733, 85.247:
+# 10.9 km away, on the far side of the valley rim at 1288 m instead of 1320 m, reporting
+# wind 7.2 km/h where the photo's own cell reported 11.3, and 25.7 C instead of 23.7.
+# A 57% error in wind speed is not acceptable in the weather-only baseline this table
+# exists to feed. At 0.05 the request lands within ~4 km of the photo, well inside one
+# native cell, and the probe returned the photo's own grid point exactly.
+#
+# Going finer than this would only re-download the same native cell under more keys.
+grid_resolution_deg: 0.05
+
+# Open-Meteo asks for no key and publishes no hard quota for non-commercial use, so be a
+# good citizen: one request at a time, with a pause, and back off on a 429.
+request:
+  timeout_seconds: 120
+  pause_seconds: 1.5
+  max_retries: 4
+  backoff_seconds: 10
+
+# Only the days that actually hold photos are fetched, not whole years: the Mapillary set
+# spans 2017-2026 but lands on just 323 distinct days, so fetching by year would download
+# roughly 27x more weather than the project can ever join to a photo. Each photo day is
+# padded by pad_days on both sides (cheap, and it keeps an hour-level join safe near a
+# date boundary - Nepal is UTC+05:45), and days within merge_gap_days of each other are
+# requested as one range, to trade a little surplus data for far fewer requests.
+pad_days: 1
+merge_gap_days: 7
+
+# ERA5 is finalised with a lag (ERA5T, roughly 5 days). Days newer than this are not
+# fetched and are reported as pending rather than written as missing, so that a re-run
+# later fills them instead of caching a hole.
+archive_lag_days: 6
+
+# A coordinate outside Nepal is a broken coordinate, and fetching weather for it would
+# quietly invent a row. Found on the first dry run (2026-12-10): 3 Mapillary frames from
+# one sequence, all geometry_source=computed, placed at -0.95, -87.79 - the Pacific, about
+# 17,000 km out. Mapillary's structure-from-motion failed on that sequence. They were
+# already unlabellable (no station within 5 km of the open ocean), so this guard changes no
+# label; it stops the fetcher requesting a cell no photo is really in, and counts them.
+# west, south, east, north - generous, the whole country plus a margin.
+nepal_bbox: [79.9, 26.0, 88.5, 30.6]
+
+# Where the photos are. Each entry names a table and its column spellings; a table that
+# does not exist yet is skipped with a note, so this config already covers the Mapillary
+# images before they are downloaded.
+point_sources:
+  own:
+    path: data/interim/own_photo_meta.csv
+    id_column: id
+    time_column: taken_at_utc
+  mapillary:
+    path: data/interim/mapillary_meta.csv
+    id_column: image_id
+    time_column: captured_at_utc
+
+# Hourly variables. All of these were verified non-null on the archive api for Kathmandu
+# before being listed here (2026-12-10).
+#
+# Humidity first, deliberately: haze is not pollution when RH is high, and that confound is
+# the single most important thing weather has to explain in this project.
+hourly_variables:
+  - relative_humidity_2m
+  - dew_point_2m
+  - temperature_2m
+  - apparent_temperature
+  - precipitation
+  - rain
+  - snowfall
+  - surface_pressure
+  - pressure_msl
+  - cloud_cover
+  - cloud_cover_low
+  - cloud_cover_mid
+  - cloud_cover_high
+  - wind_speed_10m
+  - wind_direction_10m
+  - wind_gusts_10m
+  - shortwave_radiation
+  - direct_radiation
+  - diffuse_radiation
+  - vapour_pressure_deficit
+
+# MISSING, AND IT IS THE ONE CLAUDE.md SINGLES OUT: boundary_layer_height.
+#
+# BLH captures the winter inversion that traps Kathmandu's air, and CLAUDE.md keeps it on
+# the list on purpose. It is NOT obtainable here. Probed 2026-12-10: the archive api
+# accepts boundary_layer_height and every pressure-level variable without error and returns
+# null for all 24 hours, on every model (best_match, era5, era5_land, era5_seamless,
+# ecmwf_ifs). It is real only on the FORECAST api (GFS), which reaches 92 days back - our
+# photos start 2022-08. So there is no inversion variable and no lapse-rate proxy from
+# Open-Meteo for the years we need. ERA5 via the Copernicus CDS does have hourly BLH; that
+# is a separate fetcher, an account and an api key, and it is a decision, not an edit.
+# Until then the stagnation proxies we do have are wind_speed_10m, surface_pressure and
+# the diurnal temperature range, and the gap is stated in the paper.
+boundary_layer_height: unavailable_from_open_meteo
