@@ -469,6 +469,16 @@ def mapillary_usability() -> list[str]:
     groups: dict[str, list[dict]] = defaultdict(list)
     for photo in photos:
         groups[photo["label_group"]].append(photo)
+    # One tier per label group, taken as the BEST any of its photos earned. A group is one
+    # observation sharing one label, but its photos are matched individually, so a drive-hour
+    # can hold two tiers; counting pairs reported 933 tiers for 874 groups.
+    TIER_BEST = {"A": 0, "B": 1, "C": 2, "L": 3, "W": 4}
+    group_tier = {
+        gid: min((m["label_tier"] for m in members), key=lambda t: TIER_BEST.get(t, 9))
+        for gid, members in groups.items()
+    }
+
+    sub_daily = sum(1 for t in group_tier.values() if t in ("A", "B", "C", "L"))
     fetched = counts["fetched"]
     if sources:
         lines_prefix = [f"Labelled from {len(sources)} PM2.5 source(s): "
@@ -494,26 +504,22 @@ def mapillary_usability() -> list[str]:
         f"| | | |",
         f"|---|---:|---|",
         f"| **Photos that survive every filter** | **{survivors:,}** | {survivors / fetched:.2%} of the {fetched:,} catalogued |",
-        f"| **Independent label groups** | **{len(groups)}** | {len(groups) / fetched:.3%} of the catalogue — **this is the usable sample size** |",
+        f"| **Independent label groups** | **{len(groups)}** | {len(groups) / fetched:.3%} of the catalogue |",
+        f"| **... of which SUB-DAILY (A–L)** | **{sub_daily}** | **this is the usable sample size** — the "
+        f"other {len(groups) - sub_daily} carry only a daily mean (tier W) and cannot label an hour |",
         f"| Distinct sequences | {len({p['sequence'] for p in photos})} | |",
         f"| Distinct local dates | {len({p['local_date'] for p in photos})} | |",
         "",
-        f"> **{fetched:,} photos reduce to {len(groups)} observations.** The two filters that "
+        f"> **{fetched:,} photos reduce to {len(groups)} observations, of which {sub_daily} "
+        f"are usable.** A photo count is not a sample size and neither is {len(groups)}: "
+        f"{survivors / len(groups):.1f} photos share each group, and {len(groups) - sub_daily} "
+        "groups hold only a daily mean. The two filters that "
         f"cost most are daylight (−{counts['fetched'] - counts['after_daylight']:,} between "
         "panoramas and sun angle) and the 5 km station rule "
         f"(−{counts['after_daylight'] - counts['after_label']:,}). Neither is negotiable: a "
         "night frame has no sky and a photo with no station has no defensible label.",
         "",
     ]
-
-    # One tier per label group, taken as the BEST any of its photos earned. A group is one
-    # observation sharing one label, but its photos are matched individually, so a drive-hour
-    # can hold two tiers; counting pairs reported 933 tiers for 874 groups.
-    TIER_BEST = {"A": 0, "B": 1, "C": 2, "L": 3, "W": 4}
-    group_tier = {
-        gid: min((m["label_tier"] for m in members), key=lambda t: TIER_BEST.get(t, 9))
-        for gid, members in groups.items()
-    }
 
     # by tier, by city, by season - all counted in GROUPS, never photos
     def table(title: str, field: str, note: str = "") -> list[str]:

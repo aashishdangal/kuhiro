@@ -1,6 +1,6 @@
 # Sky AQI — the dataset at a glance
 
-> Generated `2026-12-10 16:43Z` at commit `178dd72` · refresh with `python -m src.report.overview`
+> Generated `2026-12-10 17:02Z` at commit `e5356a6` · refresh with `python -m src.report.overview`
 
 **This page is generated. Do not edit it — edit the data or the generator.** It shows counts and distributions only, never rows. Every number is derived from `data/manifest.csv`, `data/processed/labels.csv`, `data/processed/weather.csv` and `data/processed/station_validation.csv`.
 
@@ -17,7 +17,7 @@
 | ... of those, sub-daily tiers (A-L) | **32** | the rest are daily means (tier W) and must never be pooled with them |
 | Photos with weather | **120** | ERA5 reanalysis, nearest hour |
 | Stations validated | **92** | 73 pass |
-| Storage used | **399 MB** | of 18432 MB ceiling (2.2%) |
+| Storage used | **398 MB** | of 18432 MB ceiling (2.2%) |
 
 > **Read the groups column, not the photos column.** Thirty frames from one drive-hour are one observation, and a whole dashcam sequence shares a single label.
 
@@ -52,11 +52,12 @@ Labelled from 4 PM2.5 source(s): `aqicn_log`, `doenv_daily`, `doenv_realtime`, `
 | | | |
 |---|---:|---|
 | **Photos that survive every filter** | **10,306** | 4.48% of the 230,074 catalogued |
-| **Independent label groups** | **874** | 0.380% of the catalogue — **this is the usable sample size** |
+| **Independent label groups** | **874** | 0.380% of the catalogue |
+| **... of which SUB-DAILY (A–L)** | **471** | **this is the usable sample size** — the other 403 carry only a daily mean (tier W) and cannot label an hour |
 | Distinct sequences | 833 | |
 | Distinct local dates | 147 | |
 
-> **230,074 photos reduce to 874 observations.** The two filters that cost most are daylight (−85,863 between panoramas and sun angle) and the 5 km station rule (−73,779). Neither is negotiable: a night frame has no sky and a photo with no station has no defensible label.
+> **230,074 photos reduce to 874 observations, of which 471 are usable.** A photo count is not a sample size and neither is 874: 11.8 photos share each group, and 403 groups hold only a daily mean. The two filters that cost most are daylight (−85,863 between panoramas and sun angle) and the 5 km station rule (−73,779). Neither is negotiable: a night frame has no sky and a photo with no station has no defensible label.
 
 **By quality tier**
 
@@ -293,7 +294,7 @@ Only **2 of 92** stations are tagged `official`, and an unverified station count
 | `data/raw` | 229 MB |
 | `data/interim` | 83 MB |
 | `data/processed` | 86 MB |
-| **`data/` total** | **399 MB** |
+| **`data/` total** | **398 MB** |
 
 0.39 GB of a 18 GB ceiling, warning at 16 GB — comfortable. 1024 px images only; the ceiling is never passed automatically.
 
