@@ -1,6 +1,6 @@
 # Sky AQI — the dataset at a glance
 
-> Generated `2026-12-10 16:05Z` at commit `9370402` · refresh with `python -m src.report.overview`
+> Generated `2026-12-10 16:11Z` at commit `b6bf935` · refresh with `python -m src.report.overview`
 
 **This page is generated. Do not edit it — edit the data or the generator.** It shows counts and distributions only, never rows. Every number is derived from `data/manifest.csv`, `data/processed/labels.csv`, `data/processed/weather.csv` and `data/processed/station_validation.csv`.
 
@@ -36,7 +36,79 @@ Framing of the photos we hold: **123 skyline**, **4 street**. Four were correcte
 
 ---
 
-## 3. Labels — collected, by quality tier
+## 3. Mapillary: how many of the 230,074 can actually be used?
+
+| step | photos left | removed | why |
+|---|---:|---:|---|
+| metadata fetched | **230,074** |  |  |
+| minus 360-degree panoramas | **211,460** | −18,614 | plan 7.1.2 - a stitched sphere is not an ordinary photo |
+| minus sun below 5 deg | **144,211** | −67,249 | plan 7.1.1 - no usable sky at dusk or night |
+| minus no station within 5 km that hour | **41,056** | −103,155 | plan 7.1.3 - no defensible label, so dropped rather than labelled loosely |
+| minus frames closer than 25 m apart | **9,392** | −31,664 | plan 7.2 - near-duplicates of the frame before |
+| minus over 30 per label group | **5,680** | −3,712 | plan 7.2 - one drive-hour cannot be thirty observations |
+
+| | | |
+|---|---:|---|
+| **Photos that survive every filter** | **5,680** | 2.47% of the 230,074 catalogued |
+| **Independent label groups** | **481** | 0.209% of the catalogue — **this is the usable sample size** |
+| Distinct sequences | 460 | |
+| Distinct local dates | 95 | |
+
+> **230,074 photos reduce to 481 observations.** The two filters that cost most are daylight (−85,863 between panoramas and sun angle) and the 5 km station rule (−103,155). Neither is negotiable: a night frame has no sky and a photo with no station has no defensible label.
+
+**By quality tier**
+
+| label tier | label groups | |
+|---|---:|---|
+| B | 306 | `██████████████████████` |
+| A | 72 | `█████·················` |
+| L | 52 | `████··················` |
+| C | 51 | `████··················` |
+
+Unlike our own handheld photos, Mapillary **does** reach tier A/B/C — because the two official AirNow monitors sit inside the valley, within 2 km of many frames.
+
+**By city — the leave-one-city-out reality**
+
+| city | label groups | |
+|---|---:|---|
+| kathmandu_valley | 473 | `██████████████████████` |
+| dhangadhi | 4 | `█·····················` |
+| biratnagar | 3 | `█·····················` |
+| pokhara | 1 | `█·····················` |
+
+**This is the problem.** Outside the valley there are a handful of label groups in total. Leave-one-city-out needs a held-out city with enough observations to measure anything, and on this source no such city exists.
+
+**By season**
+
+| season | label groups | |
+|---|---:|---|
+| monsoon | 210 | `██████████████████████` |
+| post-monsoon | 192 | `████████████████████··` |
+| pre-monsoon | 72 | `████████··············` |
+| winter | 7 | `█·····················` |
+
+**Winter is the binding constraint on the project** (D48): the valley is at its worst and the inversion matters most exactly when we have least.
+
+**Which stations these labels rest on** — joined to the validation verdicts (D57)
+
+| station | label groups | verdict | type |
+|---|---:|---|---|
+| Phora Durbar Kathman | 279 | **fail** | official |
+| Embassy Kathmandu | 150 | pass | official |
+| Dabali, Handigaun | 10 | pass | lowcost |
+| Ranibari (SC-43)-GD Labs | 7 | pass | lowcost |
+| Jadibuti (SC-35)-GD Labs | 6 | pass | lowcost |
+| Biratnagar Metropolitan City ward no 9 O | 3 | pass | lowcost |
+| Dhangadhi Sub-metropolitan Ward 8 | 3 | pass | lowcost |
+| Shantichowk (SC-11) - GD Labs | 3 | pass | lowcost |
+
+> **429 of 481 label groups (89%) depend on just two stations**, and **279 (58%) on one that FAILED validation** — Phora Durbar, stuck on exactly 92.0 µg/m³ for 452 consecutive hours. None of these groups fall inside that window, so the labels are not contaminated by that particular defect. But the official-tier backbone of the training set is one instrument with a demonstrated 19-day failure mode, and that belongs in the paper's limitations, not in a footnote.
+
+**Still to do by hand:** 460 sequences need one frame tagged `windscreen` / `outside` / `handheld` (plan 7.3). **None are tagged.** This gates the glass-free subset, which is the paper's only honest answer to "can an *ordinary* photo estimate PM2.5?" — most of Mapillary is dashcam footage shot through a windscreen.
+
+---
+
+## 4. Our own photos — labels collected, by quality tier
 
 | tier | what it means | photos | groups | |
 |---|---|---:|---:|---|
@@ -51,7 +123,7 @@ Framing of the photos we hold: **123 skyline**, **4 street**. Four were correcte
 
 ---
 
-## 4. Labels — where each one came from
+## 5. Our own photos — where each label came from
 
 **Which source won the label**
 
@@ -77,7 +149,7 @@ Framing of the photos we hold: **123 skyline**, **4 street**. Four were correcte
 
 ---
 
-## 5. Is the air in these photos interesting? (the clear-day check)
+## 6. Is the air in our own photos interesting? (the clear-day check)
 
 min **1.9** · median **28.2** · max **115.0** µg/m³
 
@@ -94,7 +166,7 @@ min **1.9** · median **28.2** · max **115.0** µg/m³
 
 ---
 
-## 6. When the photos were taken
+## 7. When our own photos were taken
 
 **By year**
 
@@ -134,7 +206,7 @@ min **1.9** · median **28.2** · max **115.0** µg/m³
 
 ---
 
-## 7. Weather coverage
+## 8. Weather coverage
 
 | dataset | photos | with weather | max time gap | mean distance to grid point |
 |---|---:|---:|---:|---:|
@@ -152,7 +224,7 @@ Not covered:
 
 ---
 
-## 8. Are the stations trustworthy?
+## 9. Are the stations trustworthy?
 
 | verdict | stations | |
 |---|---:|---|
@@ -189,11 +261,13 @@ Only **2 of 92** stations are tagged `official`, and an unverified station count
 
 ---
 
-## 9. What is still missing — the honest list
+## 10. What is still missing — the honest list
 
 | gap | size | why it is still open |
 |---|---:|---|
-| **Mapillary images** | 230,074 catalogued, **0 downloaded** | deliberate: `data/coverage_report.txt` 12 is the clear-day bias check, and it is read before a single image is fetched |
+| **Mapillary images** | 230,074 catalogued, **0 downloaded** | deliberate: the 12 clear-day bias check in `data/coverage_report.txt` is read before a single image is fetched. Note the download is only ~5,680 images, not 230,074 - see 3 |
+| **Mount tags** | 0 of 460 sequences | one frame per sequence tagged by hand as `windscreen` / `outside` / `handheld`. Gates the glass-free subset, which is the only honest answer to the paper's own question |
+| **Label independence** | 429 of 481 Mapillary groups rest on 2 stations | 279 of them on Phora Durbar, which FAILED validation. Not contaminated by its stuck window, but a single-instrument backbone |
 | **Sub-daily labels** | only 32 of 79 groups | the rest are daily means (tier W), worth ~15.2 µg/m³ of substitution error, mostly *bias* not noise |
 | **Tier A/B/C** | 1 group | unreachable at Imadol: zero official stations within 5 km, and both AirNow monitors stopped before our photos. Tier L is that subset's permanent ceiling |
 | **Winter** | 25 groups here, **7** across all 230,074 Mapillary frames | the binding constraint on the whole project. Winter is when the valley is worst and when the inversion matters |
@@ -201,12 +275,12 @@ Only **2 of 92** stations are tagged `official`, and an unverified station count
 | **Weather** | 7 own photos | inside ERA5's ~5-day finalisation lag; they fill on a re-run, and are reported pending rather than written as missing |
 | **Boundary-layer height** | none, any year | Open-Meteo returns null on every archive model and the forecast API reaches 92 days back. Needs Copernicus CDS, which needs an account only you can create. Stagnation surrogates stand in |
 | **Satellite AOD** | none | deferred, not deleted. The schema keeps acquisition time and observation age so it can be joined later without a rebuild |
-| **Leave-one-city-out** | 1 city has >20 datable groups on OpenAQ hourly alone | outside the valley the cities rest almost entirely on DoENV daily (tier W) or its narrow 2018-2020 window. **A per-city, per-tier count across all four sources is the open task** |
+| **Leave-one-city-out** | valley 473 groups; dhangadhi **4**, biratnagar **3**, pokhara **1** | the headline generalisation claim (D22) has no held-out city with enough observations to measure anything. Counted on OpenAQ hourly; DoENV daily (tier W) may add more, and **that count across all four sources is the open task** |
 | **Nepal's official AQI method** | unverified | we default to US EPA, and which EPA breakpoint table aqicn uses is also unverified |
 
 ---
 
-## 10. Storage
+## 11. Storage
 
 | directory | size |
 |---|---:|

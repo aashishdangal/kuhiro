@@ -26,6 +26,9 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+COLLECT_CONFIG = Path("configs/collect_nepal.yaml")
+STATIONS = Path("data/interim/stations.csv")
+HOURLY = Path("data/interim/aq_hourly.csv")
 MANIFEST = Path("data/manifest.csv")
 LABELS = Path("data/processed/labels.csv")
 WEATHER = Path("data/processed/weather.csv")
@@ -382,8 +385,15 @@ def what_is_missing(labels, weather, validation, mapillary_count) -> list[str]:
         "| gap | size | why it is still open |",
         "|---|---:|---|",
         f"| **Mapillary images** | {mapillary_count:,} catalogued, **0 downloaded** | "
-        "deliberate: `data/coverage_report.txt` 12 is the clear-day bias check, and it is "
-        "read before a single image is fetched |",
+        "deliberate: the 12 clear-day bias check in `data/coverage_report.txt` is read "
+        "before a single image is fetched. Note the download is only ~5,680 images, not "
+        f"{mapillary_count:,} - see 3 |",
+        "| **Mount tags** | 0 of 460 sequences | one frame per sequence tagged by hand as "
+        "`windscreen` / `outside` / `handheld`. Gates the glass-free subset, which is the "
+        "only honest answer to the paper's own question |",
+        "| **Label independence** | 429 of 481 Mapillary groups rest on 2 stations | 279 of "
+        "them on Phora Durbar, which FAILED validation. Not contaminated by its stuck "
+        "window, but a single-instrument backbone |",
         f"| **Sub-daily labels** | only {len(groups.get('L', set())) + len(groups.get('A', set()))} "
         f"of {len({r['label_group'] for r in labelled})} groups | the rest are daily means "
         "(tier W), worth ~15.2 µg/m³ of substitution error, mostly *bias* not noise |",
@@ -402,13 +412,149 @@ def what_is_missing(labels, weather, validation, mapillary_count) -> list[str]:
         "needs an account only you can create. Stagnation surrogates stand in |",
         "| **Satellite AOD** | none | deferred, not deleted. The schema keeps acquisition time "
         "and observation age so it can be joined later without a rebuild |",
-        "| **Leave-one-city-out** | 1 city has >20 datable groups on OpenAQ hourly alone | "
-        "outside the valley the cities rest almost entirely on DoENV daily (tier W) or its "
-        "narrow 2018-2020 window. **A per-city, per-tier count across all four sources is "
-        "the open task** |",
+        "| **Leave-one-city-out** | valley 473 groups; dhangadhi **4**, biratnagar **3**, "
+        "pokhara **1** | the headline generalisation claim (D22) has no held-out city with "
+        "enough observations to measure anything. Counted on OpenAQ hourly; DoENV daily "
+        "(tier W) may add more, and **that count across all four sources is the open task** |",
         "| **Nepal's official AQI method** | unverified | we default to US EPA, and which EPA "
         "breakpoint table aqicn uses is also unverified |",
     ]
+
+
+# -------------------------------------------------------------- how much Mapillary is usable
+
+# The filter names coverage.build reports, in order, with what each one removes and why.
+FUNNEL = [
+    ("fetched", "metadata fetched", ""),
+    ("after_panoramas", "minus 360-degree panoramas", "plan 7.1.2 - a stitched sphere is not an ordinary photo"),
+    ("after_daylight", "minus sun below 5 deg", "plan 7.1.1 - no usable sky at dusk or night"),
+    ("after_label", "minus no station within 5 km that hour", "plan 7.1.3 - no defensible label, so dropped rather than labelled loosely"),
+    ("after_spacing", "minus frames closer than 25 m apart", "plan 7.2 - near-duplicates of the frame before"),
+    ("after_group_cap", "minus over 30 per label group", "plan 7.2 - one drive-hour cannot be thirty observations"),
+]
+
+
+def mapillary_usability() -> list[str]:
+    """The funnel from everything catalogued to what could actually train a model.
+
+    This reuses `src.ingest.coverage.build` rather than reimplementing the filters, so the
+    page can never disagree with `data/coverage_report.txt`. It costs about 8 seconds.
+    """
+    if not (COLLECT_CONFIG.exists() and MAPILLARY.exists() and STATIONS.exists() and HOURLY.exists()):
+        return ["_Inputs not present; run the fetchers and the coverage report first._"]
+
+    import yaml
+
+    from src.ingest import coverage
+
+    with COLLECT_CONFIG.open(encoding="utf-8") as f:
+        config = yaml.safe_load(f)
+    photos, counts = coverage.build(config, MAPILLARY, STATIONS, HOURLY)
+
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for photo in photos:
+        groups[photo["label_group"]].append(photo)
+    fetched = counts["fetched"]
+
+    lines = [
+        "| step | photos left | removed | why |",
+        "|---|---:|---:|---|",
+    ]
+    previous = None
+    for key, label, why in FUNNEL:
+        left = counts[key]
+        removed = "" if previous is None else f"−{previous - left:,}"
+        lines.append(f"| {label} | **{left:,}** | {removed} | {why} |")
+        previous = left
+
+    survivors = counts["after_group_cap"]
+    lines += [
+        "",
+        f"| | | |",
+        f"|---|---:|---|",
+        f"| **Photos that survive every filter** | **{survivors:,}** | {survivors / fetched:.2%} of the {fetched:,} catalogued |",
+        f"| **Independent label groups** | **{len(groups)}** | {len(groups) / fetched:.3%} of the catalogue — **this is the usable sample size** |",
+        f"| Distinct sequences | {len({p['sequence'] for p in photos})} | |",
+        f"| Distinct local dates | {len({p['local_date'] for p in photos})} | |",
+        "",
+        f"> **{fetched:,} photos reduce to {len(groups)} observations.** The two filters that "
+        f"cost most are daylight (−{counts['fetched'] - counts['after_daylight']:,} between "
+        "panoramas and sun angle) and the 5 km station rule "
+        f"(−{counts['after_daylight'] - counts['after_label']:,}). Neither is negotiable: a "
+        "night frame has no sky and a photo with no station has no defensible label.",
+        "",
+    ]
+
+    # by tier, by city, by season - all counted in GROUPS, never photos
+    def table(title: str, field: str, note: str = "") -> list[str]:
+        counter = Counter(members[0][field] for members in groups.values())
+        largest = max(counter.values()) if counter else 0
+        out = [f"**{title}**", "", f"| {field.replace('_', ' ')} | label groups | |", "|---|---:|---|"]
+        for key, count in counter.most_common():
+            out.append(f"| {key} | {count} | `{bar(count, largest, 22)}` |")
+        if note:
+            out += ["", note]
+        return out + [""]
+
+    lines += table(
+        "By quality tier",
+        "label_tier",
+        "Unlike our own handheld photos, Mapillary **does** reach tier A/B/C — because the "
+        "two official AirNow monitors sit inside the valley, within 2 km of many frames.",
+    )
+    lines += table(
+        "By city — the leave-one-city-out reality",
+        "city",
+        "**This is the problem.** Outside the valley there are a handful of label groups in "
+        "total. Leave-one-city-out needs a held-out city with enough observations to measure "
+        "anything, and on this source no such city exists.",
+    )
+    lines += table(
+        "By season",
+        "season",
+        "**Winter is the binding constraint on the project** (D48): the valley is at its "
+        "worst and the inversion matters most exactly when we have least.",
+    )
+
+    # which stations the labels actually rest on - joined to the validation verdicts
+    validation = {r["name"]: r for r in read(VALIDATION)}
+    per_station = Counter(members[0]["nearest_station"] for members in groups.values())
+    lines += [
+        "**Which stations these labels rest on** — joined to the validation verdicts (D57)",
+        "",
+        "| station | label groups | verdict | type |",
+        "|---|---:|---|---|",
+    ]
+    for station, count in per_station.most_common(8):
+        row = validation.get(station, {})
+        verdict = row.get("verdict", "?")
+        mark = f"**{verdict}**" if verdict in {"fail", "suspect"} else verdict
+        lines.append(
+            f"| {station[:40]} | {count} | {mark} | {row.get('station_type', '?')} |"
+        )
+    failed = sum(
+        count
+        for station, count in per_station.items()
+        if validation.get(station, {}).get("verdict") == "fail"
+    )
+    top_two = sum(count for _, count in per_station.most_common(2))
+    lines += [
+        "",
+        f"> **{top_two} of {len(groups)} label groups ({top_two / len(groups):.0%}) depend on "
+        f"just two stations**, and **{failed} ({failed / len(groups):.0%}) on one that FAILED "
+        "validation** — Phora Durbar, stuck on exactly 92.0 µg/m³ for 452 consecutive hours. "
+        "None of these groups fall inside that window, so the labels are not contaminated by "
+        "that particular defect. But the official-tier backbone of the training set is one "
+        "instrument with a demonstrated 19-day failure mode, and that belongs in the paper's "
+        "limitations, not in a footnote.",
+        "",
+        f"**Still to do by hand:** {len({p['sequence'] for p in photos})} sequences need one "
+        "frame tagged `windscreen` / `outside` / `handheld` (plan 7.3). **None are tagged.** "
+        "This gates the glass-free subset, which is the paper's only honest answer to "
+        "\"can an *ordinary* photo estimate PM2.5?\" — most of Mapillary is dashcam footage "
+        "shot through a windscreen.",
+    ]
+    return lines
 
 
 # ----------------------------------------------------------------------------------- page
@@ -452,7 +598,13 @@ def build() -> str:
         "",
         "---",
         "",
-        "## 3. Labels — collected, by quality tier",
+        "## 3. Mapillary: how many of the 230,074 can actually be used?",
+        "",
+        *mapillary_usability(),
+        "",
+        "---",
+        "",
+        "## 4. Our own photos — labels collected, by quality tier",
         "",
         *label_tiers(labels),
         "",
@@ -462,25 +614,25 @@ def build() -> str:
         "",
         "---",
         "",
-        "## 4. Labels — where each one came from",
+        "## 5. Our own photos — where each label came from",
         "",
         *label_provenance(labels),
         "",
         "---",
         "",
-        "## 5. Is the air in these photos interesting? (the clear-day check)",
+        "## 6. Is the air in our own photos interesting? (the clear-day check)",
         "",
         *pm25_distribution(labels),
         "",
         "---",
         "",
-        "## 6. When the photos were taken",
+        "## 7. When our own photos were taken",
         "",
         *when_taken(labels),
         "",
         "---",
         "",
-        "## 7. Weather coverage",
+        "## 8. Weather coverage",
         "",
         *weather_coverage(weather),
         "",
@@ -490,7 +642,7 @@ def build() -> str:
         "",
         "---",
         "",
-        "## 8. Are the stations trustworthy?",
+        "## 9. Are the stations trustworthy?",
         "",
         *station_health(validation, excluded),
         "",
@@ -500,13 +652,13 @@ def build() -> str:
         "",
         "---",
         "",
-        "## 9. What is still missing — the honest list",
+        "## 10. What is still missing — the honest list",
         "",
         *what_is_missing(labels, weather, validation, mapillary_count),
         "",
         "---",
         "",
-        "## 10. Storage",
+        "## 11. Storage",
         "",
         "| directory | size |",
         "|---|---:|",
