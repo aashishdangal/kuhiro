@@ -42,7 +42,15 @@ wearing a general label. This is why the headline uses grouped cross-validation.
 also a concrete cost of the Phora Durbar failure that D60 did not anticipate: it damages
 the **split**, not just the label count.
 
-**2. The model fails worst in winter — the season the project exists for.**
+**2. ~~The model fails worst in winter~~ — WITHDRAWN, see D65.**
+
+> **Correction (2026-12-12).** This section was wrong. It rested on 10 winter
+> observations and compared absolute MAE across seasons whose pollution levels differ
+> fourfold. Retested on 4,860 winter station-hours: winter MAE 21.82, R² 0.376,
+> ρ **+0.641**, median PM2.5 78.4 — an error of **0.28 of its own level, the best of
+> any season** (monsoon 0.44, pre-monsoon 0.45, post-monsoon 0.31). Winter is not where
+> the weather model fails. The original table is kept below as the record of the error.
+
 
 | season | n | MAE | ρ |
 |---|---:|---:|---:|
@@ -86,9 +94,18 @@ drives the visual haze directly.
 - Category accuracy uses the US EPA breakpoints, which are **still unverified** for Nepal
   (D18).
 
+## Update, 2026-12-12 (D65)
+
+Retrained on **43,644 station-hours** instead of the 471 photo-matched rows — 93× the data
+and 486× the winter. **The result barely moved**: MAE 13.13 → 13.26, R² 0.423 → 0.415,
+ρ 0.661 → **0.730**, tier L 18.92 → **14.64**. So MAE ≈ 13 is a genuine ceiling for
+weather-only here, not a small-sample artefact, and **the bar below stands**. Finding 2
+above is withdrawn; findings 1 and 3 stand.
+
 ## Next step
 
 The photo model, on the same 471 groups, the same grouped-by-day split, and reported per
-tier. It must beat **MAE 13.13 / R² 0.423 / ρ 0.661**, and the honest test is whether it
-beats them *in winter and above 60 µg/m³*, where weather alone fails. A full-model MAE of
-12.5 pooled across all seasons would not be a result.
+tier. It must beat **MAE 13.13 / R² 0.423 / ρ 0.661** (photo-matched training) and **ρ 0.730**
+(station-hour training) — quote the stronger of the two on each metric. The honest test is
+whether it beats them **above 60 µg/m³**, where weather compresses toward the mean. A
+full-model MAE of 12.5 pooled across all seasons would not be a result.

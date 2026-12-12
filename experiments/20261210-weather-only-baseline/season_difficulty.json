@@ -1,0 +1,72 @@
+{
+  "setup": {
+    "seed": 20261210,
+    "rows": 43644,
+    "days": 751,
+    "split": "GroupKFold(5) by local_date, station-hours only, no photos",
+    "build_counts": {
+      "station_hours": 584451,
+      "no_weather_for_that_hour": 503083,
+      "usable": 43644,
+      "implausible_or_missing_pm25": 4282,
+      "no_cached_weather_cell": 33442,
+      "stations_with_weather": 86
+    }
+  },
+  "overall": {
+    "n": 43644,
+    "mae_ugm3": 12.330310814153698,
+    "rmse_ugm3": 19.208817433244963,
+    "bias_ugm3": 0.023624072751473345,
+    "r2": 0.6334109987485921,
+    "spearman": 0.8169529196123114,
+    "category_accuracy": 0.6010906424709009,
+    "actual_median": 31.4
+  },
+  "by_season": {
+    "winter": {
+      "n": 4860,
+      "mae_ugm3": 21.824865608026933,
+      "rmse_ugm3": 28.956515772174775,
+      "bias_ugm3": 2.0807853914859917,
+      "r2": 0.3762662837876156,
+      "spearman": 0.6413298754958167,
+      "category_accuracy": 0.7154320987654321,
+      "actual_median": 78.4,
+      "mae_over_median": 0.27837838785748636
+    },
+    "pre-monsoon": {
+      "n": 3720,
+      "mae_ugm3": 22.740252314632862,
+      "rmse_ugm3": 34.58416033703805,
+      "bias_ugm3": -0.6396765616247769,
+      "r2": 0.3646945476231499,
+      "spearman": 0.6430166757337507,
+      "category_accuracy": 0.5456989247311828,
+      "actual_median": 50.55,
+      "mae_over_median": 0.44985662343487365
+    },
+    "monsoon": {
+      "n": 20688,
+      "mae_ugm3": 8.304951455820134,
+      "rmse_ugm3": 12.229384281916559,
+      "bias_ugm3": -0.7011779707918848,
+      "r2": 0.2389492757884364,
+      "spearman": 0.5592831950907514,
+      "category_accuracy": 0.6122389791183295,
+      "actual_median": 18.7,
+      "mae_over_median": 0.4441150511133762
+    },
+    "post-monsoon": {
+      "n": 14376,
+      "mae_ugm3": 12.219578741616022,
+      "rmse_ugm3": 17.663462422991497,
+      "bias_ugm3": 0.5428491024993088,
+      "r2": 0.3931824577458374,
+      "spearman": 0.6617207326857157,
+      "category_accuracy": 0.5607262103505843,
+      "actual_median": 39.6,
+      "mae_over_median": 0.30857522074787935
+    }
+  }
+}
