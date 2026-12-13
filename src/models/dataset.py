@@ -24,6 +24,8 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
+from src.models.feature_policy import check_features
+
 CANDIDATES = Path("data/processed/coverage_candidates.csv")
 WEATHER = Path("data/processed/weather.csv")
 
@@ -46,6 +48,7 @@ WEATHER_FEATURES = [
 # any gap between the two models is the weather, not the calendar.
 TIME_FEATURES = ["month_sin", "month_cos", "hour_sin", "hour_cos"]
 FEATURES = WEATHER_FEATURES + TIME_FEATURES
+check_features(FEATURES)  # D76: no source, place or day identity as input
 
 
 def _float(value: str | None) -> float | None:
