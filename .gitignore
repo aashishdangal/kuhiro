@@ -24,3 +24,7 @@ log.md
 
 # scratch space (never tracked)
 temp/
+
+# Local-only tools (not part of the pipeline)
+src/ingest/tag_mounts.py
+tests/test_tag_mounts.py
