@@ -1,0 +1,24 @@
+# Hand-crafted haze features (step 1 of the first photo model; D77).
+# One row per image; aggregation to label groups happens when the modelling table is built.
+output: data/interim/haze_features.csv
+
+sources:
+  mapillary:
+    quality: data/interim/image_quality.csv      # only quality_ok frames (D74)
+    images_dir: data/raw/photos/mapillary        # <sequence>/<image_id>.jpg
+  commons:
+    manifest: data/manifest.csv                  # dataset == commons (already reviewed, D69)
+  news:
+    table: data/processed/news_photos.csv
+    review: data/news_photo_review.csv           # keep only, not file photos (D70, D75)
+  own:
+    manifest: data/manifest.csv                  # dataset == own: TEST set, never trained on
+
+params:
+  size: 512            # long side of the working copy, px
+  dark_patch: 15       # dark-channel window, px (He et al. 2009 use 15 at ~600 px)
+  omega: 0.95          # keep a little haze so far objects still look far (He et al.)
+  top_fraction: 0.33   # "top" region: upper third, where distant scene and sky usually are
+  sky_rows: 0.40       # sky is only looked for in the upper 40%
+  min_sky_frac: 0.02   # below this, sky_* features are left missing, not guessed
+workers: 8
