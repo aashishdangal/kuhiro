@@ -80,6 +80,14 @@ point_sources:
     path: data/interim/mapillary_meta.csv
     id_column: image_id
     time_column: captured_at_utc
+  commons:                                   # D79: Commons photos carry EXIF GPS + time
+    path: data/processed/web_winter_labels.csv
+    id_column: photo_id
+    time_column: taken_at_utc
+  news:                                      # D79: one point per news day, valley centre, local noon
+    path: data/interim/news_weather_points.csv
+    id_column: id
+    time_column: taken_at_utc
 
 # Hourly variables. All of these were verified non-null on the archive api for Kathmandu
 # before being listed here (2026-12-10).

@@ -1,0 +1,22 @@
+# Step 3 of the first photo model (D79): baselines vs haze features, month-block CV.
+# The own test set is NOT evaluated here; it is touched once, in step 4.
+split: data/splits/photo_v1/groups.csv
+haze_features: data/interim/haze_features.csv
+weather: data/processed/weather.csv
+weather_cache: data/raw/weather/openmeteo        # news: day mean at the valley-centre cell
+news_weather_cell: [27.70, 85.30]                 # grid cell the news points were served from
+cv_gap_days: 1
+high_pm: 100
+seed: 20261213
+output_dir: experiments/20261213-photo-baselines
+
+# Fixed, modest settings. No tuning in this first run: tuning on the same folds that report
+# the score would flatter it (that needs nested CV, a later step).
+xgboost:
+  n_estimators: 300
+  max_depth: 3
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 3
+  reg_lambda: 1.0
