@@ -1,0 +1,17 @@
+# Image-quality check (plan 7.1.4 broken images, 7.1.5 rain behind glass; D74).
+# Flags only: data/raw is append-only, so nothing is deleted (hard rule beats plan 12.2 rule 4).
+candidates: data/processed/coverage_candidates.csv
+images_dir: data/raw/photos/mapillary
+sequence_tags: data/sequence_tags.csv
+weather: data/processed/weather.csv
+output: data/interim/image_quality.csv
+review: data/image_quality_review.csv   # per-image flags from review by eye
+
+# Set by looking at known-bad frames (D74).
+thresholds:
+  dark_frac: 0.6            # share of pixels with luminance < 20
+  bright_frac: 0.6          # share of pixels with luminance > 240
+  min_contrast: 12          # luminance standard deviation
+  min_blur_var: 20          # variance of the Laplacian on a 512 px copy
+  max_abs_colour_cast: 40   # (R+B)/2 - G; magenta positive
+
