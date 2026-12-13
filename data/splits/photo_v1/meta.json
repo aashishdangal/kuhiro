@@ -1,0 +1,144 @@
+{
+  "config": {
+    "name": "photo_v1",
+    "output_dir": "data/splits/photo_v1",
+    "n_folds": 5,
+    "test_buffer_days": 1,
+    "cv_gap_days": 1,
+    "high_pm": 100
+  },
+  "git_commit": "5aec6bf",
+  "roles": {
+    "train": 451,
+    "test": 79,
+    "dropped_test_buffer": 19
+  },
+  "folds": {
+    "0": {
+      "groups": 103,
+      "high_pm_groups": 7,
+      "by_source": {
+        "mapillary": 103
+      },
+      "months": [
+        "2017-11"
+      ],
+      "train_groups_after_gap": 348
+    },
+    "1": {
+      "groups": 87,
+      "high_pm_groups": 7,
+      "by_source": {
+        "mapillary": 60,
+        "commons": 20,
+        "news": 7
+      },
+      "months": [
+        "2017-12",
+        "2018-03",
+        "2019-03",
+        "2021-01",
+        "2021-02",
+        "2022-02",
+        "2022-08",
+        "2022-11",
+        "2022-12",
+        "2024-02",
+        "2024-12",
+        "2026-02",
+        "2026-12"
+      ],
+      "train_groups_after_gap": 364
+    },
+    "2": {
+      "groups": 96,
+      "high_pm_groups": 6,
+      "by_source": {
+        "mapillary": 78,
+        "commons": 15,
+        "news": 3
+      },
+      "months": [
+        "2017-09",
+        "2018-01",
+        "2018-02",
+        "2018-09",
+        "2019-02",
+        "2022-05",
+        "2023-02",
+        "2024-10",
+        "2024-11",
+        "2025-11",
+        "2026-03",
+        "2026-04",
+        "2026-07",
+        "2026-09"
+      ],
+      "train_groups_after_gap": 355
+    },
+    "3": {
+      "groups": 96,
+      "high_pm_groups": 6,
+      "by_source": {
+        "mapillary": 81,
+        "commons": 8,
+        "news": 7
+      },
+      "months": [
+        "2017-05",
+        "2017-10",
+        "2019-06",
+        "2019-07",
+        "2020-02",
+        "2020-03",
+        "2021-04",
+        "2021-11",
+        "2022-01",
+        "2022-07",
+        "2022-10",
+        "2024-08",
+        "2025-02",
+        "2026-01",
+        "2026-10",
+        "2026-11"
+      ],
+      "train_groups_after_gap": 355
+    },
+    "4": {
+      "groups": 69,
+      "high_pm_groups": 8,
+      "by_source": {
+        "mapillary": 42,
+        "commons": 20,
+        "news": 7
+      },
+      "months": [
+        "2018-12",
+        "2019-01",
+        "2019-05",
+        "2019-12",
+        "2020-01",
+        "2020-11",
+        "2021-03",
+        "2021-12",
+        "2022-03",
+        "2022-09",
+        "2023-01",
+        "2023-07",
+        "2023-09",
+        "2025-01",
+        "2026-05",
+        "2026-08"
+      ],
+      "train_groups_after_gap": 382
+    }
+  },
+  "dropped_by_source": {
+    "commons": 11,
+    "mapillary": 8
+  },
+  "test": {
+    "groups": 79,
+    "high_pm_groups": 1
+  }
+}
