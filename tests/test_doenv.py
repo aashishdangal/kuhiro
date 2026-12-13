@@ -74,6 +74,49 @@ def test_column_sheet_finds_the_date_column_when_it_is_not_first():
     assert out[0]["station_name"] == "Biratnagar"
 
 
+def test_month_first_sheet_is_read_month_first():
+    """D88: the 2024 Mahendranagar sheet writes 1/13/2024.
+
+    One unambiguous date (13 > 12 in the middle) proves the sheet's order, and
+    the ambiguous 2/1/2024 must then be February 1, not January 2.
+    """
+    rows = [("date", "PM2.5"), ("1/13/2024", 50.0), ("2/1/2024", 40.0)]
+    out = list(read_column_sheet(rows, "Mahendranagar", "f.xlsx"))
+    assert [r["date_local"] for r in out] == ["2024-01-13", "2024-02-01"]
+
+
+def test_day_first_sheet_stays_day_first():
+    rows = [("date", "PM2.5"), ("13/1/2024", 50.0), ("2/1/2024", 40.0)]
+    out = list(read_column_sheet(rows, "X", "f.xlsx"))
+    assert [r["date_local"] for r in out] == ["2024-01-13", "2024-01-02"]
+
+
+def test_a_sheet_proving_both_orders_is_refused():
+    rows = [("date", "PM2.5"), ("13/1/2024", 50.0), ("1/14/2024", 40.0)]
+    with pytest.raises(ValueError, match="both"):
+        list(read_column_sheet(rows, "X", "f.xlsx"))
+
+
+def test_doenv_coords_applies_aliases_and_is_idempotent():
+    import pandas as pd
+    from src.label.doenv_coords import apply, official_coordinates
+
+    archive = [{"name": "TU Kritipur", "latitude": 27.6817219, "longitude": 85.2893149},
+               {"name": "Bhaktapur ", "latitude": 27.67, "longitude": 85.41}]
+    official = official_coordinates(archive)
+    assert set(official) == {"TU", "Kirtipur", "Bhaktapur"}
+    table = pd.DataFrame([{"name": "Kirtipur", "latitude": 27.676664, "longitude": 85.278244,
+                           "geocode_precision": "town", "coord_source": "osm_nominatim", "geocode_note": ""},
+                          {"name": "Ilam", "latitude": 26.9, "longitude": 87.9,
+                           "geocode_precision": "town", "coord_source": "osm_nominatim", "geocode_note": ""}])
+    once, changes = apply(table, official)
+    assert [c["name"] for c in changes] == ["Kirtipur"] and 1.1 < changes[0]["shift_km"] < 1.4
+    assert once.loc[0, "latitude"] == 27.681722 and "27.676664" in once.loc[0, "geocode_note"]
+    assert once.loc[1, "latitude"] == 26.9                   # no portal entry: untouched
+    twice, changes = apply(once, official)
+    assert changes == [] and twice.equals(once)
+
+
 # ---------------------------------------------------------------- matching
 
 STATIONS = [

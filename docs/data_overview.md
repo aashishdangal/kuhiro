@@ -1,6 +1,6 @@
 # Sky AQI — the dataset at a glance
 
-> Generated `2026-12-10 17:02Z` at commit `e5356a6` · refresh with `python -m src.report.overview`
+> Generated `2026-12-13 15:33Z` at commit `36d9ac0` · refresh with `python -m src.report.overview`
 
 **This page is generated. Do not edit it — edit the data or the generator.** It shows counts and distributions only, never rows. Every number is derived from `data/manifest.csv`, `data/processed/labels.csv`, `data/processed/weather.csv` and `data/processed/station_validation.csv`.
 
@@ -10,14 +10,14 @@
 
 | | count | note |
 |---|---:|---|
-| Photos held (own, handheld) | **127** | the only phone-native data, and the only direct answer to the paper's question |
+| Photos held (own, handheld) | **292** | the only phone-native data, and the only direct answer to the paper's question |
 | Mapillary photos **catalogued** | **230,074** | metadata only - **no images downloaded yet**, on purpose |
-| Photos with a PM2.5 label | **109** | of 127 considered |
-| Independent label groups | **79** | `sequence` + hour. **This is the real sample size**, not the photo count |
-| ... of those, sub-daily tiers (A-L) | **32** | the rest are daily means (tier W) and must never be pooled with them |
+| Photos with a PM2.5 label | **276** | of 292 considered |
+| Independent label groups | **155** | `sequence` + hour. **This is the real sample size**, not the photo count |
+| ... of those, sub-daily tiers (A-L) | **98** | the rest are daily means (tier W) and must never be pooled with them |
 | Photos with weather | **120** | ERA5 reanalysis, nearest hour |
 | Stations validated | **92** | 73 pass |
-| Storage used | **398 MB** | of 18432 MB ceiling (2.2%) |
+| Storage used | **13948 MB** | of 18432 MB ceiling (75.7%) |
 
 > **Read the groups column, not the photos column.** Thirty frames from one drive-hour are one observation, and a whole dashcam sequence shares a single label.
 
@@ -27,12 +27,13 @@
 
 | source | role | photos held | images on disk? |
 |---|---|---:|---|
+| iPhone handheld (`commons`) | **phone-native TEST subset** | 165 | yes |
 | iPhone handheld (`iphone`) | **phone-native TEST subset** | 127 | yes |
 | Mapillary | **main training set** | 230,074 catalogued | **no** - blocked on the coverage report by design |
 | pm25vision / traqid / india_nepal | pretraining only, never a reported test set | not fetched | no |
 | Fixed webcams | would re-enable forecasting | none | permission first, before a single frame |
 
-Framing of the photos we hold: **123 skyline**, **4 street**. Four were corrected from `skyline` to `street` only by looking at a contact sheet - no EXIF field would have caught it.
+Framing of the photos we hold: **155 skyline**, **137 street**. Four were corrected from `skyline` to `street` only by looking at a contact sheet - no EXIF field would have caught it.
 
 ---
 
@@ -45,27 +46,27 @@ Labelled from 4 PM2.5 source(s): `aqicn_log`, `doenv_daily`, `doenv_realtime`, `
 | metadata fetched | **230,074** |  |  |
 | minus 360-degree panoramas | **211,460** | −18,614 | plan 7.1.2 - a stitched sphere is not an ordinary photo |
 | minus sun below 5 deg | **144,211** | −67,249 | plan 7.1.1 - no usable sky at dusk or night |
-| minus no station within 5 km that hour | **70,432** | −73,779 | plan 7.1.3 - no defensible label, so dropped rather than labelled loosely |
-| minus frames closer than 25 m apart | **17,259** | −53,173 | plan 7.2 - near-duplicates of the frame before |
-| minus over 30 per label group | **10,306** | −6,953 | plan 7.2 - one drive-hour cannot be thirty observations |
+| minus no station within 5 km that hour | **70,504** | −73,707 | plan 7.1.3 - no defensible label, so dropped rather than labelled loosely |
+| minus frames closer than 25 m apart | **16,960** | −53,544 | plan 7.2 - near-duplicates of the frame before |
+| minus over 30 per label group | **10,054** | −6,906 | plan 7.2 - one drive-hour cannot be thirty observations |
 
 | | | |
 |---|---:|---|
-| **Photos that survive every filter** | **10,306** | 4.48% of the 230,074 catalogued |
-| **Independent label groups** | **874** | 0.380% of the catalogue |
-| **... of which SUB-DAILY (A–L)** | **471** | **this is the usable sample size** — the other 403 carry only a daily mean (tier W) and cannot label an hour |
-| Distinct sequences | 833 | |
-| Distinct local dates | 147 | |
+| **Photos that survive every filter** | **10,054** | 4.37% of the 230,074 catalogued |
+| **Independent label groups** | **875** | 0.380% of the catalogue |
+| **... of which SUB-DAILY (A–L)** | **471** | **this is the usable sample size** — the other 404 carry only a daily mean (tier W) and cannot label an hour |
+| Distinct sequences | 835 | |
+| Distinct local dates | 156 | |
 
-> **230,074 photos reduce to 874 observations, of which 471 are usable.** A photo count is not a sample size and neither is 874: 11.8 photos share each group, and 403 groups hold only a daily mean. The two filters that cost most are daylight (−85,863 between panoramas and sun angle) and the 5 km station rule (−73,779). Neither is negotiable: a night frame has no sky and a photo with no station has no defensible label.
+> **230,074 photos reduce to 875 observations, of which 471 are usable.** A photo count is not a sample size and neither is 875: 11.5 photos share each group, and 404 groups hold only a daily mean. The two filters that cost most are daylight (−85,863 between panoramas and sun angle) and the 5 km station rule (−73,707). Neither is negotiable: a night frame has no sky and a photo with no station has no defensible label.
 
 **By quality tier**
 
 | label tier | label groups | |
 |---|---:|---|
-| W | 403 | `██████████████████████` |
-| B | 308 | `█████████████████·····` |
-| A | 100 | `█████·················` |
+| W | 404 | `██████████████████████` |
+| B | 307 | `█████████████████·····` |
+| A | 101 | `██████················` |
 | L | 51 | `███···················` |
 | C | 12 | `█·····················` |
 
@@ -75,8 +76,9 @@ Unlike our own handheld photos, Mapillary **does** reach tier A/B/C — because 
 
 | city | label groups | |
 |---|---:|---|
-| kathmandu_valley | 829 | `██████████████████████` |
+| kathmandu_valley | 824 | `██████████████████████` |
 | pokhara | 33 | `█·····················` |
+| birendranagar | 6 | `█·····················` |
 | bharatpur | 3 | `█·····················` |
 | biratnagar | 3 | `█·····················` |
 | dhangadhi | 3 | `█·····················` |
@@ -90,8 +92,8 @@ Unlike our own handheld photos, Mapillary **does** reach tier A/B/C — because 
 | season | label groups | |
 |---|---:|---|
 | post-monsoon | 312 | `██████████████████████` |
-| monsoon | 293 | `█████████████████████·` |
-| pre-monsoon | 244 | `█████████████████·····` |
+| monsoon | 307 | `██████████████████████` |
+| pre-monsoon | 231 | `████████████████······` |
 | winter | 25 | `██····················` |
 
 **Winter is the binding constraint on the project** (D48): the valley is at its worst and the inversion matters most exactly when we have least.
@@ -101,17 +103,17 @@ Unlike our own handheld photos, Mapillary **does** reach tier A/B/C — because 
 | station | label groups | verdict | type |
 |---|---:|---|---|
 | Phora Durbar Kathman | 211 | **fail** | official |
-| Kirtipur | 160 | ? | ? |
 | Embassy Kathmandu | 158 | pass | official |
+| Kirtipur | 130 | ? | ? |
 | Bhaisepati | 92 | ? | ? |
-| Pulchowk | 59 | ? | ? |
-| Ratnapark | 58 | ? | ? |
-| Khumaltar | 26 | ? | ? |
+| Pulchowk | 68 | ? | ? |
+| Ratnapark | 60 | ? | ? |
+| Khumaltar | 28 | ? | ? |
 | GBS Pokhara | 20 | ? | ? |
 
-> **371 of 874 label groups (42%) depend on just two stations**, and **211 (24%) on one that FAILED validation** — Phora Durbar, stuck on exactly 92.0 µg/m³ for 452 consecutive hours. None of these groups fall inside that window, so the labels are not contaminated by that particular defect. But the official-tier backbone of the training set is one instrument with a demonstrated 19-day failure mode, and that belongs in the paper's limitations, not in a footnote.
+> **369 of 875 label groups (42%) depend on just two stations**, and **211 (24%) on one that FAILED validation** — Phora Durbar, stuck on exactly 92.0 µg/m³ for 452 consecutive hours. None of these groups fall inside that window, so the labels are not contaminated by that particular defect. But the official-tier backbone of the training set is one instrument with a demonstrated 19-day failure mode, and that belongs in the paper's limitations, not in a footnote.
 
-**Still to do by hand:** 833 sequences need one frame tagged `windscreen` / `outside` / `handheld` (plan 7.3). **None are tagged.** This gates the glass-free subset, which is the paper's only honest answer to "can an *ordinary* photo estimate PM2.5?" — most of Mapillary is dashcam footage shot through a windscreen.
+**Still to do by hand:** 835 sequences need one frame tagged `windscreen` / `outside` / `handheld` (plan 7.3). **None are tagged.** This gates the glass-free subset, which is the paper's only honest answer to "can an *ordinary* photo estimate PM2.5?" — most of Mapillary is dashcam footage shot through a windscreen.
 
 ---
 
@@ -119,12 +121,12 @@ Unlike our own handheld photos, Mapillary **does** reach tier A/B/C — because 
 
 | tier | what it means | photos | groups | |
 |---|---|---:|---:|---|
-| **A** | official station within 2 km | 1 | 1 | `█···················` |
-| B | official within 5 km | 0 | 0 | *never reached* |
-| C | official within 5 km, wider time gap | 0 | 0 | *never reached* |
-| **L** | low-cost station, sub-daily | 44 | 31 | `██████████████······` |
-| **W** | DAILY mean only - a separate, weaker tier | 64 | 47 | `████████████████████` |
-| **unlabelled** | no source had a reading near this place and time | 18 | 12 | `██████··············` |
+| **A** | official station within 2 km | 20 | 13 | `███·················` |
+| **B** | official within 5 km | 116 | 49 | `████████████████████` |
+| **C** | official within 5 km, wider time gap | 2 | 1 | `█···················` |
+| **L** | low-cost station, sub-daily | 55 | 35 | `█████████···········` |
+| **W** | DAILY mean only - a separate, weaker tier | 83 | 57 | `██████████████······` |
+| **unlabelled** | no source had a reading near this place and time | 16 | 10 | `███·················` |
 
 > **A / L / W are not interchangeable.** W is a *daily mean* standing in for one hour: ~15.2 µg/m³ of error, and mostly systematic, not random. An MAE averaged over tier A and tier W is meaningless (D53).
 
@@ -136,40 +138,43 @@ Unlike our own handheld photos, Mapillary **does** reach tier A/B/C — because 
 
 | source | labels | |
 |---|---:|---|
-| `doenv_daily` | 64 | `██████████████████████` |
-| `openaq_hourly` | 45 | `███████████████·······` |
+| `openaq_hourly` | 179 | `██████████████████████` |
+| `doenv_daily` | 83 | `██████████············` |
+| `doenv_realtime` | 14 | `██····················` |
 
 **How far away the station was** (a covariate, not a filter - D53)
 
 | distance | labels | |
 |---|---:|---|
-| <=1km | 14 | `████··················` |
-| 1-2km | 81 | `██████████████████████` |
-| 3-5km | 14 | `████··················` |
+| <=1km | 20 | `████··················` |
+| 1-2km | 55 | `██████████············` |
+| 2-3km | 84 | `████████████████······` |
+| 3-5km | 117 | `██████████████████████` |
 
 **Time resolution of the reading**
 
 | resolution | labels | |
 |---|---:|---|
-| daily | 64 | `██████████████████████` |
-| hourly | 45 | `███████████████·······` |
+| hourly | 179 | `██████████████████████` |
+| daily | 83 | `██████████············` |
+| instant | 14 | `██····················` |
 
 ---
 
 ## 6. Is the air in our own photos interesting? (the clear-day check)
 
-min **1.9** · median **28.2** · max **115.0** µg/m³
+min **1.9** · median **37.0** · max **228.0** µg/m³
 
 | PM2.5 AQI band | photos | |
 |---|---:|---|
-| Good | 18 | `█████████···············` |
-| Moderate | 48 | `████████████████████████` |
-| Unhealthy for Sensitive Groups | 17 | `████████················` |
-| Unhealthy | 26 | `█████████████···········` |
-| Very Unhealthy | 0 | `························` |
+| Good | 18 | `████····················` |
+| Moderate | 116 | `████████████████████████` |
+| Unhealthy for Sensitive Groups | 36 | `███████·················` |
+| Unhealthy | 92 | `███████████████████·····` |
+| Very Unhealthy | 14 | `███·····················` |
 | Hazardous | 0 | `························` |
 
-**43 of 109 labels sit at Unhealthy-for-Sensitive-Groups or worse.** That is the answer to the clear-day-bias objection (D3) *for this subset*: these photos are not all fine weather. It says nothing about the Mapillary set, which is where the bias was feared.
+**142 of 276 labels sit at Unhealthy-for-Sensitive-Groups or worse.** That is the answer to the clear-day-bias objection (D3) *for this subset*: these photos are not all fine weather. It says nothing about the Mapillary set, which is where the bias was feared.
 
 ---
 
@@ -179,35 +184,40 @@ min **1.9** · median **28.2** · max **115.0** µg/m³
 
 | year | photos | |
 |---|---:|---|
-| 2022 | 2 | `█·····················` |
-| 2023 | 13 | `█████·················` |
-| 2024 | 62 | `██████████████████████` |
-| 2025 | 25 | `█████████·············` |
-| 2026 | 25 | `█████████·············` |
+| 2017 | 18 | `████··················` |
+| 2018 | 12 | `███···················` |
+| 2019 | 16 | `███···················` |
+| 2020 | 6 | `█·····················` |
+| 2021 | 3 | `█·····················` |
+| 2022 | 6 | `█·····················` |
+| 2023 | 50 | `███████████···········` |
+| 2024 | 103 | `██████████████████████` |
+| 2025 | 25 | `█████·················` |
+| 2026 | 53 | `███████████···········` |
 
 **By month** (all years pooled)
 
 | month | photos | |
 |---|---:|---|
-| Jan | 7 | `██████················` |
-| Feb | 6 | `█████·················` |
-| Mar | 11 | `██████████············` |
+| Jan | 72 | `████████████████████··` |
+| Feb | 52 | `██████████████········` |
+| Mar | 11 | `███···················` |
 | Apr | 1 | `█·····················` |
-| May | 9 | `████████··············` |
-| Jun | 7 | `██████················` |
-| Jul | 11 | `██████████············` |
-| Aug | 10 | `█████████·············` |
-| Sep | 15 | `█████████████·········` |
-| Oct | 15 | `█████████████·········` |
-| Nov | 10 | `█████████·············` |
-| Dec | 25 | `██████████████████████` |
+| May | 9 | `███···················` |
+| Jun | 7 | `██····················` |
+| Jul | 11 | `███···················` |
+| Aug | 10 | `███···················` |
+| Sep | 15 | `████··················` |
+| Oct | 15 | `████··················` |
+| Nov | 10 | `███···················` |
+| Dec | 79 | `██████████████████████` |
 
 **By season and tier** - the table that matters, because tiers must never be pooled
 
 | season | A | L | W (daily) | unlabelled | total |
 |---|---:|---:|---:|---:|---:|
-| winter (DJF) | 0 | 13 | 23 | 2 | **38** |
-| pre-monsoon (MAM) | 1 | 4 | 13 | 3 | **21** |
+| winter (DJF) | 19 | 24 | 41 | 1 | **203** |
+| pre-monsoon (MAM) | 1 | 4 | 14 | 2 | **21** |
 | monsoon (JJAS) | 0 | 11 | 26 | 6 | **43** |
 | post-monsoon (ON) | 0 | 16 | 2 | 7 | **25** |
 
@@ -217,7 +227,9 @@ min **1.9** · median **28.2** · max **115.0** µg/m³
 
 | dataset | photos | with weather | max time gap | mean distance to grid point |
 |---|---:|---:|---:|---:|
+| `commons` | 1,400 | **1,400** | 30 min | 4.78 km |
 | `mapillary` | 230,071 | **230,071** | 30 min | 5.57 km |
+| `news` | 116 | **114** | 15 min | 8.05 km |
 | `own` | 127 | **120** | 30 min | 2.12 km |
 
 Not covered:
@@ -226,6 +238,8 @@ Not covered:
 - 2 × nearest cached hour is 27.7 h away
 - 2 × nearest cached hour is 34.0 h away
 - 1 × nearest cached hour is 10.2 h away
+- 1 × nearest cached hour is 103.2 h away
+- 1 × nearest cached hour is 127.2 h away
 
 > **Reanalysis, not measurement.** ERA5/ERA5-Land on a ~11 km grid: it cannot resolve the valley floor from its rim. Humidity here is *negatively* correlated with PM2.5 (ρ = −0.62), within season too — the opposite of the naive haze story (D56).
 
@@ -275,10 +289,10 @@ Only **2 of 92** stations are tagged `official`, and an unverified station count
 | **Mapillary images** | 230,074 catalogued, **0 downloaded** | deliberate: the 12 clear-day bias check in `data/coverage_report.txt` is read before a single image is fetched. Note the download is only ~5,680 images, not 230,074 - see 3 |
 | **Mount tags** | 0 of 460 sequences | one frame per sequence tagged by hand as `windscreen` / `outside` / `handheld`. Gates the glass-free subset, which is the only honest answer to the paper's own question |
 | **Label independence** | 429 of 481 Mapillary groups rest on 2 stations | 279 of them on Phora Durbar, which FAILED validation. Not contaminated by its stuck window, but a single-instrument backbone |
-| **Sub-daily labels** | only 32 of 79 groups | the rest are daily means (tier W), worth ~15.2 µg/m³ of substitution error, mostly *bias* not noise |
-| **Tier A/B/C** | 1 group | unreachable at Imadol: zero official stations within 5 km, and both AirNow monitors stopped before our photos. Tier L is that subset's permanent ceiling |
-| **Winter** | 25 groups here, **7** across all 230,074 Mapillary frames | the binding constraint on the whole project. Winter is when the valley is worst and when the inversion matters |
-| **Unlabelled photos** | 18 | no source had a reading near that place and time; mostly 2022-24 at scattered valley locations where nothing was measuring |
+| **Sub-daily labels** | only 48 of 155 groups | the rest are daily means (tier W), worth ~15.2 µg/m³ of substitution error, mostly *bias* not noise |
+| **Tier A/B/C** | 13 group | unreachable at Imadol: zero official stations within 5 km, and both AirNow monitors stopped before our photos. Tier L is that subset's permanent ceiling |
+| **Winter** | 100 groups here, **7** across all 230,074 Mapillary frames | the binding constraint on the whole project. Winter is when the valley is worst and when the inversion matters |
+| **Unlabelled photos** | 16 | no source had a reading near that place and time; mostly 2022-24 at scattered valley locations where nothing was measuring |
 | **Weather** | 7 own photos | inside ERA5's ~5-day finalisation lag; they fill on a re-run, and are reported pending rather than written as missing |
 | **Boundary-layer height** | none, any year | Open-Meteo returns null on every archive model and the forecast API reaches 92 days back. Needs Copernicus CDS, which needs an account only you can create. Stagnation surrogates stand in |
 | **Satellite AOD** | none | deferred, not deleted. The schema keeps acquisition time and observation age so it can be joined later without a rebuild |
@@ -291,10 +305,10 @@ Only **2 of 92** stations are tagged `official`, and an unverified station count
 
 | directory | size |
 |---|---:|
-| `data/raw` | 229 MB |
-| `data/interim` | 83 MB |
-| `data/processed` | 86 MB |
-| **`data/` total** | **398 MB** |
+| `data/raw` | 11083 MB |
+| `data/interim` | 2790 MB |
+| `data/processed` | 74 MB |
+| **`data/` total** | **13948 MB** |
 
-0.39 GB of a 18 GB ceiling, warning at 16 GB — comfortable. 1024 px images only; the ceiling is never passed automatically.
+13.62 GB of a 18 GB ceiling, warning at 16 GB — comfortable. 1024 px images only; the ceiling is never passed automatically.
 

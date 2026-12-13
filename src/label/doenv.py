@@ -22,6 +22,11 @@ Three layout traps, each of which silently produced zeros on a first attempt:
   station without error.
 * **Dates are datetimes in some files and strings in others** (2022-2024). A
   `hasattr(value, "year")` test alone discards every row of the string files.
+* **Slash dates are day-first in some sheets and month-first in others** (D88).
+  The 2024 Mahendranagar sheet and five 2025 sheets write `1/13/2025`. A fixed
+  d/m-first rule put 144 of Mahendranagar's 2024 days in the wrong month, with
+  no error. Each sheet's order is now decided by its own unambiguous dates (any
+  part over 12), and a sheet that proves both orders is refused.
 
 Counts from this module reproduce the `Days_of_Measurement` column of DoENV's
 own 2016-2020 annual report (Ratnapark 336 in 2017, Dhulikhel 279, Lumbini 309,
@@ -62,6 +67,9 @@ CANONICAL = {
 _PM25 = re.compile(r"pm\s*2[.\s]?5( daily)?$")
 _OTHER_BLOCK = re.compile(r"(pm\s*(1|10)|tsp)( daily)?$")
 _DATE_FORMATS = ("%Y-%m-%d", "%Y-%m-%d %H:%M:%S", "%d/%m/%Y", "%m/%d/%Y", "%Y/%m/%d")
+_MONTH_FIRST = ("%Y-%m-%d", "%Y-%m-%d %H:%M:%S", "%m/%d/%Y", "%Y/%m/%d")
+_DAY_FIRST = ("%Y-%m-%d", "%Y-%m-%d %H:%M:%S", "%d/%m/%Y", "%Y/%m/%d")
+_SLASH = re.compile(r"(\d{1,2})/(\d{1,2})/\d{4}")
 
 
 def canonical_name(sheet: str) -> str:
@@ -69,14 +77,34 @@ def canonical_name(sheet: str) -> str:
     return CANONICAL.get(sheet.strip().lower(), sheet.strip())
 
 
-def as_date(value: Any) -> datetime.date | None:
+def slash_formats(values: list[Any], where: str = "") -> tuple[str, ...]:
+    """The date formats for one sheet, given every date cell in it.
+
+    A part over 12 can only be the day, so it proves the order. With no proof
+    either way, a sheet's slash dates are all ambiguous (3/4 is 3 April or
+    4 March), and day-first is kept as the stated default. No current sheet is
+    in that state: every slash sheet holds at least one date proving its order.
+    """
+    day_first = month_first = 0
+    for value in values:
+        match = _SLASH.fullmatch(value.strip()) if isinstance(value, str) else None
+        if match:
+            day_first += int(match.group(1)) > 12
+            month_first += int(match.group(2)) > 12
+    if day_first and month_first:
+        raise ValueError(f"{where}: slash dates prove both d/m and m/d order "
+                         f"({day_first} vs {month_first}); fix by hand, do not guess")
+    return _MONTH_FIRST if month_first else _DAY_FIRST
+
+
+def as_date(value: Any, formats: tuple[str, ...] = _DATE_FORMATS) -> datetime.date | None:
     """A date from either a real datetime or one of DoENV's string formats."""
     if isinstance(value, datetime.datetime):
         return value.date()
     if isinstance(value, datetime.date):
         return value
     if isinstance(value, str):
-        for fmt in _DATE_FORMATS:
+        for fmt in formats:
             try:
                 return datetime.datetime.strptime(value.strip(), fmt).date()
             except ValueError:
@@ -114,6 +142,7 @@ def _header_columns(rows: list[tuple]) -> tuple[int, int, int] | None:
 
 def read_blocked_sheet(rows: list[tuple], station: str, source: str) -> Iterator[dict]:
     """The 2016-2020 layout: a `PM2.5` block of side-by-side year columns."""
+    formats = slash_formats([cell for row in rows for cell in (row or ())], f"{source}:{station}")
     inside = False
     for row in rows:
         first = str(row[0]).strip().lower() if row and row[0] is not None else ""
@@ -126,7 +155,7 @@ def read_blocked_sheet(rows: list[tuple], station: str, source: str) -> Iterator
         if not inside:
             continue
         for position in range(0, len(row) - 1, 2):
-            day = as_date(row[position])
+            day = as_date(row[position], formats)
             value = as_pm25(row[position + 1])
             if day is not None and value is not None:
                 yield {"station_name": station, "date_local": day.isoformat(),
@@ -139,10 +168,12 @@ def read_column_sheet(rows: list[tuple], station: str, source: str) -> Iterator[
     if found is None:
         return
     date_col, pm_col, start = found
+    formats = slash_formats([row[date_col] for row in rows[start:] if row and len(row) > date_col],
+                            f"{source}:{station}")
     for row in rows[start:]:
         if not row or len(row) <= max(date_col, pm_col):
             continue
-        day = as_date(row[date_col])
+        day = as_date(row[date_col], formats)
         value = as_pm25(row[pm_col])
         if day is not None and value is not None:
             yield {"station_name": station, "date_local": day.isoformat(),
