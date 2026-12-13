@@ -1,6 +1,7 @@
 """Combine fine-tuning runs that differ only in seed (D83).
 
     python -m src.models.seed_summary        # -> experiments/20261213-finetune-seeds/summary.json
+    python -m src.models.seed_summary --runs DIR1 DIR2 DIR3 --variants cnn_pretrained_photo_weather --out DIR
 
 Why: two near-identical runs differed by 0.5 ug/m3 (D82), as much as the effects being claimed.
 For each CNN variant this reports the MAE of every seed, their spread, and the MAE of the
@@ -67,19 +68,27 @@ def summarise(t: pd.DataFrame, runs: dict[int, str], variants: list[str]) -> dic
 
 
 def main() -> None:
-    runs = {s: d for s, d in RUNS.items() if (Path(d) / "oof_predictions.csv").exists()}
-    t = combine(runs, VARIANTS)
-    res = summarise(t, runs, VARIANTS)
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "summary.json").write_text(json.dumps({"runs": runs, **res}, indent=2, default=str), encoding="utf-8")
+    import argparse
+    ap = argparse.ArgumentParser(description="Combine runs that differ only in seed.")
+    ap.add_argument("--runs", nargs="+", default=list(RUNS.values()), help="result folders, seed 1 first")
+    ap.add_argument("--variants", nargs="+", default=VARIANTS)
+    ap.add_argument("--out", type=Path, default=OUT)
+    a = ap.parse_args()
+    runs = {i + 1: d for i, d in enumerate(a.runs) if (Path(d) / "oof_predictions.csv").exists()}
+    if len(runs) != len(a.runs):
+        raise SystemExit(f"missing oof_predictions.csv in some of {a.runs}")
+    t = combine(runs, a.variants)
+    res = summarise(t, runs, a.variants)
+    a.out.mkdir(parents=True, exist_ok=True)
+    (a.out / "summary.json").write_text(json.dumps({"runs": runs, **res}, indent=2, default=str), encoding="utf-8")
     print(f"seeds {list(runs)}, groups {res['n_groups']}; weather bar MAE {res['weather_xgb']['mae']:.2f}")
-    for v, r in res["variants"].items():
+    for v, r in res["variants"].items():  # noqa: B007
         print(f"{v:30s} per seed {r['mae_per_seed']}  mean {r['mae_seed_mean']:.2f} ± {r['mae_seed_sd']:.2f}  "
               f"seed-averaged {r['seed_averaged']['mae']:.2f} (R2 {r['seed_averaged']['r2']:.3f})")
     print("\nMAE difference, 95% day-bootstrap (positive = second model better):")
     for k, c in res["contrasts"].items():
         print(f"  {k:70s} {c['mae_difference']:6.2f}  [{c['ci95'][0]:.2f}, {c['ci95'][1]:.2f}]  {'real' if c['excludes_zero'] else 'not established'}")
-    print("wrote", OUT / "summary.json")
+    print("wrote", a.out / "summary.json")
 
 
 if __name__ == "__main__":

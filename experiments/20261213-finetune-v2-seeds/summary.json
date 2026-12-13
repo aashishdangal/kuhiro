@@ -1,0 +1,55 @@
+{
+  "runs": {
+    "1": "experiments/20261213-finetune-v2-seed1",
+    "2": "experiments/20261213-finetune-v2-seed2",
+    "3": "experiments/20261213-finetune-v2-seed3"
+  },
+  "n_groups": 544,
+  "weather_xgb": {
+    "n": 544,
+    "mae": 16.65,
+    "rmse": 27.18,
+    "r2": 0.473,
+    "spearman": 0.759
+  },
+  "variants": {
+    "cnn_pretrained_photo_weather": {
+      "mae_per_seed": {
+        "1": 17.01,
+        "2": 18.07,
+        "3": 16.85
+      },
+      "mae_seed_mean": 17.31,
+      "mae_seed_sd": 0.66,
+      "seed_averaged": {
+        "n": 544,
+        "mae": 17.14,
+        "rmse": 29.66,
+        "r2": 0.372,
+        "spearman": 0.787
+      }
+    }
+  },
+  "contrasts": {
+    "weather_xgb - cnn_pretrained_photo_weather (seed-averaged)": {
+      "n_groups": 544,
+      "n_days": 215,
+      "mae_difference": -0.5,
+      "ci95": [
+        -2.6,
+        1.29
+      ],
+      "excludes_zero": false
+    },
+    "weather_xgb - cnn_pretrained_photo_weather (seed-averaged, glass-free)": {
+      "n_groups": 453,
+      "n_days": 182,
+      "mae_difference": -1.45,
+      "ci95": [
+        -3.91,
+        0.45
+      ],
+      "excludes_zero": false
+    }
+  }
+}

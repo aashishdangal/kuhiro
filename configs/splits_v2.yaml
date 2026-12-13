@@ -1,0 +1,11 @@
+# Split v2 (D84): own iPhone photos taken before own_test_from move into training; only
+# photos from that date on are the test set. v1 (configs/splits.yaml) is kept unchanged.
+# Test = own iPhone photos on/after own_test_from. Validation = month-block cross-validation inside the
+# training pool. Deterministic: no random numbers are drawn, so there is no seed to log.
+name: photo_v2
+output_dir: data/splits/photo_v2
+own_test_from: 2026-12-07   # day after the last own photo seen so far (2026-12-06)
+n_folds: 5
+test_buffer_days: 1   # drop training groups within 1 day of any own test photo (same smog episode)
+cv_gap_days: 1        # when fold k validates, drop training groups within 1 day of fold k's days
+high_pm: 100          # ug/m3; folds are balanced on these groups as well as on group count

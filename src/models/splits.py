@@ -2,6 +2,8 @@
 
 Rules, and why:
 - **Test = own iPhone photos only** (D75). They are never trained on or tuned on.
+  With `own_test_from` (D84), only own photos on/after that date are test; earlier own
+  photos join the training pool and its month-block folds.
 - **Test buffer:** a training group within `test_buffer_days` of any own photo is dropped.
   Smog episodes last days; a training photo from the same episode would let the model learn
   that episode's look-and-label, then be "tested" on it.
@@ -66,9 +68,12 @@ def assign_folds(train: pd.DataFrame, n_folds: int, high_pm: float) -> dict[str,
 def build(groups: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     """Add `role` (train / test / dropped_test_buffer) and `fold` to the groups table."""
     g = groups.copy()
-    test_days = set(g.loc[g.source == "own", "day"])
+    is_test = g.source == "own"
+    if cfg.get("own_test_from"):           # D84: own photos before this date train; later ones test
+        is_test &= pd.to_datetime(g.day) >= pd.Timestamp(cfg["own_test_from"])
+    test_days = set(g.loc[is_test, "day"])
     g["role"] = "train"
-    g.loc[g.source == "own", "role"] = "test"
+    g.loc[is_test, "role"] = "test"
     buffer = (g.role == "train") & near_any(g.day, test_days, cfg["test_buffer_days"])
     g.loc[buffer, "role"] = "dropped_test_buffer"
     fold_of = assign_folds(g[g.role == "train"], cfg["n_folds"], cfg["high_pm"])

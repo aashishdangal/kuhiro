@@ -55,3 +55,15 @@ def test_folds_balance_high_pm_groups():
     rows = [("mapillary", f"g{m}", date(2023, m, 1), 150 if m <= 3 else 20) for m in range(1, 13)]
     g = splits.build(table(rows), CFG)
     assert sorted(g[g.pm25 >= 100].fold.tolist()) == [0, 1, 2]   # one high-PM month per fold
+
+
+def test_own_test_from_moves_older_own_photos_into_training():
+    rows = [("own", "old", date(2024, 1, 10), 50), ("own", "new", date(2024, 6, 10), 60)]
+    rows += [("mapillary", "m_near_new", date(2024, 6, 11), 40), ("mapillary", "m_near_old", date(2024, 1, 11), 40)]
+    rows += [("mapillary", f"n{i}", date(2023, m, 5), 30) for i, m in enumerate([2, 3, 4])]
+    g = splits.build(table(rows), {**CFG, "own_test_from": "2024-06-01"})
+    role = dict(zip(g.group, g.role))
+    assert role["old"] == "train" and role["new"] == "test"
+    assert role["m_near_new"] == "dropped_test_buffer"     # buffer follows the new test days only
+    assert role["m_near_old"] == "train"
+    assert g.loc[g.group == "old", "fold"].notna().all()   # the old own photo gets a CV fold
