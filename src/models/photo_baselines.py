@@ -136,6 +136,13 @@ def to_ugm3(pred_log: np.ndarray, factor: float) -> np.ndarray:
     return np.maximum(0.0, (np.exp(pred_log) - 1.0) * factor)
 
 
+def fit_xgb_weather(tr: pd.DataFrame, va: pd.DataFrame, cfg: dict) -> tuple[np.ndarray, np.ndarray]:
+    """The weather-only bar on one fold: log-scale predictions for the training and validation rows."""
+    feats = MODELS[BASELINE]
+    model = XGBRegressor(**cfg["xgboost"], random_state=cfg["seed"], n_jobs=4).fit(tr[feats], tr.log_pm25)
+    return model.predict(tr[feats]), model.predict(va[feats])
+
+
 def cross_validate(g: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     """Out-of-fold predictions (ug/m3) for every model, one row per training group."""
     rows = []
