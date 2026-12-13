@@ -1,0 +1,101 @@
+{
+  "runs": {
+    "1": "experiments/20261213-finetune",
+    "2": "experiments/20261213-finetune-seed2",
+    "3": "experiments/20261213-finetune-seed3"
+  },
+  "n_groups": 450,
+  "weather_xgb": {
+    "n": 450,
+    "mae": 18.16,
+    "rmse": 29.31,
+    "r2": 0.429,
+    "spearman": 0.712
+  },
+  "variants": {
+    "cnn_imagenet_photo_weather": {
+      "mae_per_seed": {
+        "1": 18.35,
+        "2": 18.49,
+        "3": 18.32
+      },
+      "mae_seed_mean": 18.39,
+      "mae_seed_sd": 0.09,
+      "seed_averaged": {
+        "n": 450,
+        "mae": 18.14,
+        "rmse": 31.21,
+        "r2": 0.352,
+        "spearman": 0.762
+      }
+    },
+    "cnn_pretrained_photo_weather": {
+      "mae_per_seed": {
+        "1": 17.52,
+        "2": 18.04,
+        "3": 17.8
+      },
+      "mae_seed_mean": 17.79,
+      "mae_seed_sd": 0.26,
+      "seed_averaged": {
+        "n": 450,
+        "mae": 17.61,
+        "rmse": 30.25,
+        "r2": 0.391,
+        "spearman": 0.771
+      }
+    }
+  },
+  "contrasts": {
+    "weather_xgb - cnn_imagenet_photo_weather (seed-averaged)": {
+      "n_groups": 450,
+      "n_days": 141,
+      "mae_difference": 0.02,
+      "ci95": [
+        -2.69,
+        2.64
+      ],
+      "excludes_zero": false
+    },
+    "weather_xgb - cnn_imagenet_photo_weather (seed-averaged, glass-free)": {
+      "n_groups": 364,
+      "n_days": 109,
+      "mae_difference": -1.8,
+      "ci95": [
+        -4.86,
+        0.74
+      ],
+      "excludes_zero": false
+    },
+    "weather_xgb - cnn_pretrained_photo_weather (seed-averaged)": {
+      "n_groups": 450,
+      "n_days": 141,
+      "mae_difference": 0.55,
+      "ci95": [
+        -1.87,
+        2.87
+      ],
+      "excludes_zero": false
+    },
+    "weather_xgb - cnn_pretrained_photo_weather (seed-averaged, glass-free)": {
+      "n_groups": 364,
+      "n_days": 109,
+      "mae_difference": -0.59,
+      "ci95": [
+        -3.19,
+        1.65
+      ],
+      "excludes_zero": false
+    },
+    "cnn_imagenet_photo_weather - cnn_pretrained_photo_weather (seed-averaged; positive = second better)": {
+      "n_groups": 450,
+      "n_days": 141,
+      "mae_difference": 0.54,
+      "ci95": [
+        -0.36,
+        1.58
+      ],
+      "excludes_zero": false
+    }
+  }
+}
