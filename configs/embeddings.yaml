@@ -1,0 +1,12 @@
+# Frozen pretrained image embeddings (CNN/ViT step; D80).
+# Each backbone looks at every usable image once; nothing is trained here.
+images_from: data/interim/haze_features.csv     # same image list as the haze features (D77)
+output_dir: data/interim/embeddings              # one .npz per backbone
+image_size: 224          # whole image squashed to a square: centre-cropping would cut the sky
+batch_size: 64
+workers: 6               # image-loading threads
+backbones:
+  resnet50:                                      # classic CNN, ImageNet-1k (timm A1 recipe)
+    timm_name: resnet50.a1_in1k
+  dinov2_small:                                  # self-supervised ViT, strong on texture/colour
+    timm_name: vit_small_patch14_dinov2.lvd142m

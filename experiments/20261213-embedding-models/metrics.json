@@ -1,0 +1,996 @@
+{
+  "git_commit": "83931bd",
+  "seed": 20261213,
+  "groups_used": 450,
+  "pca_components": 32,
+  "ridge_alphas_chosen_per_fold": {
+    "resnet50": [
+      100.0
+    ],
+    "dinov2_small": [
+      100.0
+    ]
+  },
+  "results": {
+    "all": {
+      "month_hour_mean": {
+        "n": 450,
+        "mae": 23.74,
+        "rmse": 36.81,
+        "r2": 0.098,
+        "spearman": 0.526
+      },
+      "weather_xgb": {
+        "n": 450,
+        "mae": 18.16,
+        "rmse": 29.31,
+        "r2": 0.429,
+        "spearman": 0.712
+      },
+      "resnet50_pca_time": {
+        "n": 450,
+        "mae": 18.56,
+        "rmse": 31.37,
+        "r2": 0.345,
+        "spearman": 0.713
+      },
+      "resnet50_pca_weather": {
+        "n": 450,
+        "mae": 18.01,
+        "rmse": 29.8,
+        "r2": 0.409,
+        "spearman": 0.7
+      },
+      "resnet50_ridge_weather": {
+        "n": 450,
+        "mae": 23.24,
+        "rmse": 38.52,
+        "r2": 0.013,
+        "spearman": 0.559
+      },
+      "dinov2_small_pca_time": {
+        "n": 450,
+        "mae": 19.49,
+        "rmse": 32.04,
+        "r2": 0.317,
+        "spearman": 0.697
+      },
+      "dinov2_small_pca_weather": {
+        "n": 450,
+        "mae": 18.41,
+        "rmse": 30.64,
+        "r2": 0.376,
+        "spearman": 0.703
+      },
+      "dinov2_small_ridge_weather": {
+        "n": 450,
+        "mae": 20.47,
+        "rmse": 33.98,
+        "r2": 0.232,
+        "spearman": 0.665
+      }
+    },
+    "resolution": {
+      "daily (W)": {
+        "month_hour_mean": {
+          "n": 30,
+          "mae": 46.0,
+          "rmse": 78.33,
+          "r2": -0.251,
+          "spearman": 0.236
+        },
+        "weather_xgb": {
+          "n": 30,
+          "mae": 46.06,
+          "rmse": 69.76,
+          "r2": 0.008,
+          "spearman": 0.428
+        },
+        "resnet50_pca_time": {
+          "n": 30,
+          "mae": 41.61,
+          "rmse": 71.71,
+          "r2": -0.048,
+          "spearman": 0.385
+        },
+        "resnet50_pca_weather": {
+          "n": 30,
+          "mae": 44.81,
+          "rmse": 69.77,
+          "r2": 0.008,
+          "spearman": 0.356
+        },
+        "resnet50_ridge_weather": {
+          "n": 30,
+          "mae": 60.21,
+          "rmse": 87.15,
+          "r2": -0.548,
+          "spearman": 0.346
+        },
+        "dinov2_small_pca_time": {
+          "n": 30,
+          "mae": 39.76,
+          "rmse": 71.63,
+          "r2": -0.046,
+          "spearman": 0.445
+        },
+        "dinov2_small_pca_weather": {
+          "n": 30,
+          "mae": 44.16,
+          "rmse": 71.77,
+          "r2": -0.05,
+          "spearman": 0.327
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 30,
+          "mae": 42.86,
+          "rmse": 72.16,
+          "r2": -0.061,
+          "spearman": 0.372
+        }
+      },
+      "sub-daily (A-L)": {
+        "month_hour_mean": {
+          "n": 420,
+          "mae": 22.15,
+          "rmse": 31.84,
+          "r2": 0.085,
+          "spearman": 0.508
+        },
+        "weather_xgb": {
+          "n": 420,
+          "mae": 16.17,
+          "rmse": 23.93,
+          "r2": 0.483,
+          "spearman": 0.696
+        },
+        "resnet50_pca_time": {
+          "n": 420,
+          "mae": 16.92,
+          "rmse": 26.21,
+          "r2": 0.38,
+          "spearman": 0.691
+        },
+        "resnet50_pca_weather": {
+          "n": 420,
+          "mae": 16.1,
+          "rmse": 24.57,
+          "r2": 0.455,
+          "spearman": 0.679
+        },
+        "resnet50_ridge_weather": {
+          "n": 420,
+          "mae": 20.59,
+          "rmse": 32.36,
+          "r2": 0.054,
+          "spearman": 0.535
+        },
+        "dinov2_small_pca_time": {
+          "n": 420,
+          "mae": 18.04,
+          "rmse": 27.08,
+          "r2": 0.338,
+          "spearman": 0.672
+        },
+        "dinov2_small_pca_weather": {
+          "n": 420,
+          "mae": 16.57,
+          "rmse": 25.25,
+          "r2": 0.424,
+          "spearman": 0.684
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 420,
+          "mae": 18.87,
+          "rmse": 29.41,
+          "r2": 0.219,
+          "spearman": 0.633
+        }
+      }
+    },
+    "source": {
+      "commons": {
+        "month_hour_mean": {
+          "n": 63,
+          "mae": 41.44,
+          "rmse": 52.88,
+          "r2": -0.09,
+          "spearman": 0.198
+        },
+        "weather_xgb": {
+          "n": 63,
+          "mae": 26.99,
+          "rmse": 38.83,
+          "r2": 0.412,
+          "spearman": 0.714
+        },
+        "resnet50_pca_time": {
+          "n": 63,
+          "mae": 30.22,
+          "rmse": 45.21,
+          "r2": 0.203,
+          "spearman": 0.518
+        },
+        "resnet50_pca_weather": {
+          "n": 63,
+          "mae": 28.86,
+          "rmse": 43.18,
+          "r2": 0.273,
+          "spearman": 0.593
+        },
+        "resnet50_ridge_weather": {
+          "n": 63,
+          "mae": 40.16,
+          "rmse": 60.67,
+          "r2": -0.435,
+          "spearman": 0.434
+        },
+        "dinov2_small_pca_time": {
+          "n": 63,
+          "mae": 30.32,
+          "rmse": 46.68,
+          "r2": 0.151,
+          "spearman": 0.621
+        },
+        "dinov2_small_pca_weather": {
+          "n": 63,
+          "mae": 29.84,
+          "rmse": 43.8,
+          "r2": 0.252,
+          "spearman": 0.624
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 63,
+          "mae": 38.73,
+          "rmse": 55.98,
+          "r2": -0.222,
+          "spearman": 0.495
+        }
+      },
+      "mapillary": {
+        "month_hour_mean": {
+          "n": 364,
+          "mae": 18.96,
+          "rmse": 26.67,
+          "r2": -0.105,
+          "spearman": 0.511
+        },
+        "weather_xgb": {
+          "n": 364,
+          "mae": 14.39,
+          "rmse": 20.25,
+          "r2": 0.363,
+          "spearman": 0.671
+        },
+        "resnet50_pca_time": {
+          "n": 364,
+          "mae": 14.88,
+          "rmse": 21.5,
+          "r2": 0.282,
+          "spearman": 0.684
+        },
+        "resnet50_pca_weather": {
+          "n": 364,
+          "mae": 14.01,
+          "rmse": 19.66,
+          "r2": 0.4,
+          "spearman": 0.654
+        },
+        "resnet50_ridge_weather": {
+          "n": 364,
+          "mae": 17.94,
+          "rmse": 27.03,
+          "r2": -0.135,
+          "spearman": 0.507
+        },
+        "dinov2_small_pca_time": {
+          "n": 364,
+          "mae": 15.97,
+          "rmse": 21.97,
+          "r2": 0.251,
+          "spearman": 0.649
+        },
+        "dinov2_small_pca_weather": {
+          "n": 364,
+          "mae": 14.28,
+          "rmse": 20.29,
+          "r2": 0.361,
+          "spearman": 0.66
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 364,
+          "mae": 15.88,
+          "rmse": 23.19,
+          "r2": 0.165,
+          "spearman": 0.613
+        }
+      },
+      "news": {
+        "month_hour_mean": {
+          "n": 23,
+          "mae": 50.83,
+          "rmse": 87.18,
+          "r2": -0.279,
+          "spearman": 0.396
+        },
+        "weather_xgb": {
+          "n": 23,
+          "mae": 53.71,
+          "rmse": 78.67,
+          "r2": -0.042,
+          "spearman": 0.368
+        },
+        "resnet50_pca_time": {
+          "n": 23,
+          "mae": 44.87,
+          "rmse": 79.63,
+          "r2": -0.068,
+          "spearman": 0.324
+        },
+        "resnet50_pca_weather": {
+          "n": 23,
+          "mae": 51.57,
+          "rmse": 78.41,
+          "r2": -0.035,
+          "spearman": 0.3
+        },
+        "resnet50_ridge_weather": {
+          "n": 23,
+          "mae": 60.72,
+          "rmse": 85.94,
+          "r2": -0.243,
+          "spearman": 0.527
+        },
+        "dinov2_small_pca_time": {
+          "n": 23,
+          "mae": 45.55,
+          "rmse": 80.48,
+          "r2": -0.09,
+          "spearman": 0.417
+        },
+        "dinov2_small_pca_weather": {
+          "n": 23,
+          "mae": 52.36,
+          "rmse": 81.2,
+          "r2": -0.11,
+          "spearman": 0.232
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 23,
+          "mae": 43.14,
+          "rmse": 74.14,
+          "r2": 0.075,
+          "spearman": 0.478
+        }
+      }
+    },
+    "mount": {
+      "handheld": {
+        "month_hour_mean": {
+          "n": 265,
+          "mae": 25.52,
+          "rmse": 35.68,
+          "r2": 0.056,
+          "spearman": 0.47
+        },
+        "weather_xgb": {
+          "n": 265,
+          "mae": 16.99,
+          "rmse": 25.61,
+          "r2": 0.514,
+          "spearman": 0.671
+        },
+        "resnet50_pca_time": {
+          "n": 265,
+          "mae": 18.73,
+          "rmse": 29.33,
+          "r2": 0.362,
+          "spearman": 0.662
+        },
+        "resnet50_pca_weather": {
+          "n": 265,
+          "mae": 17.86,
+          "rmse": 27.62,
+          "r2": 0.434,
+          "spearman": 0.649
+        },
+        "resnet50_ridge_weather": {
+          "n": 265,
+          "mae": 22.0,
+          "rmse": 37.7,
+          "r2": -0.054,
+          "spearman": 0.619
+        },
+        "dinov2_small_pca_time": {
+          "n": 265,
+          "mae": 18.15,
+          "rmse": 28.96,
+          "r2": 0.378,
+          "spearman": 0.682
+        },
+        "dinov2_small_pca_weather": {
+          "n": 265,
+          "mae": 18.26,
+          "rmse": 28.1,
+          "r2": 0.414,
+          "spearman": 0.655
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 265,
+          "mae": 19.95,
+          "rmse": 33.06,
+          "r2": 0.189,
+          "spearman": 0.689
+        }
+      },
+      "outside": {
+        "month_hour_mean": {
+          "n": 99,
+          "mae": 13.28,
+          "rmse": 20.92,
+          "r2": 0.157,
+          "spearman": 0.783
+        },
+        "weather_xgb": {
+          "n": 99,
+          "mae": 11.95,
+          "rmse": 17.98,
+          "r2": 0.378,
+          "spearman": 0.648
+        },
+        "resnet50_pca_time": {
+          "n": 99,
+          "mae": 13.28,
+          "rmse": 20.03,
+          "r2": 0.227,
+          "spearman": 0.715
+        },
+        "resnet50_pca_weather": {
+          "n": 99,
+          "mae": 10.91,
+          "rmse": 16.43,
+          "r2": 0.48,
+          "spearman": 0.668
+        },
+        "resnet50_ridge_weather": {
+          "n": 99,
+          "mae": 17.5,
+          "rmse": 24.44,
+          "r2": -0.15,
+          "spearman": 0.241
+        },
+        "dinov2_small_pca_time": {
+          "n": 99,
+          "mae": 17.31,
+          "rmse": 23.18,
+          "r2": -0.034,
+          "spearman": 0.68
+        },
+        "dinov2_small_pca_weather": {
+          "n": 99,
+          "mae": 11.47,
+          "rmse": 16.85,
+          "r2": 0.453,
+          "spearman": 0.679
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 99,
+          "mae": 14.04,
+          "rmse": 20.08,
+          "r2": 0.224,
+          "spearman": 0.543
+        }
+      },
+      "unknown": {
+        "month_hour_mean": {
+          "n": 47,
+          "mae": 33.19,
+          "rmse": 62.82,
+          "r2": 0.029,
+          "spearman": 0.617
+        },
+        "weather_xgb": {
+          "n": 47,
+          "mae": 33.19,
+          "rmse": 56.33,
+          "r2": 0.219,
+          "spearman": 0.679
+        },
+        "resnet50_pca_time": {
+          "n": 47,
+          "mae": 30.41,
+          "rmse": 57.54,
+          "r2": 0.185,
+          "spearman": 0.697
+        },
+        "resnet50_pca_weather": {
+          "n": 47,
+          "mae": 32.46,
+          "rmse": 56.38,
+          "r2": 0.218,
+          "spearman": 0.705
+        },
+        "resnet50_ridge_weather": {
+          "n": 47,
+          "mae": 39.63,
+          "rmse": 62.91,
+          "r2": 0.026,
+          "spearman": 0.644
+        },
+        "dinov2_small_pca_time": {
+          "n": 47,
+          "mae": 30.79,
+          "rmse": 58.27,
+          "r2": 0.164,
+          "spearman": 0.738
+        },
+        "dinov2_small_pca_weather": {
+          "n": 47,
+          "mae": 32.62,
+          "rmse": 58.24,
+          "r2": 0.165,
+          "spearman": 0.677
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 47,
+          "mae": 30.82,
+          "rmse": 54.79,
+          "r2": 0.261,
+          "spearman": 0.754
+        }
+      },
+      "windscreen": {
+        "month_hour_mean": {
+          "n": 39,
+          "mae": 26.72,
+          "rmse": 33.45,
+          "r2": -0.032,
+          "spearman": -0.103
+        },
+        "weather_xgb": {
+          "n": 39,
+          "mae": 23.77,
+          "rmse": 28.48,
+          "r2": 0.252,
+          "spearman": 0.596
+        },
+        "resnet50_pca_time": {
+          "n": 39,
+          "mae": 16.53,
+          "rmse": 22.41,
+          "r2": 0.537,
+          "spearman": 0.725
+        },
+        "resnet50_pca_weather": {
+          "n": 39,
+          "mae": 19.68,
+          "rmse": 23.39,
+          "r2": 0.496,
+          "spearman": 0.595
+        },
+        "resnet50_ridge_weather": {
+          "n": 39,
+          "mae": 26.42,
+          "rmse": 34.29,
+          "r2": -0.084,
+          "spearman": 0.173
+        },
+        "dinov2_small_pca_time": {
+          "n": 39,
+          "mae": 20.49,
+          "rmse": 26.23,
+          "r2": 0.366,
+          "spearman": 0.645
+        },
+        "dinov2_small_pca_weather": {
+          "n": 39,
+          "mae": 19.84,
+          "rmse": 25.64,
+          "r2": 0.394,
+          "spearman": 0.597
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 39,
+          "mae": 27.84,
+          "rmse": 35.37,
+          "r2": -0.154,
+          "spearman": 0.006
+        }
+      }
+    },
+    "fold": {
+      "0.0": {
+        "month_hour_mean": {
+          "n": 103,
+          "mae": 17.08,
+          "rmse": 23.62,
+          "r2": 0.035,
+          "spearman": 0.68
+        },
+        "weather_xgb": {
+          "n": 103,
+          "mae": 11.98,
+          "rmse": 17.03,
+          "r2": 0.498,
+          "spearman": 0.745
+        },
+        "resnet50_pca_time": {
+          "n": 103,
+          "mae": 15.01,
+          "rmse": 20.75,
+          "r2": 0.255,
+          "spearman": 0.728
+        },
+        "resnet50_pca_weather": {
+          "n": 103,
+          "mae": 12.34,
+          "rmse": 17.78,
+          "r2": 0.453,
+          "spearman": 0.735
+        },
+        "resnet50_ridge_weather": {
+          "n": 103,
+          "mae": 18.67,
+          "rmse": 25.37,
+          "r2": -0.114,
+          "spearman": 0.137
+        },
+        "dinov2_small_pca_time": {
+          "n": 103,
+          "mae": 19.06,
+          "rmse": 24.91,
+          "r2": -0.074,
+          "spearman": 0.792
+        },
+        "dinov2_small_pca_weather": {
+          "n": 103,
+          "mae": 12.92,
+          "rmse": 19.71,
+          "r2": 0.327,
+          "spearman": 0.749
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 103,
+          "mae": 16.83,
+          "rmse": 25.54,
+          "r2": -0.129,
+          "spearman": 0.383
+        }
+      },
+      "1.0": {
+        "month_hour_mean": {
+          "n": 86,
+          "mae": 19.43,
+          "rmse": 35.01,
+          "r2": 0.324,
+          "spearman": 0.744
+        },
+        "weather_xgb": {
+          "n": 86,
+          "mae": 15.76,
+          "rmse": 30.18,
+          "r2": 0.498,
+          "spearman": 0.752
+        },
+        "resnet50_pca_time": {
+          "n": 86,
+          "mae": 15.15,
+          "rmse": 31.64,
+          "r2": 0.448,
+          "spearman": 0.765
+        },
+        "resnet50_pca_weather": {
+          "n": 86,
+          "mae": 14.26,
+          "rmse": 28.85,
+          "r2": 0.541,
+          "spearman": 0.745
+        },
+        "resnet50_ridge_weather": {
+          "n": 86,
+          "mae": 23.06,
+          "rmse": 38.7,
+          "r2": 0.174,
+          "spearman": 0.548
+        },
+        "dinov2_small_pca_time": {
+          "n": 86,
+          "mae": 16.13,
+          "rmse": 30.39,
+          "r2": 0.49,
+          "spearman": 0.691
+        },
+        "dinov2_small_pca_weather": {
+          "n": 86,
+          "mae": 15.56,
+          "rmse": 29.94,
+          "r2": 0.506,
+          "spearman": 0.7
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 86,
+          "mae": 20.85,
+          "rmse": 37.04,
+          "r2": 0.243,
+          "spearman": 0.602
+        }
+      },
+      "2.0": {
+        "month_hour_mean": {
+          "n": 96,
+          "mae": 27.74,
+          "rmse": 39.48,
+          "r2": -0.069,
+          "spearman": 0.402
+        },
+        "weather_xgb": {
+          "n": 96,
+          "mae": 24.26,
+          "rmse": 33.92,
+          "r2": 0.211,
+          "spearman": 0.413
+        },
+        "resnet50_pca_time": {
+          "n": 96,
+          "mae": 22.19,
+          "rmse": 32.91,
+          "r2": 0.257,
+          "spearman": 0.574
+        },
+        "resnet50_pca_weather": {
+          "n": 96,
+          "mae": 22.51,
+          "rmse": 33.85,
+          "r2": 0.214,
+          "spearman": 0.448
+        },
+        "resnet50_ridge_weather": {
+          "n": 96,
+          "mae": 26.56,
+          "rmse": 46.55,
+          "r2": -0.486,
+          "spearman": 0.453
+        },
+        "dinov2_small_pca_time": {
+          "n": 96,
+          "mae": 23.66,
+          "rmse": 34.03,
+          "r2": 0.206,
+          "spearman": 0.564
+        },
+        "dinov2_small_pca_weather": {
+          "n": 96,
+          "mae": 23.06,
+          "rmse": 33.83,
+          "r2": 0.215,
+          "spearman": 0.449
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 96,
+          "mae": 22.76,
+          "rmse": 39.2,
+          "r2": -0.053,
+          "spearman": 0.653
+        }
+      },
+      "3.0": {
+        "month_hour_mean": {
+          "n": 96,
+          "mae": 28.79,
+          "rmse": 39.36,
+          "r2": -0.372,
+          "spearman": 0.142
+        },
+        "weather_xgb": {
+          "n": 96,
+          "mae": 18.64,
+          "rmse": 25.65,
+          "r2": 0.417,
+          "spearman": 0.6
+        },
+        "resnet50_pca_time": {
+          "n": 96,
+          "mae": 18.02,
+          "rmse": 30.16,
+          "r2": 0.194,
+          "spearman": 0.547
+        },
+        "resnet50_pca_weather": {
+          "n": 96,
+          "mae": 17.53,
+          "rmse": 24.87,
+          "r2": 0.452,
+          "spearman": 0.557
+        },
+        "resnet50_ridge_weather": {
+          "n": 96,
+          "mae": 21.05,
+          "rmse": 36.6,
+          "r2": -0.186,
+          "spearman": 0.61
+        },
+        "dinov2_small_pca_time": {
+          "n": 96,
+          "mae": 17.39,
+          "rmse": 28.45,
+          "r2": 0.283,
+          "spearman": 0.599
+        },
+        "dinov2_small_pca_weather": {
+          "n": 96,
+          "mae": 18.49,
+          "rmse": 26.43,
+          "r2": 0.381,
+          "spearman": 0.567
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 96,
+          "mae": 19.93,
+          "rmse": 32.15,
+          "r2": 0.084,
+          "spearman": 0.501
+        }
+      },
+      "4.0": {
+        "month_hour_mean": {
+          "n": 69,
+          "mae": 26.44,
+          "rmse": 46.42,
+          "r2": 0.265,
+          "spearman": 0.696
+        },
+        "weather_xgb": {
+          "n": 69,
+          "mae": 21.23,
+          "rmse": 38.96,
+          "r2": 0.482,
+          "spearman": 0.82
+        },
+        "resnet50_pca_time": {
+          "n": 69,
+          "mae": 23.82,
+          "rmse": 41.88,
+          "r2": 0.401,
+          "spearman": 0.77
+        },
+        "resnet50_pca_weather": {
+          "n": 69,
+          "mae": 25.57,
+          "rmse": 42.74,
+          "r2": 0.376,
+          "spearman": 0.745
+        },
+        "resnet50_ridge_weather": {
+          "n": 69,
+          "mae": 28.68,
+          "rmse": 44.4,
+          "r2": 0.327,
+          "spearman": 0.594
+        },
+        "dinov2_small_pca_time": {
+          "n": 69,
+          "mae": 21.45,
+          "rmse": 43.35,
+          "r2": 0.358,
+          "spearman": 0.873
+        },
+        "dinov2_small_pca_weather": {
+          "n": 69,
+          "mae": 23.56,
+          "rmse": 43.13,
+          "r2": 0.365,
+          "spearman": 0.789
+        },
+        "dinov2_small_ridge_weather": {
+          "n": 69,
+          "mae": 22.99,
+          "rmse": 35.62,
+          "r2": 0.567,
+          "spearman": 0.756
+        }
+      }
+    }
+  },
+  "comparisons_day_bootstrap": {
+    "resnet50_pca_weather: weather - photo+weather": {
+      "n_groups": 450,
+      "n_days": 141,
+      "mae_difference": 0.15,
+      "ci95": [
+        -0.94,
+        1.32
+      ],
+      "excludes_zero": false
+    },
+    "resnet50_pca_weather: glass-free only": {
+      "n_groups": 364,
+      "n_days": 109,
+      "mae_difference": -0.35,
+      "ci95": [
+        -1.48,
+        0.75
+      ],
+      "excludes_zero": false
+    },
+    "resnet50_ridge_weather: weather - photo+weather": {
+      "n_groups": 450,
+      "n_days": 141,
+      "mae_difference": -5.07,
+      "ci95": [
+        -8.32,
+        -2.21
+      ],
+      "excludes_zero": true
+    },
+    "resnet50_ridge_weather: glass-free only": {
+      "n_groups": 364,
+      "n_days": 109,
+      "mae_difference": -5.16,
+      "ci95": [
+        -8.62,
+        -1.79
+      ],
+      "excludes_zero": true
+    },
+    "resnet50_pca_time: month_hour - photo+time": {
+      "n_groups": 450,
+      "n_days": 141,
+      "mae_difference": 5.17,
+      "ci95": [
+        2.53,
+        8.35
+      ],
+      "excludes_zero": true
+    },
+    "dinov2_small_pca_weather: weather - photo+weather": {
+      "n_groups": 450,
+      "n_days": 141,
+      "mae_difference": -0.24,
+      "ci95": [
+        -1.44,
+        1.06
+      ],
+      "excludes_zero": false
+    },
+    "dinov2_small_pca_weather: glass-free only": {
+      "n_groups": 364,
+      "n_days": 109,
+      "mae_difference": -0.79,
+      "ci95": [
+        -1.65,
+        0.0
+      ],
+      "excludes_zero": false
+    },
+    "dinov2_small_ridge_weather: weather - photo+weather": {
+      "n_groups": 450,
+      "n_days": 141,
+      "mae_difference": -2.31,
+      "ci95": [
+        -5.0,
+        0.45
+      ],
+      "excludes_zero": false
+    },
+    "dinov2_small_ridge_weather: glass-free only": {
+      "n_groups": 364,
+      "n_days": 109,
+      "mae_difference": -2.72,
+      "ci95": [
+        -5.78,
+        0.18
+      ],
+      "excludes_zero": false
+    },
+    "dinov2_small_pca_time: month_hour - photo+time": {
+      "n_groups": 450,
+      "n_days": 141,
+      "mae_difference": 4.24,
+      "ci95": [
+        1.12,
+        7.65
+      ],
+      "excludes_zero": true
+    }
+  }
+}

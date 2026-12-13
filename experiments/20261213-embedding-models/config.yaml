@@ -1,0 +1,8 @@
+# CNN/ViT step, part 2 (D80): do frozen image embeddings add to weather?
+# Same rows, folds, gap, target and bootstrap as step 3 (configs/photo_baselines.yaml).
+baselines_config: configs/photo_baselines.yaml
+embeddings_dir: data/interim/embeddings
+backbones: [resnet50, dinov2_small]
+pca_components: 32       # fitted on each fold's TRAINING rows only (no peeking at validation)
+ridge_alphas: [0.1, 1, 10, 100, 1000, 10000]
+output_dir: experiments/20261213-embedding-models
