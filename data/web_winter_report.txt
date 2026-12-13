@@ -1,0 +1,61 @@
+Winter web-archive photos (Wikimedia Commons) - coverage report
+generated 2026-12-13 10:39 by src.label.match_web
+
+PHOTOS ARE NOT OBSERVATIONS. The unit is label_group = photographer + local day
++ clock hour. Compare groups with the existing dataset: 471 sub-daily groups,
+10 of them in winter, 13 at >= 100 ug/m3 (log.md D61-D66).
+
+1. Funnel (every file the sweep found near an official station)
+   files                                           15785
+   dropped: not winter                              7576
+   dropped: before official hourly PM2.5            3608
+   dropped: no capture time                         2093
+   winter daylight photos                           1984
+   dropped: night or twilight (sun < 5 deg)          487
+   dropped: no position                               34
+   dropped: not a photo (mime)                         3
+
+2. Verification, all files (place + time evidence)
+   unverified      9029
+   probable        6754
+   verified           2
+
+3. Winter daylight photos by grade
+   verified    photos     0  labelled     0  sub-daily groups    0  of which >=100 ug/m3   0
+   probable    photos  1400  labelled  1186  sub-daily groups  264  of which >=100 ug/m3  57
+   unverified  photos   584  labelled   409  sub-daily groups   76  of which >=100 ug/m3  19
+
+4. Verified + probable: independent sub-daily groups by PM2.5 band
+   0-35        77
+   35-60       72
+   60-100      58
+   >=100       57
+   by tier: A 60, B 181, C 5, L 18
+   by month: 2017-12 7, 2018-01 10, 2018-02 3, 2018-12 8, 2019-01 26, 2019-02 25, 2019-12 7, 2020-01 13, 2020-02 8, 2021-01 15, 2021-02 4, 2021-12 11, 2022-01 13, 2022-02 16, 2022-12 7, 2023-01 22, 2023-02 2, 2023-12 3, 2024-01 2, 2024-02 4, 2024-12 22, 2025-02 3, 2025-12 2, 2026-01 12, 2026-02 19
+   in Kathmandu Valley bbox: 264 of 264
+   daily-only (tier W) groups, never pooled: 28
+
+5. Unverified, labelled at DAY level (station_day_mean), for a sense of scale only
+   photographer-days 62, on days averaging >= 100 ug/m3: 19
+   main reason unverified:
+       399  non-phone camera clock, time zone unknown
+       176  position from page, not EXIF GPS
+         9  date typed on the file page, not from EXIF
+
+6. Licences of winter daylight photos
+    1831  CC BY-SA 4.0
+      99  CC BY 4.0
+      44  CC0
+       9  CC BY-SA 3.0
+       1  Public domain
+   not downloadable under the licence gate: 0
+
+7. Selection
+   found ONLY via an appearance category: 0 (selected on the outcome - exclude from any reported evaluation)
+   positioned by a page coordinate shared by >= 10 files (likely centroid): 85
+
+8. Not yet known - check after download, before any use
+   * whether each photo shows sky or distance at all (temple interiors and
+     close-ups are common on Commons): view_type / depth_bin tagging
+   * identifiable people: never publish an image, publish ids + a script
+   * near-duplicate uploads of one shot (sha256 after download)

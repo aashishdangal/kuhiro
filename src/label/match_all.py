@@ -201,6 +201,7 @@ def resolve_position(
     own_gps: dict[str, tuple[float, float]],
     mapillary_gps: dict[str, tuple[float, float]],
     config: dict,
+    extra_gps: dict[str, tuple[float, float]] | None = None,
 ) -> tuple[float | None, float | None, str, str]:
     """Return (lat, lon, position_source, problem) for one photo.
 
@@ -221,6 +222,11 @@ def resolve_position(
         )
         if found:
             return found[0], found[1], "photo_metadata", ""
+    elif extra_gps and photo["id"] in extra_gps:
+        # Datasets that carry their own per-photo position (web archives, D68). The caller
+        # records separately whether that position came from EXIF GPS or a typed-in page.
+        found = extra_gps[photo["id"]]
+        return found[0], found[1], "photo_metadata", ""
 
     site = (config.get("sites") or {}).get(photo["site"])
     if site:
@@ -357,6 +363,7 @@ def label_photo(
     config: dict,
     own_gps: dict[str, tuple[float, float]],
     mapillary_gps: dict[str, tuple[float, float]],
+    extra_gps: dict[str, tuple[float, float]] | None = None,
 ) -> tuple[dict[str, str], list[dict[str, str]]]:
     """Label one photo. Returns its label row and one row per candidate considered."""
     row = {col: "" for col in LABEL_COLUMNS}
@@ -375,7 +382,7 @@ def label_photo(
     })
 
     latitude, longitude, position_source, problem = resolve_position(
-        photo, own_gps, mapillary_gps, config
+        photo, own_gps, mapillary_gps, config, extra_gps
     )
     row["position_source"] = position_source
     row["site_registered"] = str(

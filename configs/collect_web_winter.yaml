@@ -1,0 +1,86 @@
+# Historical winter photos of the Kathmandu Valley from Wikimedia Commons.
+# Used by:
+#   python -m src.ingest.fetch_commons   --config configs/collect_web_winter.yaml  # metadata, resumable
+#   python -m src.ingest.web_photos      --config configs/collect_web_winter.yaml  # normalise + verify
+#   python -m src.label.match_web        --config configs/collect_web_winter.yaml  # label + report
+#   python -m src.ingest.download_web_photos --config configs/collect_web_winter.yaml --limit 20
+#
+# Purpose (log.md D66, D68): the clear-day failure is a calendar problem - zero January
+# observations, 13 groups >= 100 ug/m3. Commons holds openly licensed, geotagged photos from
+# winters with official hourly PM2.5 (US Embassy 2017-2026, Phora Durbar 2017-2025, DoENV
+# 2019-2020).
+#
+# SELECTION IS BY PLACE AND DATE, NEVER BY APPEARANCE. The search is a geographic sweep, so a
+# clear-looking photo on a bad day is collected exactly like a smoggy one. Picking photos
+# because they LOOK hazy would select on the outcome: the model would learn "hazy-looking
+# means high" from a set filtered for haze, and humid low-PM haze (rho(RH, PM2.5) = -0.62
+# here, D56) would be mislabelled by eye. The category route below exists only because it
+# was asked for; its rows are tagged found_by=category and must be excluded from any
+# reported evaluation.
+
+commons:
+  api: https://commons.wikimedia.org/w/api.php
+  # Generic client name: no personal details in requests to outside services.
+  user_agent: "kuhiro-air-quality-research/0.1 (non-commercial academic research)"
+  min_interval_s: 1.0        # one request a second; Commons answers 429 when pushed
+  max_retries: 6
+  geosearch_limit: 500       # the API's hard cap per query; a full answer means "subdivide"
+  initial_radius_m: 2000     # tile radius at the top level
+  min_radius_m: 125          # below this a still-full tile is recorded as truncated
+  imageinfo_batch: 25        # pageids per imageinfo request (EXIF makes answers large)
+  thumb_width: 1024          # plan 8 / 12: 1024 px only
+  # Appearance-selected route. Missing categories return nothing, harmlessly.
+  categories:
+    - Category:Air pollution in Kathmandu
+    - Category:Air pollution in Nepal
+    - Category:Smog in Nepal
+    - Category:Haze in Nepal
+    - Category:Fog in Kathmandu
+    - Category:Fog in Nepal
+
+# Search area: the union of 5 km circles around every OFFICIAL station inside the valley
+# bbox, read from the station tables. 5 km is the plan's labelling radius (section 4).
+search:
+  radius_km: 5.0
+  kathmandu_valley_bbox: [85.20, 27.60, 85.45, 27.80]
+  station_tables:
+    - data/interim/stations.csv
+    - data/interim/doenv_stations.csv
+
+# What counts as a usable winter photo.
+selection:
+  winter_months: [12, 1, 2]          # local months (plan 7.3 season definition)
+  min_year: 2017                     # official hourly PM2.5 starts 2017-03 (AirNow)
+  min_sun_elevation_deg: 5.0         # plan 7.1.1
+  image_mimes: [image/jpeg, image/png, image/tiff, image/webp]
+  high_pm_ugm3: 100.0                # the section 12 clear-day threshold
+
+# Licences we will download. Everything else is kept as metadata only, never fetched.
+licences:
+  allowed_prefixes: ["CC0", "CC BY", "CC-BY", "Public domain", "PD", "No restrictions"]
+  # Explicitly refused even if a prefix matched (e.g. "CC BY-NC" is fine for research but
+  # we keep the gate strict and say so; flip only by a log.md decision).
+  refused_substrings: ["Fair use", "All rights reserved", "Copyrighted free use"]
+
+# Phones set their clocks from the network, so a phone photo that also carries EXIF GPS is
+# taken as local Nepal time with reasonable confidence ("probable"). A DSLR clock is set by
+# hand - often to a visitor's home zone - and is "unverified" without an explicit offset.
+phones:
+  makes: [apple, samsung, xiaomi, redmi, poco, oneplus, huawei, honor, oppo, vivo, realme,
+          google, motorola, nokia, hmd global, lge, infinix, tecno, itel, asus_phone]
+  # Make strings shared with cameras count as phones only with a phone model prefix.
+  model_prefixes:
+    sony: ["XQ-", "SO-", "G8", "H8", "J8", "J9", "F5", "F8"]
+    asus: ["ASUS_", "Zenfone"]
+    lg: ["LG-", "LM-"]
+
+output:
+  raw_dir: data/raw/web_photos/commons            # append-only API caches
+  meta_csv: data/interim/web_photos/commons_meta.csv
+  labels_csv: data/processed/web_winter_labels.csv          # verified + probable
+  unverified_csv: data/processed/web_winter_unverified.csv  # kept apart, never pooled
+  report: data/web_winter_report.txt
+  images_dir: data/raw/photos/commons                       # verified + probable
+  unverified_images_dir: data/raw/photos/commons_unverified # separate folder on purpose
+
+label_config: configs/label_all.yaml   # the D52 labeller's rules, inherited unchanged
