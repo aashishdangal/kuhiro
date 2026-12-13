@@ -80,6 +80,9 @@ CANDIDATES_PATH = Path("data/processed/label_sources.csv")
 
 OWN_META_PATH = Path("data/interim/own_photo_meta.csv")
 MAPILLARY_META_PATH = Path("data/interim/mapillary_meta.csv")
+#: Per-photo position for `commons` (D69): EXIF GPS for every photo that can enter the
+#: manifest, because only the probable/verified grades can, and both require EXIF GPS.
+COMMONS_META_PATH = Path("data/interim/web_photos/commons_meta.csv")
 
 #: Rank of each tier letter, best first. A photo with no tier is not labelled at all.
 TIER_RANK = {"A": 0, "B": 1, "C": 2, "L": 3}
@@ -499,6 +502,7 @@ def run(
     datasets: list[str] | None = None,
     own_meta_path: Path = OWN_META_PATH,
     mapillary_meta_path: Path = MAPILLARY_META_PATH,
+    commons_meta_path: Path = COMMONS_META_PATH,
 ) -> tuple[dict, list[dict[str, str]]]:
     """Label every selected photo in the manifest. Returns a summary and the label rows."""
     paths = paths or {
@@ -512,6 +516,7 @@ def run(
     adapters = build_sources(config, paths)
     own_gps = load_positions(own_meta_path, "id")
     mapillary_gps = load_positions(mapillary_meta_path, "image_id")
+    commons_gps = load_positions(commons_meta_path, "photo_id")
 
     # Pretraining sets ship their own labels and are never matched here (CLAUDE.md D22).
     self_labelled = set(config.get("datasets_to_label")
@@ -526,7 +531,8 @@ def run(
     label_rows: list[dict[str, str]] = []
     candidate_rows: list[dict[str, str]] = []
     for photo in photos:
-        row, candidates = label_photo(photo, adapters, config, own_gps, mapillary_gps)
+        row, candidates = label_photo(photo, adapters, config, own_gps, mapillary_gps,
+                                      commons_gps)
         label_rows.append(row)
         candidate_rows += candidates
 

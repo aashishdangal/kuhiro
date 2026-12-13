@@ -1,0 +1,26 @@
+News photos of air pollution - collection report (grade: news; NEVER trained on)
+generated 2026-12-13 13:04 by src.ingest.fetch_news
+
+  onlinekhabar_en: articles                   59
+  onlinekhabar_en: relevant articles          38
+  onlinekhabar_en: not about valley air       21
+  nepalitimes: articles                       97
+  nepalitimes: relevant articles              93
+  nepalitimes: not about valley air            4
+  leads: story pages                          10
+  leads: images kept                          91
+  leads: agency pages, metadata only           5
+  leads: duplicate image, kept once           20
+
+  images collected                           539
+  downloaded                                 512
+  flagged as file photos                      31
+  not flagged (date still unproven)          508
+    with an official day mean for the article date   433
+    article day >= 100 ug/m3                          93
+
+  Not flagged does NOT mean taken that day: most outlets give no upload date
+  finer than a month, and none give a capture time. Day labels here are context,
+  not ground truth.
+
+  file-photo evidence: uploaded 27, caption 4

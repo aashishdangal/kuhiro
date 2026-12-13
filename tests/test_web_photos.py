@@ -268,3 +268,189 @@ def test_download_gate_and_paths(tmp_path):
                                   "thumb_url": "https://x/1024px-a.JPG?x=1"}).name == "commons_1.jpg"
     assert target_path(tmp_path, {"photo_id": "commons_2",
                                   "thumb_url": "https://x/a.svg.png"}).suffix == ".png"
+
+
+# --- review + manifest entry (D69) ----------------------------------------------------
+
+from pathlib import Path  # noqa: E402
+
+from src.ingest.add_web_photos import manifest_row, select  # noqa: E402
+from src.ingest.manifest import validate_row  # noqa: E402
+from src.ingest.review_photos import load_decisions, record  # noqa: E402
+
+
+def test_review_log_appends_and_newest_decision_wins(tmp_path):
+    log = tmp_path / "review.csv"
+    record("commons_1", "4", people=False, path=log)
+    record("commons_1", "1", people=True, path=log)      # changed my mind
+    record("commons_2", "3", people=False, path=log)
+    assert len(log.read_text(encoding="utf-8").strip().splitlines()) == 4  # header + 3, nothing rewritten
+    d = load_decisions(log)
+    assert d["commons_1"]["decision"] == "keep" and d["commons_1"]["view_type"] == "skyline"
+    assert d["commons_1"]["people"] == "true"
+    assert d["commons_2"]["reason"] == "indoor"
+
+
+def test_review_rejects_unknown_keys(tmp_path):
+    with pytest.raises(ValueError):
+        record("commons_1", "9", people=False, path=tmp_path / "r.csv")
+
+
+def _label(pid, grade="probable"):
+    return {"photo_id": pid, "verification": grade, "taken_at_utc": "2020-01-10T07:15:00Z",
+            "tz_assumed": "true", "camera_make": "samsung", "camera_model": "SM-A505F",
+            "label_group": f"commons:Someone:2020-01-10@2020-01-10T07:00:00Z"}
+
+
+def test_both_gates_must_pass():
+    labels = [_label("a"), _label("b"), _label("c"), _label("d", grade="unverified")]
+    decisions = {"a": {"decision": "keep", "reason": ""},
+                 "b": {"decision": "drop", "reason": "indoor"},
+                 "d": {"decision": "keep", "reason": ""}}           # unverified: never enters
+    kept, why = select(labels, decisions)
+    assert [r["photo_id"] for r in kept] == ["a"]
+    assert why["not reviewed yet"] == 1
+    assert why["dropped in review: indoor"] == 1
+    assert why["not probable/verified"] == 1
+
+
+def test_manifest_row_is_valid_and_groups_by_photographer_day():
+    row = manifest_row(_label("commons_5"), {"view_type": "skyline"},
+                       Path("data/raw/photos/commons/commons_5.jpg"), "ab" * 32)
+    assert validate_row(row) == []
+    assert row["dataset"] == "commons" and row["label_quality"] == "unlabelled"
+    assert row["sequence"] == "commons:Someone:2020-01-10"
+    assert row["path"] == "data/raw/photos/commons/commons_5.jpg"   # forward slashes
+
+
+# --- news photos (D70) ------------------------------------------------------------------
+
+from datetime import date  # noqa: E402
+
+from src.ingest.fetch_news import (  # noqa: E402
+    article_date, file_photo, parse_article, relevant, upload_date,
+)
+
+NEWS_CFG = {"file_photo_words": ["file photo", "archive"], "file_photo_gap_days": 2}
+
+
+def test_upload_dates_from_both_outlets():
+    assert upload_date("https://x/wp-content/uploads/2018/01/a.jpg") == (date(2018, 1, 1), "month")
+    assert upload_date("https://media.x/1/feature_images/20230901060936_abc.jpg") == (date(2023, 9, 1), "day")
+    assert upload_date("https://x/a.jpg") == (None, "")
+
+
+def test_article_date_is_nepal_local():
+    # 20:30 UTC on the 4th is already 02:15 on the 5th in Kathmandu.
+    assert article_date("2023-01-04T20:30:00+00:00")[0] == date(2023, 1, 5)
+    assert article_date("2026-04-23T15:22:38+05:45") == (date(2026, 4, 23), "2026-04-23 15:22")
+    assert article_date("") == (None, "")
+
+
+def test_file_photo_detection():
+    # The real case found while probing: a 2026-04 article with a 2018-01 upload.
+    assert file_photo("", date(2018, 1, 1), "month", date(2026, 4, 23), NEWS_CFG)[0]
+    assert file_photo("", date(2026, 4, 1), "month", date(2026, 4, 23), NEWS_CFG) == (False, "")
+    assert file_photo("", date(2023, 9, 1), "day", date(2025, 10, 23), NEWS_CFG)[0]
+    assert file_photo("", date(2025, 10, 22), "day", date(2025, 10, 23), NEWS_CFG) == (False, "")
+    assert file_photo("Smog over Kathmandu. File photo", None, "", date(2025, 1, 1), NEWS_CFG)[0]
+
+
+def test_parser_reads_meta_figures_and_captions():
+    page = """<html><head><title>T</title>
+      <meta property="og:title" content="Smog chokes Kathmandu">
+      <meta property="og:image" content="/wp-content/uploads/2024/01/smog.jpg">
+      <meta property="article:published_time" content="2024-01-10T09:00:00+05:45"></head>
+      <body><script>var x = "pollution";</script>
+      <figure><img data-src="/wp-content/uploads/2024/01/b.jpg" alt="haze">
+      <figcaption>Haze over the valley. Photo: Ram Shrestha</figcaption></figure>
+      <p>Kathmandu air quality is hazardous.</p></body></html>"""
+    a = parse_article(page, "https://english.onlinekhabar.com/x.html")
+    assert a["title"] == "Smog chokes Kathmandu"
+    assert a["images"][0]["src"] == "https://english.onlinekhabar.com/wp-content/uploads/2024/01/smog.jpg"
+    assert a["images"][1]["caption"].startswith("Haze over the valley")
+    assert "var x" not in a["text"]
+    rules = {"place": ["kathmandu"], "air": ["air quality"], "exclude_title": ["delhi"]}
+    assert relevant(a, rules)
+    assert not relevant(a | {"title": "Delhi smog"}, rules)
+
+
+def test_furniture_filter_checks_the_file_name_not_the_path():
+    from src.ingest.fetch_news import image_ok
+    outlet = {"image_hosts": ["english.onlinekhabar.com/wp-content/uploads"]}
+    cfg = {"skip_image_substrings": ["ads", "logo", "author"]}
+    # "uploads" contains "ads": this rejected every Onlinekhabar photo once.
+    assert image_ok("https://english.onlinekhabar.com/wp-content/uploads/2021/01/IMG_8744-1024x683.jpg", outlet, cfg)
+    assert not image_ok("https://english.onlinekhabar.com/wp-content/uploads/2021/01/site-logo.png", outlet, cfg)
+    assert not image_ok("https://english.onlinekhabar.com/wp-content/themes/x/img/author-img.png", outlet, cfg)
+
+
+def test_news_items_sort_by_pm_and_unknown_last(tmp_path):
+    from src.ingest.review_photos import load_news_items
+    img = tmp_path / "a.jpg"; img.write_bytes(b"x")
+    table = tmp_path / "news.csv"
+    cols = ["photo_id", "file", "pm25_article_day", "article_date", "article_title",
+            "article_url", "outlet", "file_photo", "caption"]
+    rows = [["n1", str(img), "50", "2021-03-01", "t", "u1", "nt", "false", ""],
+            ["n2", str(img), "", "2021-03-02", "t", "u2", "nt", "true", ""],
+            ["n3", str(img), "200", "2021-03-03", "t", "u3", "nt", "false", ""],
+            ["n4", "", "300", "2021-03-04", "t", "u4", "nt", "false", ""]]   # not downloaded
+    table.write_text("\n".join([",".join(cols)] + [",".join(r) for r in rows]) + "\n", encoding="utf-8")
+    items = load_news_items(table)
+    assert [it["photo_id"] for it in items] == ["n3", "n1", "n2"]
+    assert "FILE PHOTO" in items[2]["camera"]
+
+
+def test_aqi_quotes_and_note():
+    from src.ingest.fetch_news import aqi_quoted
+    from src.ingest.review_photos import news_pm_note
+    assert aqi_quoted("The AQI reached 320 at Ratnapark, AQI 380 later; AQI 320 again") == "320;380"
+    assert aqi_quoted("PM2.5 was 2021 levels") == ""
+    note = news_pm_note({"aqi_article_day": "162", "pm25_article_day": "77.6", "aqi_peak_hour": "210",
+                         "aqi_doenv_valley_max": "190", "doenv_valley_max_station": "Ratnapark",
+                         "aqi_quoted_in_article": "320;380"})
+    assert "day mean AQI 162 (78" in note and "worst hour AQI 210" in note
+    assert "Ratnapark" in note and "article says AQI 320 / 380" in note
+    assert news_pm_note({}) == "no station data for the article date"
+
+
+# --- hand-supplied leads (D70 addendum) -------------------------------------------------
+
+def test_whatsapp_filename_time():
+    from src.ingest.fetch_news import filename_time
+    url = "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/news/WhatsAppImage20261209at45300PM-1796814845.jpg"
+    assert filename_time(url) == datetime(2026, 12, 9, 16, 53, 0)
+    assert filename_time("https://x/uploads/WhatsApp Image 2025-01-21 at 09.15.02 AM.jpg") == datetime(2025, 1, 21, 9, 15, 2)
+    assert filename_time("https://x/uploads/IMG_1234.jpg") is None
+
+
+def test_lead_images_same_site_content_only_and_cut_at_related():
+    from src.ingest.fetch_news import lead_images
+    page = ('<img src="https://assets-cdn.kathmandupost.com/uploads/source/news/a.jpg">'
+            '<img src="https://jcss-cdn.kathmandupost.com/assets/images/logo.png">'
+            '<img src="https://openweathermap.org/img/w/01d.png">'
+            '<img src="https://assets-cdn.kathmandupost.com/uploads/source/news/b.jpg?w=900">'
+            '<h2>Related News</h2><img src="https://assets-cdn.kathmandupost.com/uploads/source/news/c.jpg">')
+    cfg = {"lead_cut_markers": ["Related News"], "skip_image_substrings": ["logo"], "lead_max_images": 40}
+    got = lead_images(page, "https://kathmandupost.com/visual-stories/x", cfg)
+    assert got == ["https://assets-cdn.kathmandupost.com/uploads/source/news/a.jpg",
+                   "https://assets-cdn.kathmandupost.com/uploads/source/news/b.jpg"]
+
+
+def test_agency_metadata_reads_date_taken():
+    from src.ingest.fetch_news import agency_metadata
+    page = ('<meta property="og:description" content="Air pollution rises in Kathmandu">'
+            '<meta property="og:image" content="https://www.nurphoto.com/photo/1/picture/photo">'
+            '<div>Date taken</div> <div>10 December 2026</div><div>Location</div>')
+    meta = agency_metadata(page)
+    assert meta["date_taken"] == "10 December 2026"
+    assert meta["caption"] == "Air pollution rises in Kathmandu"
+
+
+def test_lead_date_prefers_list_then_url_then_metadata():
+    from src.ingest.fetch_news import lead_publication_date
+    kp = "https://kathmandupost.com/visual-stories/2026/12/09/kathmandu-under-a-veil-of-haze"
+    # The Kathmandu Post's metadata placeholder must never win over the URL.
+    assert lead_publication_date({}, kp, "2015-02-05T00:00:00+05:45")[0] == date(2026, 12, 9)
+    assert lead_publication_date({"published": "2026-12-08"}, kp, "")[2] == "lead_list"
+    assert lead_publication_date({}, "https://x/story/1", "2025-01-21T10:00:00+05:45")[2] == "page_metadata"

@@ -1,0 +1,121 @@
+# Nepali news photos of air pollution (log.md D70).
+# Used by:
+#   python -m src.ingest.fetch_news --config configs/collect_news.yaml          # articles + images
+#   python -m src.ingest.fetch_news --config configs/collect_news.yaml --no-images
+#
+# STATUS OF THIS DATA: grade "news", always. Kept apart from everything else, NEVER in the
+# manifest, NEVER trained on, NEVER redistributed. Reasons (D70):
+#   * copyright: all rights reserved (staff photographers / agencies). Downloaded at the
+#     user's explicit decision for private, non-commercial research only.
+#   * no capture time: the outlets strip EXIF (checked: 0 of 2 sample images had any).
+#     The article's publication date is the only date, and only an upper bound on capture.
+#   * file photos: a 2026-04 Onlinekhabar article used a 2018-01 upload; a 2025-10 Nepali
+#     Times article used a 2023-09 image. Detected from upload dates where possible.
+#   * selection on the outcome: an editor picks the haziest frame because the story is about
+#     bad air.
+#
+# Outlets were chosen by what their robots.txt allows (checked 2026-12-13):
+#   english.onlinekhabar.com   allows; tag pages work
+#   nepalitimes.com            allows; tag pages work
+#   kathmandupost.com          allows, but serves one JavaScript shell for every URL: no
+#                              articles readable without a browser. Skipped.
+#   thehimalayantimes.com      tag pages redirect to /search, which robots.txt disallows. Skipped.
+#   myrepublica.nagariknetwork.com  403 to non-browser clients. Skipped, not circumvented.
+
+user_agent: "kuhiro-air-quality-research/0.1 (non-commercial academic research)"
+min_interval_s: 2.0          # news sites are small servers; be slow
+max_pages_per_tag: 20        # stops earlier at the first 404
+max_images_per_article: 8
+
+outlets:
+  onlinekhabar_en:
+    base: https://english.onlinekhabar.com
+    tag_url: "{base}/tag/{tag}/page/{page}"
+    tags: [air-pollution, air-quality, pollution]
+    article_pattern: '^https://english\.onlinekhabar\.com/[a-z0-9\-]+\.html$'
+    image_hosts: [english.onlinekhabar.com/wp-content/uploads]
+  nepalitimes:
+    base: https://nepalitimes.com
+    tag_url: "{base}/tag/{tag}?page={page}"
+    tags: [air-pollution, pollution, air-quality]
+    article_pattern: '^https://nepalitimes\.com/(?:[a-z\-]+/)?[a-z0-9\-]{12,}$'
+    image_hosts: [media.nepalitimes.com]
+
+# An article is kept only if its text is about the valley's air, not Delhi's or Lahore's.
+relevance:
+  place: [kathmandu, valley, lalitpur, bhaktapur, patan, nepal]
+  air: [pollution, pm2.5, pm 2.5, aqi, air quality, smog, haze, smoke, particulate]
+  exclude_title: [delhi, lahore, beijing, dhaka]
+
+# Images whose URL contains any of these are page furniture, not photographs.
+skip_image_substrings: [logo, icon, avatar, favicon, ads, banner, sprite, placeholder,
+                        gravatar, author, profile, thumb-, 150x150, 300x300]
+
+# Captions that admit reuse.
+file_photo_words: [file photo, file image, file pic, archive, representational, representative image]
+
+# A photo uploaded more than this many days before the article is treated as a file photo.
+file_photo_gap_days: 2
+
+# Day-level context labels: official AirNow stations only (the valley's two reference
+# monitors). A news photo can never carry an hourly label.
+label_stations: ["3459", "3460"]
+# Articles often quote the worst station in the city, which the two AirNow monitors may not
+# see, so the highest DoENV daily mean in the valley is shown beside them (2016-08 to 2024-12).
+doenv_valley_stations: [Ratnapark, Pulchowk, Shankhapark, Bhaisepati, Bhaktapur, Khumaltar,
+                        Kirtipur, TU]
+
+output:
+  raw_dir: data/raw/news                    # tag pages + article HTML, append-only
+  images_dir: data/raw/photos/news          # separate from every trainable photo
+  table: data/processed/news_photos.csv
+  report: data/news_report.txt
+
+# ---------------------------------------------------------------------------------------
+# Hand-supplied leads (user, 2026-12-13; `published` = date stated in the user's list): photo stories found outside the tag crawl.
+# robots.txt allows every URL below (checked 2026-12-13), and each page is readable without
+# a browser. Same status as everything else here: grade "news", never trained on.
+#
+# NurPhoto is a commercial agency that SELLS these exact images (from EUR 35); its pages load
+# only watermarked previews through JavaScript. Its pages are read for METADATA ONLY - date
+# taken, photographer, caption - and no image is fetched. Licensing them is the user's call.
+metadata_only_domains: [nurphoto.com]
+
+lead_min_edge_px: 500        # smaller images are icons, logos and related-story thumbnails
+lead_max_images: 40
+# Gallery images come before these markers; what follows is sidebars and related stories.
+lead_cut_markers: ["Related News", "Related Stories", "Most Read", "Also Read", "Trending",
+                   "You may also like", "More from", "related-news", "most-read"]
+
+leads:
+  - {published: "2026-12-09", url: "https://kathmandupost.com/visual-stories/2026/12/09/kathmandu-under-a-veil-of-haze",
+     publication: The Kathmandu Post, photographer: Dipesh Darshandhari,
+     note: "article reports haze around 4:45 pm", priority: high}
+  - {published: "2026-01-11", url: "https://www.nurphoto.com/gallery/611494", publication: NurPhoto,
+     photographer: Safal Prakash Shrestha, priority: high}
+  - {published: "2026-01-24", url: "https://www.nurphoto.com/gallery/613622", publication: NurPhoto,
+     photographer: Subaas Shrestha, priority: high}
+  - {published: "2026-01-28", url: "https://english.nepalnews.com/s/gallery/rain-in-kathmandu-snow-in-high-hills-as-air-quality-worsens-photo-feature/",
+     publication: Nepal News, photographer: "", note: "rain day; smog over Bagmati corridor", priority: high}
+  - {published: "2025-04-02", url: "https://kathmandupost.com/visual-stories/2025/04/02/kathmandu-shrouded-in-thick-haze",
+     publication: The Kathmandu Post, photographer: "", priority: medium}
+  - {published: "2026-04-26", url: "https://kathmandupost.com/visual-stories/2026/04/26/kathmandu-shrouded-in-haze-as-pollution-spikes",
+     publication: The Kathmandu Post, photographer: "", note: "article reports AQI 192", priority: medium}
+  - {published: "2024-11-28", url: "https://kathmandupost.com/visual-stories/2024/11/28/smog-shrouds-kathmandu-skies-obscuring-hills-and-mountains",
+     publication: The Kathmandu Post, photographer: Safal Prakash Shrestha,
+     note: "article reports PM2.5 155 ug/m3", priority: medium}
+  - {published: "2025-01-21", url: "https://english.ratopati.com/story/38612", publication: Ratopati, photographer: "", priority: medium}
+  - {published: "2022-03-30", url: "https://english.ratopati.com/story/24145/pollution-kathmandu-valley-smog-photos",
+     publication: Ratopati, photographer: "", priority: low}
+  - {published: "2026-12-09", url: "https://ekantipur.com/photo_feature/2026/12/09/en/kathmandu-shrouded-in-fog-photos-18-38.html",
+     publication: eKantipur, photographer: Dipesh Darshandhari, note: "article describes AQI 159", priority: high}
+  - {published: "2026-01-28", url: "https://ekantipur.com/photo_feature/2026/01/28/en/kathmandu-is-drenched-in-smoke-due-to-climate-change-photos-11-20.html",
+     publication: eKantipur, photographer: Suryams Upreti,
+     note: "dense fog/cloud also reported: not all images are pollution", priority: medium}
+  - {published: "2026-12-10", url: "https://www.nurphoto.com/gallery/661897", publication: NurPhoto, photographer: Ambir Tolang, priority: high}
+  - {published: "2026-12-10", url: "https://www.nurphoto.com/photo/14617789", publication: NurPhoto, photographer: Ambir Tolang, priority: high}
+  - {published: "2026-01-11", url: "https://www.nurphoto.com/photo/13181333", publication: NurPhoto,
+     photographer: Safal Prakash Shrestha, priority: high}
+  - {published: "2026-11-27", url: "https://nepalitimes.com/its-that-time-of-the-year-again/", publication: Nepali Times,
+     photographer: Rameshwar Bohara,
+     note: "comparison photos taken Monday and Wednesday morning; exact dates unconfirmed", priority: high}

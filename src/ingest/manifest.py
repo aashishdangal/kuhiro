@@ -52,6 +52,11 @@ DATASETS: dict[str, str] = {
     "own": "test",
     "webcam": "train",          # fixed cameras, once permission is granted (plan 11.1)
     "station_camera": "train",  # weather/observatory cameras, by data request (plan 11.2)
+    # Historical winter photos from Wikimedia Commons (log.md D68, D69): handheld, mostly
+    # phone, valley only. Only the "probable" grade that passed the by-eye review enters
+    # (src/ingest/add_web_photos.py); unverified photos never do. One uploader supplies
+    # ~43% of the groups, so splits must group by photographer as well as by day.
+    "commons": "train",
     "pm25vision": "pretrain",
     "traqid": "pretrain",
     "india_nepal": "pretrain",  # deduplicate first: ~125 distinct photos, forecast labels (D6)
@@ -87,7 +92,7 @@ VIEW_TYPES = {"galli", "street", "open", "skyline", "unknown"}
 # Datasets we label ourselves, so the manifest carries no tier at ingest: it says
 # "unlabelled" until the labeller runs and writes the earned tier back. The pretraining
 # sets ship their own labels and are allowed a tier straight away.
-SELF_LABELLED = {"own", "mapillary", "webcam", "station_camera"}
+SELF_LABELLED = {"own", "mapillary", "webcam", "station_camera", "commons"}
 
 # Tiers the labeller can assign to a photo we label ourselves. Tier D is deliberately
 # absent: a daily mean or forecast value is only ever a pretraining label, so a photo we

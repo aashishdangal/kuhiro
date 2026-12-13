@@ -15,7 +15,7 @@ kathmandu_valley_bbox: [85.20, 27.60, 85.45, 27.80]
 
 # Datasets we label ourselves. The pretraining sets (pm25vision, traqid, india_nepal) ship
 # their own labels and are never matched here (D22).
-datasets_to_label: [own, mapillary, webcam, station_camera]
+datasets_to_label: [own, mapillary, webcam, station_camera, commons]   # commons: D69
 
 # Letter for a daily-mean label. It is deliberately NOT one of A/B/C/L: D46 declared daily
 # a separate, weaker tier, and the point is that it stays separable and never gets pooled.
