@@ -1,0 +1,23 @@
+% Shared preamble for the paper and for building single sections on their own.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{xspace}
+\usepackage{siunitx}
+\sisetup{range-phrase = {\,--\,}, range-units = single, detect-all}
+
+% PM2.5 with a proper subscript, written once so every section spells it the same way.
+\newcommand{\pmtf}{PM\textsubscript{2.5}}
+
+% The concentration unit, written once.
+%
+% Why not siunitx's \micro: T1 Computer Modern has no micro sign, so
+% \qty{16.65}{\micro\gram\per\cubic\metre} printed "16.65 tg m^-3" - a cedilla-t
+% where the mu should be. siunitx 3.0.49 has no text-micro key to fix it either.
+% The maths mu is in every CM/Latin Modern install, so the unit is built from that.
+% Verified by rendering the page and reading it, not by assuming it compiled.
+% \xspace: without it TeX swallows the space after the macro and prints
+% "16.65 ug m^-3mean absolute error".
+\newcommand{\ugm}{\ensuremath{\mu\mathrm{g/m^{3}}}\xspace}

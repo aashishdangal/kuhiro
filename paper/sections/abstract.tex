@@ -1,0 +1,45 @@
+% Abstract. Every number here is read from a committed experiment artifact:
+%   experiments/20261213-photo-baselines-v2/metrics.json   (git 667eea0, 544 groups)
+%   experiments/20261213-finetune-v2-seeds/summary.json    (3 seeds)
+%   experiments/20261213-noise-ceiling/                    (label-noise floor, D89)
+%   experiments/20261213-photo-baselines-v2/oof_predictions.csv (target distribution,
+%       544 groups: median 30.0, IQR 16.6-51.7, max 296.0 ug/m3)
+% Scope of the central claim narrowed and the convergence with Nathvani et al. 2023
+% (Sci Total Environ 903:166168) added after the related-work audit, 2026-12-14:
+% see paper/sections/related_work_audit.md, points 3 and 7.
+% Do not edit a figure here without changing it there first.
+
+\begin{abstract}
+Haze leaves a direct optical signature in photographs, and photographs are far more
+widely available than air-quality monitors, which makes image-based \pmtf{} estimation
+an attractive route to dense air-quality information in countries with sparse networks.
+We tested that route for Nepal. The optical signal is real, but it is not separable from
+the meteorology that accompanies it: a weather-only model predicts \pmtf{} better, and
+street-level photographs collected across many locations add nothing measurable to it.
+The one earlier study to test spatial generalisation directly reports the same collapse
+at locations unseen in training.
+
+We build a reproducible national dataset of \num{4520} photographs spanning
+\numrange{2017}{2026} (dataset snapshot, December 2026), drawn from Mapillary
+street-level imagery, openly licensed photographs and handheld smartphone captures,
+each matched to the nearest regulatory or low-cost \pmtf{} monitor within
+\qty{5}{\kilo\metre} and to ERA5 reanalysis weather, with full provenance recorded per
+label. The unit of analysis is the \emph{label group}, one sequence-hour, rather than
+the frame, because frames taken minutes apart share a single label: the \num{4520}
+photographs reduce to \num{544} independent observations, and every split is by day and
+by group under month-block cross-validation. Median \pmtf{} is \num{30}\,\ugm with an
+interquartile range of \numrange{16.6}{51.7}, which bears on comparison with errors
+reported for heavily polluted cities. We also measure the ceiling the task imposes on
+itself: co-located monitors in this network disagree by \numrange{7.5}{10.7}\,\ugm,
+bounding what any model trained against them can achieve.
+
+Meteorology alone reaches \num{16.65}\,\ugm mean absolute error and Spearman
+$\rho = 0.76$, within roughly twice that floor, and a \qty{19}{\percent} improvement on
+a seasonal climatology. Hand-crafted haze descriptors and a fine-tuned ResNet-50 each
+track \pmtf{} on their own, but adding either to the meteorological model changes error
+by \num{0.43}\,\ugm (95\% day-level bootstrap interval \numrange{-0.70}{1.87}).
+A weather-only baseline is therefore a necessary control for any image-based
+air-quality claim, and we are not aware of one being reported in this literature. The
+clearest gains available now lie in denser reference monitoring rather than in larger
+image collections.
+\end{abstract}

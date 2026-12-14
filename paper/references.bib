@@ -1,0 +1,98 @@
+% Bibliography for paper 1.
+% Entries below were VERIFIED against the paper's own text during the related-work
+% audit of 2026-12-14 (paper/sections/related_work_audit.md). Do not add an entry here
+% from a search snippet: that audit caught a search result that returned a completely
+% different paper under the requested title.
+
+@article{liu2016particle,
+  author  = {Liu, Chenbin and Tsow, Francis and Zou, Yi and Tao, Nongjian},
+  title   = {Particle Pollution Estimation Based on Image Analysis},
+  journal = {PLoS ONE},
+  volume  = {11},
+  number  = {2},
+  pages   = {e0145955},
+  year    = {2016},
+  doi     = {10.1371/journal.pone.0145955},
+  note    = {Founding paper. Fixed scenes in Beijing, Shanghai, Phoenix; 2-fold random
+             CV; humidity added to image features but never run alone; R2 0.65 in
+             Beijing vs 0.22 in Phoenix.}
+}
+
+@inproceedings{zhu2019image,
+  author    = {Zhu, Zanbo and Zhao, Ruobing and Ni, Jianyuan and Zhang, Jing},
+  title     = {Image and Spectrum Based Deep Feature Analysis for Particle Matter
+               Estimation with Weather Information},
+  booktitle = {2019 IEEE International Conference on Image Processing (ICIP)},
+  pages     = {3427--3430},
+  year      = {2019},
+  publisher = {IEEE},
+  isbn      = {978-1-5386-6249-6},
+  url       = {https://par.nsf.gov/servlets/purl/10114065},
+  note      = {1460-image Beijing benchmark; 4-fold random CV. States that fog and high
+               PM2.5 cannot be separated from image features alone, then adds humidity
+               to the image model without testing weather by itself.}
+}
+
+@article{nathvani2023beyond,
+  author  = {Nathvani, Ricky and Vishwanath, D. and Clark, Sierra N. and Alli, Abosede S.
+             and Muller, Emily and Caste, Henri and Bennett, James E. and Nimo, James
+             and Moses, Josephine Bedford and Baah, Solomon and Hughes, Allison and
+             Suel, Esra and Metzler, Antje Barbara and Rashid, Theo and Brauer, Michael
+             and Baumgartner, Jill and Owusu, George and Agyei-Mensah, Samuel and
+             Arku, Raphael E. and Ezzati, Majid},
+  title   = {Beyond here and now: evaluating pollution estimation across space and time
+             from street view images with deep learning},
+  journal = {Science of The Total Environment},
+  volume  = {903},
+  pages   = {166168},
+  year    = {2023},
+  doi     = {10.1016/j.scitotenv.2023.166168},
+  note    = {THE key precedent. 1.6M images, 145 sites, Accra. Runs a null-model
+             benchmark and splits by location. PM2.5 accuracy 30-55 percent at a known
+             site falls to 7-20 percent at an unseen one, +0.9 percent over the null.}
+}
+
+@article{ahmed2022aqenet,
+  author  = {Ahmed, Maqsood and Shen, Yonglin and Ahmed, Mansoor and Xiao, Zemin and
+             Cheng, Ping and Ali, Nafees and Ghaffar, Abdul and Ali, Sabir},
+  title   = {{AQE-Net}: A Deep Learning Model for Estimating Air Quality of Karachi City
+             from Mobile Images},
+  journal = {Remote Sensing},
+  volume  = {14},
+  number  = {22},
+  pages   = {5732},
+  year    = {2022},
+  doi     = {10.3390/rs14225732},
+  note    = {1001 hourly frames from one fixed phone; random 70/30 split over them. All
+             four baselines are image models. Claims humidity has no discernible
+             influence on air-pollution photos.}
+}
+
+@article{madokoro2025multimodal,
+  author  = {Madokoro, Hirokazu and Nix, Stephanie},
+  title   = {Multimodal Particulate Matter Prediction: Enabling Scalable and
+             High-Precision Air Quality Monitoring Using Mobile Devices and Deep
+             Learning Models},
+  journal = {Sensors},
+  volume  = {25},
+  number  = {13},
+  pages   = {4053},
+  year    = {2025},
+  doi     = {10.3390/s25134053},
+  note    = {CLIP-based; reports Top-1 accuracy 0.24 and Top-5 0.52. Protocol not yet
+             read in full -- verify before citing anything beyond the abstract.}
+}
+
+% --- NOT VERIFIED. Do not cite until read. ------------------------------------------
+% Mohan, Anju S. and Abraham, Lizy. "An ensemble deep learning approach for air quality
+% estimation in Delhi, India." Earth Science Informatics.
+% DOI 10.1007/s12145-023-01210-5
+% Its meteorology branch is the last plausible weather-only control in this literature.
+% A web search returned arXiv:2210.15923 for this title; that ID is a DIFFERENT paper
+% (DELFI, a station time-series forecaster). Springer version is paywalled.
+%
+% Ma et al. 2025, Lanzhou. Front. Earth Sci. DOI 10.3389/feart.2025.1509489
+% Audited, but its split basis and headline R2 came from a truncated fetch (marked ! in
+% the audit). Verify before citing those figures.
+%
+% AQIFormer, arXiv 2606.07648, ICVGIP 2025. Audited; ablation numbers are summary-only.

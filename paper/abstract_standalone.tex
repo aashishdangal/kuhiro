@@ -1,0 +1,23 @@
+% Builds paper/sections/abstract.tex on its own, for circulating the abstract before the
+% paper exists:  tectonic paper/abstract_standalone.tex
+% The abstract itself is NOT duplicated here - it is \input, so this file and the paper
+% can never drift apart.
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\usepackage[margin=32mm]{geometry}
+\usepackage{parskip}
+
+% Working title. Alternatives considered are in the reply that produced this file;
+% the draft's old title (forecasting, satellite AOD, fixed cameras) describes a study
+% that was never run and must not come back.
+\title{\vspace{-16mm}Does the Photograph Add Anything?\\
+       Image-Based \pmtf{} Estimation Against a\\
+       Weather-Only Baseline in Nepal}
+\author{Aashish Dangal \\ \small Kathmandu University}
+\date{\small Draft, \today}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\input{sections/abstract}
+\end{document}

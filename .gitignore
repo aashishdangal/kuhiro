@@ -28,3 +28,12 @@ temp/
 # Local-only tools (not part of the pipeline)
 src/ingest/tag_mounts.py
 tests/test_tag_mounts.py
+
+# LaTeX build artifacts
+paper/*.log
+paper/*.aux
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc
+paper/*.synctex.gz

@@ -1,0 +1,35 @@
+% Limitations. DRAFT STUB -- created 2026-12-14 to hold the two caveats that came out of
+% the related-work audit (paper/sections/related_work_audit.md, points 3 and 7) plus the
+% sample-size caveat. Not a finished section: the humidity/fog confound, the windscreen
+% subset, the tier-L ceiling at Imadol (D51) and the AQI-method question (D18) still
+% need to be written up here.
+
+\section{Limitations}
+
+\paragraph{Sample size.}
+The unit of analysis is the label group, and there are \num{544} of them. This is a
+small sample for the contrast the paper rests on, and the day-level bootstrap interval
+on the photographic contribution, \numrange{-0.70}{1.87}\,\ugm, is correspondingly wide.
+It spans zero in both directions: the data are consistent with a small positive
+contribution and with a small negative one, and a larger sample would narrow the
+estimate rather than obviously overturn it. The dataset continues to accumulate, and the
+figures reported here are a December 2026 snapshot; we state the cutoff so that later
+counts can be compared against it.
+
+\paragraph{Our imagery is not the imagery of the studies that succeeded.}
+The published image-based estimators that report strong within-site performance almost
+all use a camera fixed in one position, so that the scene is held constant and the air
+is the only thing that varies \citep{liu2016particle, nathvani2023beyond,
+ahmed2022aqenet}. Ours is predominantly street-level imagery captured from moving
+vehicles, much of it through a windscreen, across many locations. That is a
+substantially harder inference problem, and part of the null result reported here may
+reflect the data source rather than the task. This cuts directly against our own
+conclusion and we flag it as the principal threat to it. It is also the clearest
+argument for fixed-camera capture as the next step: one place at many moments, which is
+the configuration under which the optical signal has been most cleanly demonstrated.
+
+\paragraph{Spatial generalisation is a weak test here, not a headline.}
+Outside the Kathmandu Valley there are \num{15} sub-daily label groups in total against
+the valley's \num{454}. Paper~1 is therefore a Kathmandu Valley study with a date-based
+held-out month; any leave-one-city-out figure is a secondary check and is reported with
+its $n$.
