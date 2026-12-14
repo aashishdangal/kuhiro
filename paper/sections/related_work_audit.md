@@ -1,5 +1,14 @@
 # Audit of image-based PM2.5 papers — 2026-12-14
 
+> **What this file is.** Internal working notes, not a section of the paper and not a
+> published critique. It exists so the related-work prose can be checked against what
+> the sources actually say, and so that no number enters the paper unverified. The
+> assessments here are methodological and are about study design, not about the
+> researchers. Several of these papers are careful work that reports its own negative
+> findings plainly, and the strongest of them reaches the same conclusion this project
+> does. Where an arithmetic discrepancy is noted, it is recorded because it affects
+> whether a figure can be cited, not as a criticism of the authors.
+
 Purpose: decide whether the claim "image-based air-quality results are routinely
 reported without a weather-only control, and often without a leak-free split" is
 defensible, or whether it is us mis-remembering the field. Written before any
@@ -62,7 +71,7 @@ Verified `OK`, full text.
   Beijing RMSE 42.69 → 40.43 (R² 0.65 → 0.68); **Shanghai 19.23 → 14.05 (R² 0.57 →
   0.72)**. Table 2, clear vs cloudy days — Beijing 38.90 vs 58.52, Shanghai 13.11 vs
   25.18. **No weather-only baseline**: humidity is only ever added on top of images.
-- **The result nobody quotes:** Phoenix, where PM2.5 spans only 0–40 µg/m³, gets
+- **A result that is rarely quoted:** Phoenix, where PM2.5 spans only 0–40 µg/m³, gets
   **R² = 0.22**. Beijing, spanning 0–340, gets 0.65. The method works where the
   dynamic range is huge and fails where it is not.
 - Solar zenith angle correlates with PM2.5 at DC 0.13 / PC −0.01 — essentially zero.
@@ -84,10 +93,11 @@ Verified `OK`, full text via `pdftotext`. NSF copy: par.nsf.gov/servlets/purl/10
 - **Weather-only baseline: no.** Weather enters only as a "fine regression" refinement
   on top of the four image-feature regressors. Its contribution is reported as 5.5% RMSE,
   never as a model of its own.
-- **They name our exact confound and then do not test it.** Verbatim: "Without humidity
+- **They identify the same confound this project addresses, without testing it directly.** Verbatim: "Without humidity
   weather information, it is very difficult to separate foggy images and images with high
-  PM2.5 concentrations by using only image features." That sentence is the premise of our
-  paper. Having written it, they add humidity to the image model and stop.
+  PM2.5 concentrations by using only image features." That sentence states the premise of our
+  paper. Their response is to add humidity to the image model; a weather-only
+  comparison is not reported.
 - They also report that high-PM2.5 images have the largest errors, blamed on a
   non-uniform PM2.5 distribution — the same failure mode as our ≥100 µg/m³ band.
 
@@ -137,10 +147,10 @@ Verified `OK` (verbatim quotes; Tables 1–2 unreadable in the fetch).
   weather, no time-of-day, no majority class.
 - **Weather:** not an input. Discussed only as affecting photo appearance, with this
   claim: "Humidity, however, has no discernible influence on photos of air pollution,
-  even though it may impact air quality." **Our ρ = −0.62 (D56) is direct evidence
-  against that sentence** — in our data humidity is one of the strongest covariates of
+  even though it may impact air quality." Our ρ = −0.62 (D56) does not agree with
+  that — in our data humidity is one of the strongest covariates of
   PM2.5, with the sign opposite to the naive haze story.
-- **Internal inconsistencies worth noting if cited:** the test set is "a total of 201
+- **Figures that do not reconcile, so take care if citing:** the test set is "a total of 201
   photos", but 30% of 1001 is ~300. The confusion matrix gives AQE-Net 144/201 = 71.6%,
   not the stated 70.1%, and a reported error rate of 0.03 against 57 misclassified
   images. Collection hours are given as both 08:00–18:00 and 07:00–19:00.

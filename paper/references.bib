@@ -4,6 +4,9 @@
 % from a search snippet: that audit caught a search result that returned a completely
 % different paper under the requested title.
 
+%   AUDIT NOTE: Founding paper. Fixed scenes in Beijing, Shanghai, Phoenix; 2-fold
+%   random CV; humidity added to image features but never run alone; R2 0.65 in Beijing
+%   vs 0.22 in Phoenix.
 @article{liu2016particle,
   author  = {Liu, Chenbin and Tsow, Francis and Zou, Yi and Tao, Nongjian},
   title   = {Particle Pollution Estimation Based on Image Analysis},
@@ -12,12 +15,12 @@
   number  = {2},
   pages   = {e0145955},
   year    = {2016},
-  doi     = {10.1371/journal.pone.0145955},
-  note    = {Founding paper. Fixed scenes in Beijing, Shanghai, Phoenix; 2-fold random
-             CV; humidity added to image features but never run alone; R2 0.65 in
-             Beijing vs 0.22 in Phoenix.}
+  doi     = {10.1371/journal.pone.0145955}
 }
 
+%   AUDIT NOTE: 1460-image Beijing benchmark; 4-fold random CV. States that fog and
+%   high PM2.5 cannot be separated from image features alone, then adds humidity to the
+%   image model without testing weather by itself.
 @inproceedings{zhu2019image,
   author    = {Zhu, Zanbo and Zhao, Ruobing and Ni, Jianyuan and Zhang, Jing},
   title     = {Image and Spectrum Based Deep Feature Analysis for Particle Matter
@@ -27,12 +30,12 @@
   year      = {2019},
   publisher = {IEEE},
   isbn      = {978-1-5386-6249-6},
-  url       = {https://par.nsf.gov/servlets/purl/10114065},
-  note      = {1460-image Beijing benchmark; 4-fold random CV. States that fog and high
-               PM2.5 cannot be separated from image features alone, then adds humidity
-               to the image model without testing weather by itself.}
+  url       = {https://par.nsf.gov/servlets/purl/10114065}
 }
 
+%   AUDIT NOTE: THE key precedent. 1.6M images, 145 sites, Accra. Runs a null-model
+%   benchmark and splits by location. PM2.5 accuracy 30-55 percent at a known site
+%   falls to 7-20 percent at an unseen one, +0.9 percent over the null.
 @article{nathvani2023beyond,
   author  = {Nathvani, Ricky and Vishwanath, D. and Clark, Sierra N. and Alli, Abosede S.
              and Muller, Emily and Caste, Henri and Bennett, James E. and Nimo, James
@@ -46,28 +49,27 @@
   volume  = {903},
   pages   = {166168},
   year    = {2023},
-  doi     = {10.1016/j.scitotenv.2023.166168},
-  note    = {THE key precedent. 1.6M images, 145 sites, Accra. Runs a null-model
-             benchmark and splits by location. PM2.5 accuracy 30-55 percent at a known
-             site falls to 7-20 percent at an unseen one, +0.9 percent over the null.}
+  doi     = {10.1016/j.scitotenv.2023.166168}
 }
 
+%   AUDIT NOTE: 1001 hourly frames from one fixed phone; random 70/30 split over them.
+%   All four baselines are image models. Claims humidity has no discernible influence
+%   on air-pollution photos.
 @article{ahmed2022aqenet,
   author  = {Ahmed, Maqsood and Shen, Yonglin and Ahmed, Mansoor and Xiao, Zemin and
              Cheng, Ping and Ali, Nafees and Ghaffar, Abdul and Ali, Sabir},
-  title   = {{AQE-Net}: A Deep Learning Model for Estimating Air Quality of Karachi City
+  title   = {{AQE-Net}: A Deep Learning Model for Estimating Air Quality of {K}arachi {C}ity
              from Mobile Images},
   journal = {Remote Sensing},
   volume  = {14},
   number  = {22},
   pages   = {5732},
   year    = {2022},
-  doi     = {10.3390/rs14225732},
-  note    = {1001 hourly frames from one fixed phone; random 70/30 split over them. All
-             four baselines are image models. Claims humidity has no discernible
-             influence on air-pollution photos.}
+  doi     = {10.3390/rs14225732}
 }
 
+%   AUDIT NOTE: CLIP-based; reports Top-1 accuracy 0.24 and Top-5 0.52. Protocol not
+%   yet read in full -- verify before citing anything beyond the abstract.
 @article{madokoro2025multimodal,
   author  = {Madokoro, Hirokazu and Nix, Stephanie},
   title   = {Multimodal Particulate Matter Prediction: Enabling Scalable and
@@ -78,9 +80,7 @@
   number  = {13},
   pages   = {4053},
   year    = {2025},
-  doi     = {10.3390/s25134053},
-  note    = {CLIP-based; reports Top-1 accuracy 0.24 and Top-5 0.52. Protocol not yet
-             read in full -- verify before citing anything beyond the abstract.}
+  doi     = {10.3390/s25134053}
 }
 
 % --- NOT VERIFIED. Do not cite until read. ------------------------------------------

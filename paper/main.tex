@@ -1,0 +1,29 @@
+% Paper 1, working draft. Build: tectonic main.tex
+% Sections are included as they are written; this file is the only place that
+% decides what is in the draft. abstract_standalone.tex stays as a quick
+% abstract-only build and shares the same preamble and section files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\input{preamble}
+\usepackage[numbers,sort&compress]{natbib}
+
+\title{Does the Photograph Add Anything?\\
+       Image-Based \pmtf{} Estimation Against a\\
+       Weather-Only Baseline in Nepal}
+\author{Aashish Dangal \\ \small Kathmandu University}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+\input{sections/abstract}
+
+% \input{sections/introduction}
+% \input{sections/related_work}
+% \input{sections/data}
+% \input{sections/method}
+% \input{sections/results}
+\input{sections/limitations}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
