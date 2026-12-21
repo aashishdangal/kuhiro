@@ -1,0 +1,12 @@
+# Low-cost -> official PM2.5 correction (D112). Labels are KEPT; match_all adds pm25_ugm3_cal from this.
+# User decision 2026-12-21: calibrate against ALL official monitors together (equal weight each).
+stations: data/interim/stations.csv
+doenv_stations: data/interim/doenv_stations.csv
+openaq_hourly: data/interim/aq_hourly.csv
+doenv_hourly: data/interim/aq_doenv_hourly.csv
+kathmandu_valley_bbox: [85.20, 27.60, 85.45, 27.80]
+max_km: 3.0
+min_pm25: 5.0
+min_pair_hours: 100
+output: data/processed/lowcost_calibration.json
+min_reference_hours: 1000   # equal weight needs enough hours to deserve it (D112: Kirtipur 328 h, one pair)

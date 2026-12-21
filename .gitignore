@@ -37,3 +37,6 @@ paper/*.bbl
 paper/*.blg
 paper/*.toc
 paper/*.synctex.gz
+
+# regenerable intermediate tables (scripts in the same experiment folder)
+experiments/*/pairs.csv

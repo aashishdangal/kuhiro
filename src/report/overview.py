@@ -19,6 +19,7 @@ Everything here is derived. The stores of record are `data/manifest.csv`,
 from __future__ import annotations
 
 import csv
+import shutil
 import statistics
 import subprocess
 import sys
@@ -36,8 +37,8 @@ VALIDATION = Path("data/processed/station_validation.csv")
 MAPILLARY = Path("data/interim/mapillary_meta.csv")
 OUT = Path("docs/data_overview.md")
 
-STORAGE_CEILING_GB = 18.0
-STORAGE_WARN_GB = 16.0
+# D101: no storage ceiling on data/. The report shows use and the drive's free space instead.
+MIN_FREE_GB = 10.0   # same guard the downloaders use (src/ingest/download_web_photos.py)
 
 # Tier letters, in quality order, with what each one actually means (plan 7.5, D23, D46).
 TIERS = [
@@ -149,7 +150,7 @@ def headline(manifest, labels, weather, validation, mapillary_count) -> list[str
         f"| ... of those, sub-daily tiers (A-L) | **{len(honest_groups)}** | the rest are daily means (tier W) and must never be pooled with them |",
         f"| Photos with weather | **{len(with_weather)}** | ERA5 reanalysis, nearest hour |",
         f"| Stations validated | **{len(validation)}** | {passing} pass |",
-        f"| Storage used | **{size:.0f} MB** | of {STORAGE_CEILING_GB * 1024:.0f} MB ceiling ({size / (STORAGE_CEILING_GB * 1024):.1%}) |",
+        f"| Storage used | **{size:.0f} MB** | no cap on data/ (D101); {shutil.disk_usage('.').free / 1024 ** 3:.0f} GB free on the drive |",
     ]
 
 
@@ -714,17 +715,13 @@ def build() -> str:
     for directory in ("data/raw", "data/interim", "data/processed"):
         out.append(f"| `{directory}` | {directory_size_mb(Path(directory)):.0f} MB |")
     total = directory_size_mb(Path("data"))
-    state = (
-        "**over the warn line**"
-        if total > STORAGE_WARN_GB * 1024
-        else "comfortable"
-    )
+    free_gb = shutil.disk_usage(".").free / 1024 ** 3
+    state = "**below the free-space guard - downloads will stop**" if free_gb < MIN_FREE_GB else "fine"
     out += [
         f"| **`data/` total** | **{total:.0f} MB** |",
         "",
-        f"{total / 1024:.2f} GB of a {STORAGE_CEILING_GB:.0f} GB ceiling, warning at "
-        f"{STORAGE_WARN_GB:.0f} GB — {state}. 1024 px images only; the ceiling is never passed "
-        "automatically.",
+        f"{total / 1024:.2f} GB in data/, no cap (D101). {free_gb:.0f} GB free on the drive; downloads "
+        f"stop below {MIN_FREE_GB:.0f} GB free — {state}. 1024 px images only.",
         "",
     ]
     return "\n".join(out) + "\n"

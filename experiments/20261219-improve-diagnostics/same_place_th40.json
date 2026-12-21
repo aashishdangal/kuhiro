@@ -1,0 +1,50 @@
+{
+ "same place <=100 m, within 1 month of year": {
+  "pairs": 143,
+  "locations": 9,
+  "models": {
+   "month_hour_mean": {
+    "concordance": 0.6,
+    "ci95": [
+     0.322,
+     0.849
+    ]
+   },
+   "weather_xgb": {
+    "concordance": 0.648,
+    "ci95": [
+     0.413,
+     0.874
+    ]
+   },
+   "haze_only_xgb": {
+    "concordance": 0.564,
+    "ci95": [
+     0.325,
+     0.79
+    ]
+   },
+   "cnn_pretrained_photo": {
+    "concordance": 0.553,
+    "ci95": [
+     0.304,
+     0.814
+    ]
+   },
+   "haze_weather_xgb": {
+    "concordance": 0.649,
+    "ci95": [
+     0.388,
+     0.886
+    ]
+   },
+   "cnn_pretrained_photo_weather": {
+    "concordance": 0.695,
+    "ci95": [
+     0.415,
+     0.915
+    ]
+   }
+  }
+ }
+}

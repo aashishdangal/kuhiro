@@ -16,3 +16,9 @@ xgboost>=2
 # a plain `pip install torch` gives the CPU-only build:
 #   pip install --index-url https://stable.repo.amd.com/rocm/whl-next/ "torch[device-gfx1201]==2.15.0+rocm10.2.0" "torchvision[device-gfx1201]==0.29.2+rocm10.2.0"
 timm>=1.0
+transformers>=4.45   # CLIP zero-shot view-distance score (D100)
+
+# Kaggle downloads (D103): `kaggle` CLI 2.x reads ~/.kaggle/access_token; it imports `six` without
+# declaring it.
+kaggle>=2.2
+six

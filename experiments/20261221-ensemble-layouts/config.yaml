@@ -1,0 +1,9 @@
+# Weather + CNN ensemble re-scored per fold layout (D104). Single-seed CNNs on every layout.
+baselines_config: configs/photo_baselines_v3.yaml
+frozen_groups: experiments/20261219-photo-baselines-v3/oof_predictions.csv
+output_dir: experiments/20261221-ensemble-layouts
+layouts:
+  layout0_official: {order_seed: null, cnn_oof: experiments/20261219-finetune-v3-seed1/oof_predictions.csv}
+  layout1: {order_seed: 20261220, cnn_oof: experiments/20261221-finetune-v3-layout1/oof_predictions.csv}
+  layout2: {order_seed: 20261221, cnn_oof: experiments/20261221-finetune-v3-layout2/oof_predictions.csv}
+  layout3: {order_seed: 20261222, cnn_oof: experiments/20261221-finetune-v3-layout3/oof_predictions.csv}

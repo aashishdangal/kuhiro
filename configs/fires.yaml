@@ -1,0 +1,9 @@
+# NASA FIRMS active fires (D106). VIIRS on Suomi-NPP: 375 m pixels, ~01:30 and ~13:30 local overpasses,
+# 2012-now, one sensor for the whole 2017-2026 photo period.
+sensor: VIIRS_SNPP
+# west, south, east, north. Nepal (80.0-88.2 E, 26.3-30.5 N) plus ~3-6 degrees upwind:
+# the Indo-Gangetic plain incl. Punjab/Haryana stubble burning (~74-77 E) and Bihar/UP to the south.
+area_wsen: [74.0, 22.5, 92.0, 32.0]
+lookback_days: 7          # features use at most the 168 h before the photo
+pause_seconds: 0.5        # limit is 5000 requests / 10 min; we need a few hundred
+output_dir: data/raw/fires/firms

@@ -140,6 +140,7 @@ def main() -> None:
         "stations": Path("data/interim/stations.csv"), "hourly": Path("data/interim/aq_hourly.csv"),
         "measurements": Path("data/interim/measurements.csv"), "doenv_stations": Path("data/interim/doenv_stations.csv"),
         "daily": Path("data/interim/aq_daily.csv"), "doenv_realtime": Path("data/raw/aqms/opendatanepal_realtime"),
+        "doenv_hourly": Path("data/interim/aq_doenv_hourly.csv"),   # D94
     })
     with Path("data/interim/mapillary_meta.csv").open(newline="", encoding="utf-8") as f:
         frames = [p for p in csv.DictReader(f)

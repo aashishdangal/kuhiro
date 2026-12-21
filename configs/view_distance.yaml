@@ -1,0 +1,13 @@
+# View-distance score per image (D100): CLIP zero-shot, open view vs closed-in scene.
+# A monocular depth model (Depth Anything V2 Small, relative disparity) was tried first and
+# failed the by-eye check: with no fixed scale, vistas scored "near" and dashboards made
+# everything "far" (log.md D100).
+images_from: data/interim/haze_features.csv
+output: data/interim/view_features.csv
+model: openai/clip-vit-base-patch32      # MIT licence (OpenAI CLIP repository)
+far_prompts:
+  - a photo with a distant view of hills, mountains or a city skyline
+  - a wide open view far into the distance
+near_prompts:
+  - a photo of a narrow street closed in by nearby buildings or walls
+  - a close-up view with nothing far away visible

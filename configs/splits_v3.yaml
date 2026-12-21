@@ -1,0 +1,11 @@
+# Split v3 (D97): split v2 rules unchanged (D84), rebuilt on the D94-D96 data: DoENV hourly
+# labels, dated-window exclusions, 3,464 new Mapillary frames. v2 is kept unchanged.
+# Test = own iPhone photos on/after own_test_from. Validation = month-block cross-validation inside the
+# training pool. Deterministic: no random numbers are drawn, so there is no seed to log.
+name: photo_v3
+output_dir: data/splits/photo_v3
+own_test_from: 2026-12-07   # day after the last own photo seen so far (2026-12-06)
+n_folds: 5
+test_buffer_days: 1   # drop training groups within 1 day of any own test photo (same smog episode)
+cv_gap_days: 1        # when fold k validates, drop training groups within 1 day of fold k's days
+high_pm: 100          # ug/m3; folds are balanced on these groups as well as on group count

@@ -1,0 +1,34 @@
+# Split v3 (D97), seed 2 of 3: best CNN (PM25Vision-pretrained, photo+weather), v2 settings unchanged
+# iPhone photos in the training pool. Same checkpoint as D81.
+baselines_config: configs/photo_baselines_v3.yaml   # same rows, folds, gap, smearing, bootstrap
+external_index: data/interim/external/index.csv
+cache_dir: data/interim/cache                     # decoded 224x224 uint8 images, read from disk
+model_dir: data/interim/models
+output_dir: experiments/20261219-finetune-v3-seed2
+backbone: resnet50.a1_in1k
+image_size: 224
+seed: 20262213
+num_workers: 4
+precision: bf16          # bf16 autocast on the GPU; set fp32 if results look unstable
+
+augment:                 # geometry only: colour IS the signal, so no colour jitter
+  crop_scale: [0.80, 1.0]
+  crop_ratio: [0.90, 1.10]
+  hflip: true
+
+pretrain:                # B: photo-only, PM25Vision (+ Dhaka when on disk), tier D labels
+  datasets: [pm25vision, dhaka]
+  epochs: 6
+  batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0001
+
+finetune:                # A: inside each month-block fold
+  inits: [pretrained]                 # the B checkpoint (D81, PM25Vision)
+  inputs: [photo_weather]
+  epochs: 10
+  samples_per_group: 4                # per epoch; each drive-hour counts the same however many frames
+  batch_size: 32
+  backbone_lr: 0.0001
+  head_lr: 0.001
+  weight_decay: 0.0001

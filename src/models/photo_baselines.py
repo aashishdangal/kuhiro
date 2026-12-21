@@ -3,6 +3,7 @@
 Four models, same rows, same month-block folds (D78), out-of-fold predictions only:
   month_hour_mean   mean log PM2.5 for the (month, hour) cell, falling back to month, then all
   weather_xgb       weather + cyclic month/hour                  <- the bar to beat
+  haze_only_xgb     haze features alone                          (photo only: no weather, no time; D99)
   haze_time_xgb     haze features + cyclic month/hour            (ablation: no weather)
   haze_weather_xgb  haze features + weather + cyclic month/hour  <- the photo model
 Target ln(1 + PM2.5); predictions are back-transformed with Duan's smearing factor (mean of
@@ -44,6 +45,7 @@ from src.models.splits import train_mask
 TIME = ["month_sin", "month_cos", "hour_sin", "hour_cos"]
 MODELS = {
     "weather_xgb": WEATHER_FEATURES + TIME,
+    "haze_only_xgb": HAZE,
     "haze_time_xgb": HAZE + TIME,
     "haze_weather_xgb": HAZE + WEATHER_FEATURES + TIME,
 }
@@ -211,6 +213,8 @@ def comparisons(oof: pd.DataFrame, seed: int) -> dict:
     sub = oof.tier != "W"
     return {
         "photo_adds_to_weather (weather - haze_weather)": day_bootstrap(oof, BASELINE, "haze_weather_xgb", seed=seed),
+        "photo_only_beats_calendar (month_hour - haze_only)": day_bootstrap(oof, "month_hour_mean", "haze_only_xgb", seed=seed),
+        "weather_beats_photo_only (haze_only - weather)": day_bootstrap(oof, "haze_only_xgb", BASELINE, seed=seed),
         "photo_beats_calendar (month_hour - haze_time)": day_bootstrap(oof, "month_hour_mean", "haze_time_xgb", seed=seed),
         "weather_beats_calendar (month_hour - weather)": day_bootstrap(oof, "month_hour_mean", BASELINE, seed=seed),
         "sub_daily: weather - haze_weather": day_bootstrap(oof, BASELINE, "haze_weather_xgb", sub, seed=seed),

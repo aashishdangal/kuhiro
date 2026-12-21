@@ -1,0 +1,46 @@
+{
+ "g_cnn": {
+  "open_minus_closed": 4.22,
+  "ci95": [
+   -0.92,
+   8.74
+  ]
+ },
+ "g_haze": {
+  "open_minus_closed": -0.54,
+  "ci95": [
+   -5.48,
+   3.47
+  ]
+ },
+ "haze_only_xgb-haze_view_xgb": {
+  "n_groups": 835,
+  "n_days": 255,
+  "mae_difference": -0.23,
+  "ci95": [
+   -0.81,
+   0.31
+  ],
+  "excludes_zero": false
+ },
+ "haze_weather_xgb-haze_view_weather_xgb": {
+  "n_groups": 835,
+  "n_days": 255,
+  "mae_difference": 0.09,
+  "ci95": [
+   -0.31,
+   0.47
+  ],
+  "excludes_zero": false
+ },
+ "weather_xgb-haze_view_weather_xgb": {
+  "n_groups": 835,
+  "n_days": 255,
+  "mae_difference": -0.13,
+  "ci95": [
+   -1.72,
+   1.02
+  ],
+  "excludes_zero": false
+ }
+}

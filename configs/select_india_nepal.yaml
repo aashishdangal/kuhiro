@@ -1,0 +1,7 @@
+# Biratnagar frames from the India/Nepal Kaggle set for warm-up training (D104).
+# 10 label moments; each counts as ONE observation (weight 1/frames kept).
+archive: data/raw/external/india_nepal/air-pollution-image-dataset-from-india-and-nepal.zip
+city: Biratnagar
+frames_per_moment: 5
+output_dir: data/interim/external/india_nepal/biratnagar
+selection_csv: data/interim/external/india_nepal/biratnagar_selection.csv

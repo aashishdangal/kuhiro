@@ -762,6 +762,7 @@ def main() -> int:
             "doenv_stations": Path("data/interim/doenv_stations.csv"),
             "daily": Path("data/interim/aq_daily.csv"),
             "doenv_realtime": Path("data/raw/aqms/opendatanepal_realtime"),
+            "doenv_hourly": Path("data/interim/aq_doenv_hourly.csv"),   # D94
         })
         print(f"Labelling from {len(adapters)} source(s): {', '.join(sorted(adapters))}")
     else:

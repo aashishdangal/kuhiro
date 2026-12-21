@@ -1,0 +1,212 @@
+{
+ "all": {
+  "n": 835,
+  "days": 255,
+  "median_pm": 31.5,
+  "month_hour_mean": 20.45,
+  "weather_xgb": 16.0,
+  "haze_only_xgb": 24.34,
+  "cnn_pretrained_photo": 22.22,
+  "haze_time_xgb": 17.95,
+  "haze_weather_xgb": 16.22,
+  "cnn_pretrained_photo_weather": 15.89,
+  "calendar-cnn_photo": {
+   "n_groups": 835,
+   "n_days": 255,
+   "mae_difference": -1.78,
+   "ci95": [
+    -4.18,
+    0.77
+   ],
+   "excludes_zero": false
+  },
+  "weather-haze_weather": {
+   "n_groups": 835,
+   "n_days": 255,
+   "mae_difference": -0.22,
+   "ci95": [
+    -1.58,
+    0.86
+   ],
+   "excludes_zero": false
+  },
+  "weather-cnn_pw": {
+   "n_groups": 835,
+   "n_days": 255,
+   "mae_difference": 0.1,
+   "ci95": [
+    -1.57,
+    1.67
+   ],
+   "excludes_zero": false
+  }
+ },
+ "<=1km": {
+  "n": 139,
+  "days": 47,
+  "median_pm": 31.7,
+  "month_hour_mean": 22.86,
+  "weather_xgb": 16.96,
+  "haze_only_xgb": 23.21,
+  "cnn_pretrained_photo": 23.23,
+  "haze_time_xgb": 20.42,
+  "haze_weather_xgb": 18.98,
+  "cnn_pretrained_photo_weather": 21.29,
+  "calendar-cnn_photo": {
+   "n_groups": 139,
+   "n_days": 47,
+   "mae_difference": -0.37,
+   "ci95": [
+    -4.89,
+    5.33
+   ],
+   "excludes_zero": false
+  },
+  "weather-haze_weather": {
+   "n_groups": 139,
+   "n_days": 47,
+   "mae_difference": -2.02,
+   "ci95": [
+    -4.09,
+    0.25
+   ],
+   "excludes_zero": false
+  },
+  "weather-cnn_pw": {
+   "n_groups": 139,
+   "n_days": 47,
+   "mae_difference": -4.33,
+   "ci95": [
+    -10.31,
+    -0.68
+   ],
+   "excludes_zero": true
+  }
+ },
+ "<=2km": {
+  "n": 324,
+  "days": 102,
+  "median_pm": 31.7,
+  "month_hour_mean": 18.26,
+  "weather_xgb": 14.19,
+  "haze_only_xgb": 21.38,
+  "cnn_pretrained_photo": 19.8,
+  "haze_time_xgb": 15.2,
+  "haze_weather_xgb": 14.54,
+  "cnn_pretrained_photo_weather": 15.98,
+  "calendar-cnn_photo": {
+   "n_groups": 324,
+   "n_days": 102,
+   "mae_difference": -1.54,
+   "ci95": [
+    -4.45,
+    1.59
+   ],
+   "excludes_zero": false
+  },
+  "weather-haze_weather": {
+   "n_groups": 324,
+   "n_days": 102,
+   "mae_difference": -0.35,
+   "ci95": [
+    -1.86,
+    0.82
+   ],
+   "excludes_zero": false
+  },
+  "weather-cnn_pw": {
+   "n_groups": 324,
+   "n_days": 102,
+   "mae_difference": -1.79,
+   "ci95": [
+    -5.14,
+    0.88
+   ],
+   "excludes_zero": false
+  }
+ },
+ ">2km": {
+  "n": 488,
+  "days": 166,
+  "median_pm": 30.1,
+  "month_hour_mean": 20.56,
+  "weather_xgb": 15.85,
+  "haze_only_xgb": 24.25,
+  "cnn_pretrained_photo": 22.49,
+  "haze_time_xgb": 18.02,
+  "haze_weather_xgb": 16.09,
+  "cnn_pretrained_photo_weather": 14.43,
+  "calendar-cnn_photo": {
+   "n_groups": 488,
+   "n_days": 166,
+   "mae_difference": -1.93,
+   "ci95": [
+    -5.59,
+    1.76
+   ],
+   "excludes_zero": false
+  },
+  "weather-haze_weather": {
+   "n_groups": 488,
+   "n_days": 166,
+   "mae_difference": -0.24,
+   "ci95": [
+    -2.32,
+    1.22
+   ],
+   "excludes_zero": false
+  },
+  "weather-cnn_pw": {
+   "n_groups": 488,
+   "n_days": 166,
+   "mae_difference": 1.42,
+   "ci95": [
+    -0.15,
+    3.08
+   ],
+   "excludes_zero": false
+  }
+ },
+ "tierA<=2km": {
+  "n": 270,
+  "days": 71,
+  "median_pm": 31.7,
+  "month_hour_mean": 18.18,
+  "weather_xgb": 14.41,
+  "haze_only_xgb": 20.77,
+  "cnn_pretrained_photo": 19.23,
+  "haze_time_xgb": 15.45,
+  "haze_weather_xgb": 14.84,
+  "cnn_pretrained_photo_weather": 16.16,
+  "calendar-cnn_photo": {
+   "n_groups": 270,
+   "n_days": 71,
+   "mae_difference": -1.06,
+   "ci95": [
+    -4.3,
+    2.62
+   ],
+   "excludes_zero": false
+  },
+  "weather-haze_weather": {
+   "n_groups": 270,
+   "n_days": 71,
+   "mae_difference": -0.43,
+   "ci95": [
+    -2.15,
+    0.86
+   ],
+   "excludes_zero": false
+  },
+  "weather-cnn_pw": {
+   "n_groups": 270,
+   "n_days": 71,
+   "mae_difference": -1.75,
+   "ci95": [
+    -5.87,
+    1.15
+   ],
+   "excludes_zero": false
+  }
+ }
+}

@@ -1,0 +1,4 @@
+# Fire features per label group (D106) from data/raw/fires/firms (VIIRS S-NPP, 375 m).
+baselines_config: configs/photo_baselines_v3.yaml
+raw_dir: data/raw/fires/firms
+output_csv: data/interim/fire_features.csv

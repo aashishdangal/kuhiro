@@ -1,0 +1,7 @@
+# Multi-station blended labels (D113). Rules fixed before the first run; the chosen labels are never changed.
+radius_km: 5.0               # the project's labelling radius (plan 4)
+min_km: 0.5                  # weight floor: a station 50 m away must not swamp everything
+outlier_ratio: 2.0           # drop a reading > 2x or < 0.5x the median of its set
+min_for_outlier_check: 3     # a median of two is not a consensus
+lowcost_calibration: data/processed/lowcost_calibration.json
+output: data/processed/labels_blend.csv

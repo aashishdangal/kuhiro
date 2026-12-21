@@ -248,11 +248,7 @@ The project runs on the user's **MacBook**, and the whole dataset must fit in **
 4. **Drop failed images right away.** Delete files that fail the broken-image check (§7.1.4) and record them in a `rejected.csv` log. Don't keep them.
 5. **Store features compactly.** Depth is stored as numbers per photo (`max_sightline_m`, `depth_bin`, and optionally percentiles) in the CSV, plus at most a 64×64 depth map as compressed `.npz`. **Never save full-size depth or segmentation maps.** The same applies to sky masks: keep `sky_fraction` only.
 6. **Checkpoints: keep only `best` and `last`** for each experiment, never one per epoch. Delete checkpoints of abandoned experiments.
-7. **Hard size limit:**
-   - Download and capture scripts check the size of `data/` before each batch.
-   - Above **16 GB**, print a warning.
-   - At **18 GB**, stop downloading and tell the user. Never go past it automatically.
-   - Make the limit a config value (`MAX_DATA_GB = 18`).
+7. **~~Hard size limit~~ - removed 2026-12-21 (log.md D101).** The 16 GB warning and 18 GB stop were sized for a MacBook disk; the project now runs on a PC with ample space. There is no cap on `data/`. Download scripts still check before each batch, but only stop if the drive itself has **under 10 GB free**, to protect the machine. Rules 2-6 (1024 px only, compact features, few checkpoints) still apply: they keep the data tidy, not just small.
 8. **Configurable data path:** set the data folder with an environment variable (`AQI_DATA_DIR`, default `./data`). If the user later moves the data to an external SSD or to the cloud, only that one setting changes.
 9. **Keep raw caches small.** The Mapillary cell cache (JSONL) and the OpenAQ responses are kept, since they're small, but they're never duplicated. Don't save raw API JSON for every single image.
 10. **Space report:** add `python storage_report.py`, which prints the size of each part (photos, webcams, features, checkpoints, caches) against the budget above.

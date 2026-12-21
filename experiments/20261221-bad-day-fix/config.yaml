@@ -1,0 +1,13 @@
+# Bad-day fix (D108): weighting, nested calibration, target choice on weather XGBoost, and the same
+# inside the 50/50 ensemble with the CNN. All settings fixed here before the first run.
+baselines_config: configs/photo_baselines_v3.yaml
+frozen_groups: experiments/20261219-photo-baselines-v3/oof_predictions.csv
+weight_cap: 5.0
+n_layouts: 20
+layout_seed: 20261219
+cnn_layouts:
+  layout0_official: {layout_index: 0, cnn_oof: experiments/20261219-finetune-v3-seed1/oof_predictions.csv}
+  layout1: {layout_index: 1, cnn_oof: experiments/20261221-finetune-v3-layout1/oof_predictions.csv}
+  layout2: {layout_index: 2, cnn_oof: experiments/20261221-finetune-v3-layout2/oof_predictions.csv}
+  layout3: {layout_index: 3, cnn_oof: experiments/20261221-finetune-v3-layout3/oof_predictions.csv}
+output_dir: experiments/20261221-bad-day-fix

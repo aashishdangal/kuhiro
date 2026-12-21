@@ -1,0 +1,9 @@
+# Label variants (D112-): train weather XGB on each training-label column, score all on the same
+# official-labelled groups. Settings fixed before running.
+baselines_config: configs/photo_baselines_v3.yaml
+frozen_groups: experiments/20261219-photo-baselines-v3/oof_predictions.csv
+variants: [pm25, pm25_cal]
+lowcost_truth: pm25_cal
+n_layouts: 20
+layout_seed: 20261219
+output_dir: experiments/20261221-label-calibration

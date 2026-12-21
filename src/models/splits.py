@@ -48,10 +48,17 @@ def near_any(days: pd.Series, others: set[date], within: int) -> pd.Series:
     return days.isin(spread)
 
 
-def assign_folds(train: pd.DataFrame, n_folds: int, high_pm: float) -> dict[str, int]:
-    """Deal whole months into folds, largest first, balancing groups and high-PM groups."""
+def assign_folds(train: pd.DataFrame, n_folds: int, high_pm: float,
+                 order_seed: int | None = None) -> dict[str, int]:
+    """Deal whole months into folds, largest first, balancing groups and high-PM groups.
+
+    `order_seed` (D98) deals the months in a seeded random order instead of largest first,
+    giving another valid layout under the same balance rule. None = the official layout.
+    """
     months = train.groupby("month").agg(n=("group", "size"), high=("pm25", lambda s: int((s >= high_pm).sum())))
     months = months.sort_values(["n", "high"], ascending=False, kind="stable")
+    if order_seed is not None:
+        months = months.sample(frac=1.0, random_state=order_seed)
     n_target = max(len(train) / n_folds, 1)
     h_target = max(months.high.sum() / n_folds, 1)
     load = [[0, 0] for _ in range(n_folds)]

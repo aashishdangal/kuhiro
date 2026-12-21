@@ -252,6 +252,14 @@ def cmd_cv(cfg: dict) -> None:
     device, p = pick_device(), cfg["finetune"]
     g = build_table(base)
     g = g[g.role == "train"].dropna(subset=["relative_humidity_2m"]).reset_index(drop=True)
+    if cfg.get("frozen_groups"):
+        # D102: keep the row set of the runs being compared (new weather days must not add groups).
+        keep = pd.read_csv(cfg["frozen_groups"], dtype={"group": str})[["source", "group"]]
+        g = g.merge(keep, on=["source", "group"]).reset_index(drop=True)
+    if cfg.get("layout_order_seed") is not None:
+        # D102/D104: the same whole-month fold re-dealing as the 20-layout repeats (D98).
+        from src.models.layout_repeats import relayout
+        g = relayout(g, base.get("n_folds", 5), base["high_pm"], cfg["layout_order_seed"])
     g["gkey"] = g.source + "|" + g.group
     frames = frames_table(cfg, g)
     cache = Path(cfg["cache_dir"]) / "ours.npy"

@@ -1,0 +1,6824 @@
+{
+  "git_commit": "dd745a9",
+  "groups": 835,
+  "weather_only_20_layouts": {
+    "all": {
+      "base": {
+        "mae": 16.746,
+        "bias": -7.297,
+        "unhealthy_recall": 0.492,
+        "unhealthy_false_alarm": 0.196,
+        "category_exact": 0.518
+      },
+      "weight_mild": {
+        "mae": 16.869,
+        "bias": -6.621,
+        "unhealthy_recall": 0.504,
+        "unhealthy_false_alarm": 0.23,
+        "category_exact": 0.509
+      },
+      "weight_inv": {
+        "mae": 16.92,
+        "bias": -6.189,
+        "unhealthy_recall": 0.515,
+        "unhealthy_false_alarm": 0.243,
+        "category_exact": 0.501
+      },
+      "calib_linear": {
+        "mae": 17.173,
+        "bias": 0.816,
+        "unhealthy_recall": 0.583,
+        "unhealthy_false_alarm": 0.345,
+        "category_exact": 0.474
+      },
+      "calib_iso": {
+        "mae": 17.587,
+        "bias": 0.464,
+        "unhealthy_recall": 0.541,
+        "unhealthy_false_alarm": 0.323,
+        "category_exact": 0.463
+      },
+      "target_raw": {
+        "mae": 17.45,
+        "bias": -1.076,
+        "unhealthy_recall": 0.585,
+        "unhealthy_false_alarm": 0.353,
+        "category_exact": 0.476
+      },
+      "quantile60": {
+        "mae": 18.497,
+        "bias": -5.56,
+        "unhealthy_recall": 0.449,
+        "unhealthy_false_alarm": 0.288,
+        "category_exact": 0.456
+      }
+    },
+    "sub_daily": {
+      "base": {
+        "mae": 16.015,
+        "bias": -6.883,
+        "unhealthy_recall": 0.463,
+        "unhealthy_false_alarm": 0.21,
+        "category_exact": 0.517
+      },
+      "weight_mild": {
+        "mae": 16.149,
+        "bias": -6.255,
+        "unhealthy_recall": 0.475,
+        "unhealthy_false_alarm": 0.246,
+        "category_exact": 0.508
+      },
+      "weight_inv": {
+        "mae": 16.227,
+        "bias": -5.941,
+        "unhealthy_recall": 0.481,
+        "unhealthy_false_alarm": 0.262,
+        "category_exact": 0.499
+      },
+      "calib_linear": {
+        "mae": 16.43,
+        "bias": 1.066,
+        "unhealthy_recall": 0.547,
+        "unhealthy_false_alarm": 0.37,
+        "category_exact": 0.47
+      },
+      "calib_iso": {
+        "mae": 16.748,
+        "bias": 0.774,
+        "unhealthy_recall": 0.507,
+        "unhealthy_false_alarm": 0.348,
+        "category_exact": 0.46
+      },
+      "target_raw": {
+        "mae": 16.631,
+        "bias": -0.945,
+        "unhealthy_recall": 0.554,
+        "unhealthy_false_alarm": 0.377,
+        "category_exact": 0.475
+      },
+      "quantile60": {
+        "mae": 17.659,
+        "bias": -4.886,
+        "unhealthy_recall": 0.416,
+        "unhealthy_false_alarm": 0.308,
+        "category_exact": 0.455
+      }
+    },
+    "pm_ge_55": {
+      "base": {
+        "mae": 37.328,
+        "bias": -30.883,
+        "unhealthy_recall": 0.492,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.402
+      },
+      "weight_mild": {
+        "mae": 36.767,
+        "bias": -29.82,
+        "unhealthy_recall": 0.504,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.413
+      },
+      "weight_inv": {
+        "mae": 35.675,
+        "bias": -27.261,
+        "unhealthy_recall": 0.515,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.422
+      },
+      "calib_linear": {
+        "mae": 32.258,
+        "bias": -19.967,
+        "unhealthy_recall": 0.583,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.483
+      },
+      "calib_iso": {
+        "mae": 33.404,
+        "bias": -19.098,
+        "unhealthy_recall": 0.541,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.449
+      },
+      "target_raw": {
+        "mae": 32.808,
+        "bias": -22.932,
+        "unhealthy_recall": 0.585,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.485
+      },
+      "quantile60": {
+        "mae": 41.405,
+        "bias": -36.893,
+        "unhealthy_recall": 0.449,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.366
+      }
+    },
+    "pm_ge_100": {
+      "base": {
+        "mae": 58.524,
+        "bias": -56.028,
+        "unhealthy_recall": 0.869,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.585
+      },
+      "weight_mild": {
+        "mae": 57.428,
+        "bias": -53.896,
+        "unhealthy_recall": 0.882,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.594
+      },
+      "weight_inv": {
+        "mae": 52.268,
+        "bias": -48.079,
+        "unhealthy_recall": 0.886,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.599
+      },
+      "calib_linear": {
+        "mae": 50.115,
+        "bias": -43.648,
+        "unhealthy_recall": 0.899,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.608
+      },
+      "calib_iso": {
+        "mae": 47.05,
+        "bias": -40.937,
+        "unhealthy_recall": 0.866,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.58
+      },
+      "target_raw": {
+        "mae": 53.224,
+        "bias": -46.575,
+        "unhealthy_recall": 0.923,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.616
+      },
+      "quantile60": {
+        "mae": 71.694,
+        "bias": -71.303,
+        "unhealthy_recall": 0.739,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.465
+      }
+    },
+    "pm_lt_35": {
+      "base": {
+        "mae": 8.796,
+        "bias": 3.221,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.623
+      },
+      "weight_mild": {
+        "mae": 9.282,
+        "bias": 3.76,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.595
+      },
+      "weight_inv": {
+        "mae": 9.309,
+        "bias": 3.474,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.594
+      },
+      "calib_linear": {
+        "mae": 12.349,
+        "bias": 9.937,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.435
+      },
+      "calib_iso": {
+        "mae": 12.361,
+        "bias": 9.281,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.429
+      },
+      "target_raw": {
+        "mae": 12.189,
+        "bias": 8.396,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.476
+      },
+      "quantile60": {
+        "mae": 10.647,
+        "bias": 7.606,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.507
+      }
+    }
+  },
+  "mae_diff_vs_base_per_layout": {
+    "weight_mild": [
+      -0.69,
+      0.1,
+      0.03,
+      -0.45,
+      0.44,
+      0.14,
+      0.06,
+      0.33,
+      0.1,
+      -0.05,
+      -0.33,
+      0.09,
+      0.0,
+      -0.3,
+      0.21,
+      -0.89,
+      -0.73,
+      0.16,
+      -0.57,
+      -0.1
+    ],
+    "weight_inv": [
+      -0.92,
+      -0.31,
+      -0.03,
+      0.05,
+      -0.01,
+      -0.41,
+      -0.46,
+      -0.06,
+      -0.07,
+      -0.68,
+      -0.07,
+      0.59,
+      0.31,
+      0.22,
+      0.22,
+      -0.52,
+      -0.42,
+      -0.2,
+      -0.28,
+      -0.44
+    ],
+    "calib_linear": [
+      -0.19,
+      -1.11,
+      -0.31,
+      -0.22,
+      0.2,
+      -0.5,
+      -0.78,
+      0.2,
+      0.76,
+      -0.88,
+      -0.31,
+      -0.93,
+      -1.22,
+      -0.42,
+      -0.68,
+      -0.98,
+      -0.57,
+      0.5,
+      -0.24,
+      -0.91
+    ],
+    "calib_iso": [
+      -0.77,
+      -1.18,
+      -1.04,
+      -1.15,
+      0.26,
+      -1.52,
+      -1.56,
+      0.1,
+      0.62,
+      -1.58,
+      -1.01,
+      -1.3,
+      -1.73,
+      -0.45,
+      -0.68,
+      -0.55,
+      -1.0,
+      0.35,
+      -1.15,
+      -1.48
+    ],
+    "target_raw": [
+      -1.58,
+      -1.83,
+      -0.97,
+      -0.36,
+      0.18,
+      0.3,
+      -0.54,
+      0.77,
+      0.72,
+      -1.29,
+      -2.28,
+      -0.34,
+      -0.88,
+      -0.64,
+      -1.52,
+      -0.75,
+      -1.32,
+      0.11,
+      -1.04,
+      -0.78
+    ],
+    "quantile60": [
+      -2.69,
+      -2.39,
+      -1.71,
+      -1.66,
+      -0.97,
+      -0.95,
+      -1.81,
+      -0.95,
+      -1.95,
+      -1.87,
+      -2.63,
+      -1.14,
+      -1.59,
+      -1.41,
+      -1.29,
+      -2.52,
+      -1.87,
+      -1.84,
+      -2.18,
+      -1.59
+    ]
+  },
+  "ensemble_4_layouts_mean": {
+    "all": {
+      "ens_base": {
+        "mae": 15.2,
+        "bias": -5.42,
+        "unhealthy_recall": 0.512,
+        "unhealthy_false_alarm": 0.224,
+        "category_exact": 0.577
+      },
+      "ens_weight_mild": {
+        "mae": 15.35,
+        "bias": -5.0,
+        "unhealthy_recall": 0.527,
+        "unhealthy_false_alarm": 0.254,
+        "category_exact": 0.559
+      },
+      "ens_weight_inv": {
+        "mae": 15.293,
+        "bias": -4.75,
+        "unhealthy_recall": 0.541,
+        "unhealthy_false_alarm": 0.253,
+        "category_exact": 0.543
+      },
+      "ens_calib_linear": {
+        "mae": 15.26,
+        "bias": -1.525,
+        "unhealthy_recall": 0.56,
+        "unhealthy_false_alarm": 0.317,
+        "category_exact": 0.522
+      },
+      "ens_calib_iso": {
+        "mae": 15.47,
+        "bias": -1.765,
+        "unhealthy_recall": 0.537,
+        "unhealthy_false_alarm": 0.292,
+        "category_exact": 0.527
+      },
+      "ens_target_raw": {
+        "mae": 15.613,
+        "bias": -2.388,
+        "unhealthy_recall": 0.561,
+        "unhealthy_false_alarm": 0.317,
+        "category_exact": 0.546
+      },
+      "ens_quantile60": {
+        "mae": 16.205,
+        "bias": -4.555,
+        "unhealthy_recall": 0.49,
+        "unhealthy_false_alarm": 0.298,
+        "category_exact": 0.54
+      }
+    },
+    "sub_daily": {
+      "ens_base": {
+        "mae": 14.453,
+        "bias": -4.91,
+        "unhealthy_recall": 0.476,
+        "unhealthy_false_alarm": 0.242,
+        "category_exact": 0.579
+      },
+      "ens_weight_mild": {
+        "mae": 14.628,
+        "bias": -4.522,
+        "unhealthy_recall": 0.49,
+        "unhealthy_false_alarm": 0.276,
+        "category_exact": 0.559
+      },
+      "ens_weight_inv": {
+        "mae": 14.557,
+        "bias": -4.34,
+        "unhealthy_recall": 0.5,
+        "unhealthy_false_alarm": 0.277,
+        "category_exact": 0.542
+      },
+      "ens_calib_linear": {
+        "mae": 14.495,
+        "bias": -1.073,
+        "unhealthy_recall": 0.525,
+        "unhealthy_false_alarm": 0.343,
+        "category_exact": 0.521
+      },
+      "ens_calib_iso": {
+        "mae": 14.683,
+        "bias": -1.345,
+        "unhealthy_recall": 0.5,
+        "unhealthy_false_alarm": 0.315,
+        "category_exact": 0.525
+      },
+      "ens_target_raw": {
+        "mae": 14.81,
+        "bias": -2.025,
+        "unhealthy_recall": 0.524,
+        "unhealthy_false_alarm": 0.344,
+        "category_exact": 0.546
+      },
+      "ens_quantile60": {
+        "mae": 15.435,
+        "bias": -3.935,
+        "unhealthy_recall": 0.458,
+        "unhealthy_false_alarm": 0.32,
+        "category_exact": 0.54
+      }
+    },
+    "pm_ge_55": {
+      "ens_base": {
+        "mae": 34.005,
+        "bias": -28.158,
+        "unhealthy_recall": 0.512,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.423
+      },
+      "ens_weight_mild": {
+        "mae": 33.7,
+        "bias": -27.617,
+        "unhealthy_recall": 0.527,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.436
+      },
+      "ens_weight_inv": {
+        "mae": 32.8,
+        "bias": -26.09,
+        "unhealthy_recall": 0.541,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.442
+      },
+      "ens_calib_linear": {
+        "mae": 31.265,
+        "bias": -23.17,
+        "unhealthy_recall": 0.56,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.463
+      },
+      "ens_calib_iso": {
+        "mae": 32.075,
+        "bias": -22.51,
+        "unhealthy_recall": 0.537,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.44
+      },
+      "ens_target_raw": {
+        "mae": 31.858,
+        "bias": -24.335,
+        "unhealthy_recall": 0.561,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.463
+      },
+      "ens_quantile60": {
+        "mae": 36.06,
+        "bias": -31.085,
+        "unhealthy_recall": 0.49,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.403
+      }
+    },
+    "pm_ge_100": {
+      "ens_base": {
+        "mae": 55.203,
+        "bias": -51.24,
+        "unhealthy_recall": 0.881,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.598
+      },
+      "ens_weight_mild": {
+        "mae": 55.112,
+        "bias": -50.275,
+        "unhealthy_recall": 0.885,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.598
+      },
+      "ens_weight_inv": {
+        "mae": 52.47,
+        "bias": -47.093,
+        "unhealthy_recall": 0.893,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.594
+      },
+      "ens_calib_linear": {
+        "mae": 51.722,
+        "bias": -45.79,
+        "unhealthy_recall": 0.898,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.607
+      },
+      "ens_calib_iso": {
+        "mae": 50.22,
+        "bias": -43.82,
+        "unhealthy_recall": 0.877,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.578
+      },
+      "ens_target_raw": {
+        "mae": 53.163,
+        "bias": -46.925,
+        "unhealthy_recall": 0.91,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.611
+      },
+      "ens_quantile60": {
+        "mae": 60.947,
+        "bias": -58.587,
+        "unhealthy_recall": 0.807,
+        "unhealthy_false_alarm": 0.0,
+        "category_exact": 0.529
+      }
+    },
+    "pm_lt_35": {
+      "ens_base": {
+        "mae": 8.455,
+        "bias": 4.428,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.649
+      },
+      "ens_weight_mild": {
+        "mae": 8.775,
+        "bias": 4.775,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.616
+      },
+      "ens_weight_inv": {
+        "mae": 8.777,
+        "bias": 4.638,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.611
+      },
+      "ens_calib_linear": {
+        "mae": 10.055,
+        "bias": 7.747,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.515
+      },
+      "ens_calib_iso": {
+        "mae": 9.9,
+        "bias": 7.348,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.528
+      },
+      "ens_target_raw": {
+        "mae": 10.205,
+        "bias": 6.957,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.563
+      },
+      "ens_quantile60": {
+        "mae": 9.535,
+        "bias": 6.553,
+        "unhealthy_recall": 0.0,
+        "unhealthy_false_alarm": 1.0,
+        "category_exact": 0.595
+      }
+    }
+  },
+  "ensemble_per_layout": {
+    "layout0_official": {
+      "all": {
+        "ens_base": {
+          "mae": 15.0,
+          "bias": -5.56,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.23,
+          "category_exact": 0.601
+        },
+        "ens_weight_mild": {
+          "mae": 15.29,
+          "bias": -5.18,
+          "unhealthy_recall": 0.537,
+          "unhealthy_false_alarm": 0.264,
+          "category_exact": 0.589
+        },
+        "ens_weight_inv": {
+          "mae": 15.39,
+          "bias": -4.96,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.286,
+          "category_exact": 0.556
+        },
+        "ens_calib_linear": {
+          "mae": 15.16,
+          "bias": -1.61,
+          "unhealthy_recall": 0.571,
+          "unhealthy_false_alarm": 0.329,
+          "category_exact": 0.534
+        },
+        "ens_calib_iso": {
+          "mae": 15.36,
+          "bias": -1.89,
+          "unhealthy_recall": 0.562,
+          "unhealthy_false_alarm": 0.305,
+          "category_exact": 0.538
+        },
+        "ens_target_raw": {
+          "mae": 15.67,
+          "bias": -2.59,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.312,
+          "category_exact": 0.554
+        },
+        "ens_quantile60": {
+          "mae": 16.4,
+          "bias": -4.83,
+          "unhealthy_recall": 0.483,
+          "unhealthy_false_alarm": 0.315,
+          "category_exact": 0.56
+        }
+      },
+      "sub_daily": {
+        "ens_base": {
+          "mae": 14.23,
+          "bias": -5.06,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.252,
+          "category_exact": 0.599
+        },
+        "ens_weight_mild": {
+          "mae": 14.54,
+          "bias": -4.76,
+          "unhealthy_recall": 0.505,
+          "unhealthy_false_alarm": 0.285,
+          "category_exact": 0.59
+        },
+        "ens_weight_inv": {
+          "mae": 14.61,
+          "bias": -4.6,
+          "unhealthy_recall": 0.5,
+          "unhealthy_false_alarm": 0.313,
+          "category_exact": 0.554
+        },
+        "ens_calib_linear": {
+          "mae": 14.41,
+          "bias": -1.17,
+          "unhealthy_recall": 0.533,
+          "unhealthy_false_alarm": 0.351,
+          "category_exact": 0.532
+        },
+        "ens_calib_iso": {
+          "mae": 14.65,
+          "bias": -1.49,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.329,
+          "category_exact": 0.534
+        },
+        "ens_target_raw": {
+          "mae": 14.79,
+          "bias": -2.28,
+          "unhealthy_recall": 0.505,
+          "unhealthy_false_alarm": 0.34,
+          "category_exact": 0.555
+        },
+        "ens_quantile60": {
+          "mae": 15.57,
+          "bias": -4.21,
+          "unhealthy_recall": 0.451,
+          "unhealthy_false_alarm": 0.341,
+          "category_exact": 0.559
+        }
+      },
+      "pm_ge_55": {
+        "ens_base": {
+          "mae": 34.27,
+          "bias": -28.47,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.424
+        },
+        "ens_weight_mild": {
+          "mae": 34.49,
+          "bias": -28.23,
+          "unhealthy_recall": 0.537,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.443
+        },
+        "ens_weight_inv": {
+          "mae": 33.92,
+          "bias": -26.79,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.443
+        },
+        "ens_calib_linear": {
+          "mae": 31.52,
+          "bias": -23.34,
+          "unhealthy_recall": 0.571,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.468
+        },
+        "ens_calib_iso": {
+          "mae": 32.32,
+          "bias": -23.02,
+          "unhealthy_recall": 0.562,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.463
+        },
+        "ens_target_raw": {
+          "mae": 33.19,
+          "bias": -25.2,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.438
+        },
+        "ens_quantile60": {
+          "mae": 37.28,
+          "bias": -31.95,
+          "unhealthy_recall": 0.483,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.404
+        }
+      },
+      "pm_ge_100": {
+        "ens_base": {
+          "mae": 55.24,
+          "bias": -52.17,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "ens_weight_mild": {
+          "mae": 56.8,
+          "bias": -52.96,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "ens_weight_inv": {
+          "mae": 54.53,
+          "bias": -49.42,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "ens_calib_linear": {
+          "mae": 51.12,
+          "bias": -46.11,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "ens_calib_iso": {
+          "mae": 51.04,
+          "bias": -44.71,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "ens_target_raw": {
+          "mae": 54.63,
+          "bias": -49.43,
+          "unhealthy_recall": 0.934,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "ens_quantile60": {
+          "mae": 64.02,
+          "bias": -61.34,
+          "unhealthy_recall": 0.77,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.508
+        }
+      },
+      "pm_lt_35": {
+        "ens_base": {
+          "mae": 8.08,
+          "bias": 4.23,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.673
+        },
+        "ens_weight_mild": {
+          "mae": 8.3,
+          "bias": 4.6,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.658
+        },
+        "ens_weight_inv": {
+          "mae": 8.3,
+          "bias": 4.53,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.654
+        },
+        "ens_calib_linear": {
+          "mae": 9.8,
+          "bias": 7.55,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.524
+        },
+        "ens_calib_iso": {
+          "mae": 9.76,
+          "bias": 7.14,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.519
+        },
+        "ens_target_raw": {
+          "mae": 9.92,
+          "bias": 6.62,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.578
+        },
+        "ens_quantile60": {
+          "mae": 9.23,
+          "bias": 6.52,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.619
+        }
+      }
+    },
+    "layout1": {
+      "all": {
+        "ens_base": {
+          "mae": 15.1,
+          "bias": -5.69,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.209,
+          "category_exact": 0.583
+        },
+        "ens_weight_mild": {
+          "mae": 15.17,
+          "bias": -5.26,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.243,
+          "category_exact": 0.566
+        },
+        "ens_weight_inv": {
+          "mae": 15.07,
+          "bias": -4.77,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.229,
+          "category_exact": 0.557
+        },
+        "ens_calib_linear": {
+          "mae": 15.18,
+          "bias": -1.75,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.302,
+          "category_exact": 0.52
+        },
+        "ens_calib_iso": {
+          "mae": 15.44,
+          "bias": -2.24,
+          "unhealthy_recall": 0.517,
+          "unhealthy_false_alarm": 0.291,
+          "category_exact": 0.549
+        },
+        "ens_target_raw": {
+          "mae": 15.7,
+          "bias": -2.82,
+          "unhealthy_recall": 0.571,
+          "unhealthy_false_alarm": 0.305,
+          "category_exact": 0.538
+        },
+        "ens_quantile60": {
+          "mae": 16.19,
+          "bias": -4.71,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.276,
+          "category_exact": 0.547
+        }
+      },
+      "sub_daily": {
+        "ens_base": {
+          "mae": 14.34,
+          "bias": -5.16,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.225,
+          "category_exact": 0.585
+        },
+        "ens_weight_mild": {
+          "mae": 14.45,
+          "bias": -4.77,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.265,
+          "category_exact": 0.566
+        },
+        "ens_weight_inv": {
+          "mae": 14.34,
+          "bias": -4.35,
+          "unhealthy_recall": 0.489,
+          "unhealthy_false_alarm": 0.25,
+          "category_exact": 0.555
+        },
+        "ens_calib_linear": {
+          "mae": 14.4,
+          "bias": -1.29,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.329,
+          "category_exact": 0.518
+        },
+        "ens_calib_iso": {
+          "mae": 14.61,
+          "bias": -1.85,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.318,
+          "category_exact": 0.549
+        },
+        "ens_target_raw": {
+          "mae": 14.91,
+          "bias": -2.39,
+          "unhealthy_recall": 0.533,
+          "unhealthy_false_alarm": 0.333,
+          "category_exact": 0.535
+        },
+        "ens_quantile60": {
+          "mae": 15.51,
+          "bias": -4.12,
+          "unhealthy_recall": 0.451,
+          "unhealthy_false_alarm": 0.291,
+          "category_exact": 0.55
+        }
+      },
+      "pm_ge_55": {
+        "ens_base": {
+          "mae": 34.53,
+          "bias": -29.12,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.424
+        },
+        "ens_weight_mild": {
+          "mae": 34.03,
+          "bias": -28.44,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.424
+        },
+        "ens_weight_inv": {
+          "mae": 32.9,
+          "bias": -26.41,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.438
+        },
+        "ens_calib_linear": {
+          "mae": 31.67,
+          "bias": -23.73,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.468
+        },
+        "ens_calib_iso": {
+          "mae": 33.0,
+          "bias": -23.52,
+          "unhealthy_recall": 0.517,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.433
+        },
+        "ens_target_raw": {
+          "mae": 33.18,
+          "bias": -26.29,
+          "unhealthy_recall": 0.571,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.483
+        },
+        "ens_quantile60": {
+          "mae": 36.38,
+          "bias": -31.57,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.394
+        }
+      },
+      "pm_ge_100": {
+        "ens_base": {
+          "mae": 57.41,
+          "bias": -53.72,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "ens_weight_mild": {
+          "mae": 56.5,
+          "bias": -51.58,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "ens_weight_inv": {
+          "mae": 53.45,
+          "bias": -47.96,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "ens_calib_linear": {
+          "mae": 53.29,
+          "bias": -47.06,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "ens_calib_iso": {
+          "mae": 51.97,
+          "bias": -44.98,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "ens_target_raw": {
+          "mae": 56.93,
+          "bias": -50.82,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "ens_quantile60": {
+          "mae": 61.67,
+          "bias": -59.32,
+          "unhealthy_recall": 0.787,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.525
+        }
+      },
+      "pm_lt_35": {
+        "ens_base": {
+          "mae": 8.19,
+          "bias": 4.46,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.656
+        },
+        "ens_weight_mild": {
+          "mae": 8.53,
+          "bias": 4.89,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.634
+        },
+        "ens_weight_inv": {
+          "mae": 8.47,
+          "bias": 4.8,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.628
+        },
+        "ens_calib_linear": {
+          "mae": 9.84,
+          "bias": 7.72,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.524
+        },
+        "ens_calib_iso": {
+          "mae": 9.43,
+          "bias": 7.3,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.591
+        },
+        "ens_target_raw": {
+          "mae": 9.81,
+          "bias": 7.31,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.556
+        },
+        "ens_quantile60": {
+          "mae": 9.34,
+          "bias": 6.62,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.61
+        }
+      }
+    },
+    "layout2": {
+      "all": {
+        "ens_base": {
+          "mae": 14.93,
+          "bias": -5.26,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.212,
+          "category_exact": 0.572
+        },
+        "ens_weight_mild": {
+          "mae": 14.87,
+          "bias": -4.92,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.234,
+          "category_exact": 0.557
+        },
+        "ens_weight_inv": {
+          "mae": 14.96,
+          "bias": -4.51,
+          "unhealthy_recall": 0.552,
+          "unhealthy_false_alarm": 0.268,
+          "category_exact": 0.527
+        },
+        "ens_calib_linear": {
+          "mae": 14.95,
+          "bias": -1.7,
+          "unhealthy_recall": 0.562,
+          "unhealthy_false_alarm": 0.305,
+          "category_exact": 0.514
+        },
+        "ens_calib_iso": {
+          "mae": 15.13,
+          "bias": -1.95,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.28,
+          "category_exact": 0.502
+        },
+        "ens_target_raw": {
+          "mae": 15.28,
+          "bias": -2.32,
+          "unhealthy_recall": 0.552,
+          "unhealthy_false_alarm": 0.349,
+          "category_exact": 0.558
+        },
+        "ens_quantile60": {
+          "mae": 15.79,
+          "bias": -4.29,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.301,
+          "category_exact": 0.543
+        }
+      },
+      "sub_daily": {
+        "ens_base": {
+          "mae": 14.24,
+          "bias": -4.72,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.226,
+          "category_exact": 0.576
+        },
+        "ens_weight_mild": {
+          "mae": 14.21,
+          "bias": -4.39,
+          "unhealthy_recall": 0.5,
+          "unhealthy_false_alarm": 0.252,
+          "category_exact": 0.559
+        },
+        "ens_weight_inv": {
+          "mae": 14.31,
+          "bias": -4.08,
+          "unhealthy_recall": 0.516,
+          "unhealthy_false_alarm": 0.296,
+          "category_exact": 0.527
+        },
+        "ens_calib_linear": {
+          "mae": 14.23,
+          "bias": -1.23,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.331,
+          "category_exact": 0.514
+        },
+        "ens_calib_iso": {
+          "mae": 14.41,
+          "bias": -1.41,
+          "unhealthy_recall": 0.5,
+          "unhealthy_false_alarm": 0.298,
+          "category_exact": 0.502
+        },
+        "ens_target_raw": {
+          "mae": 14.57,
+          "bias": -1.93,
+          "unhealthy_recall": 0.516,
+          "unhealthy_false_alarm": 0.379,
+          "category_exact": 0.561
+        },
+        "ens_quantile60": {
+          "mae": 15.03,
+          "bias": -3.6,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.326,
+          "category_exact": 0.544
+        }
+      },
+      "pm_ge_55": {
+        "ens_base": {
+          "mae": 32.49,
+          "bias": -27.42,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.419
+        },
+        "ens_weight_mild": {
+          "mae": 31.28,
+          "bias": -26.49,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.438
+        },
+        "ens_weight_inv": {
+          "mae": 30.77,
+          "bias": -24.99,
+          "unhealthy_recall": 0.552,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.453
+        },
+        "ens_calib_linear": {
+          "mae": 29.8,
+          "bias": -23.16,
+          "unhealthy_recall": 0.562,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.463
+        },
+        "ens_calib_iso": {
+          "mae": 30.13,
+          "bias": -22.25,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.429
+        },
+        "ens_target_raw": {
+          "mae": 30.22,
+          "bias": -23.43,
+          "unhealthy_recall": 0.552,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.453
+        },
+        "ens_quantile60": {
+          "mae": 34.36,
+          "bias": -29.55,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        }
+      },
+      "pm_ge_100": {
+        "ens_base": {
+          "mae": 52.14,
+          "bias": -48.05,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "ens_weight_mild": {
+          "mae": 50.26,
+          "bias": -46.18,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "ens_weight_inv": {
+          "mae": 48.02,
+          "bias": -43.06,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "ens_calib_linear": {
+          "mae": 50.01,
+          "bias": -44.28,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "ens_calib_iso": {
+          "mae": 47.11,
+          "bias": -41.53,
+          "unhealthy_recall": 0.852,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.525
+        },
+        "ens_target_raw": {
+          "mae": 48.74,
+          "bias": -42.0,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "ens_quantile60": {
+          "mae": 57.35,
+          "bias": -54.21,
+          "unhealthy_recall": 0.852,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.557
+        }
+      },
+      "pm_lt_35": {
+        "ens_base": {
+          "mae": 8.67,
+          "bias": 4.39,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.636
+        },
+        "ens_weight_mild": {
+          "mae": 8.99,
+          "bias": 4.42,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.597
+        },
+        "ens_weight_inv": {
+          "mae": 9.15,
+          "bias": 4.43,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.565
+        },
+        "ens_calib_linear": {
+          "mae": 10.14,
+          "bias": 7.52,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.498
+        },
+        "ens_calib_iso": {
+          "mae": 10.1,
+          "bias": 7.05,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.485
+        },
+        "ens_target_raw": {
+          "mae": 10.38,
+          "bias": 6.57,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.574
+        },
+        "ens_quantile60": {
+          "mae": 9.63,
+          "bias": 6.19,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.595
+        }
+      }
+    },
+    "layout3": {
+      "all": {
+        "ens_base": {
+          "mae": 15.77,
+          "bias": -5.17,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.243,
+          "category_exact": 0.554
+        },
+        "ens_weight_mild": {
+          "mae": 16.07,
+          "bias": -4.64,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.275,
+          "category_exact": 0.526
+        },
+        "ens_weight_inv": {
+          "mae": 15.75,
+          "bias": -4.76,
+          "unhealthy_recall": 0.537,
+          "unhealthy_false_alarm": 0.227,
+          "category_exact": 0.533
+        },
+        "ens_calib_linear": {
+          "mae": 15.75,
+          "bias": -1.04,
+          "unhealthy_recall": 0.552,
+          "unhealthy_false_alarm": 0.333,
+          "category_exact": 0.522
+        },
+        "ens_calib_iso": {
+          "mae": 15.95,
+          "bias": -0.98,
+          "unhealthy_recall": 0.537,
+          "unhealthy_false_alarm": 0.292,
+          "category_exact": 0.517
+        },
+        "ens_target_raw": {
+          "mae": 15.8,
+          "bias": -1.82,
+          "unhealthy_recall": 0.581,
+          "unhealthy_false_alarm": 0.302,
+          "category_exact": 0.532
+        },
+        "ens_quantile60": {
+          "mae": 16.44,
+          "bias": -4.39,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.299,
+          "category_exact": 0.51
+        }
+      },
+      "sub_daily": {
+        "ens_base": {
+          "mae": 15.0,
+          "bias": -4.7,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.264,
+          "category_exact": 0.554
+        },
+        "ens_weight_mild": {
+          "mae": 15.31,
+          "bias": -4.17,
+          "unhealthy_recall": 0.489,
+          "unhealthy_false_alarm": 0.302,
+          "category_exact": 0.523
+        },
+        "ens_weight_inv": {
+          "mae": 14.97,
+          "bias": -4.33,
+          "unhealthy_recall": 0.495,
+          "unhealthy_false_alarm": 0.248,
+          "category_exact": 0.532
+        },
+        "ens_calib_linear": {
+          "mae": 14.94,
+          "bias": -0.6,
+          "unhealthy_recall": 0.516,
+          "unhealthy_false_alarm": 0.362,
+          "category_exact": 0.52
+        },
+        "ens_calib_iso": {
+          "mae": 15.06,
+          "bias": -0.63,
+          "unhealthy_recall": 0.5,
+          "unhealthy_false_alarm": 0.313,
+          "category_exact": 0.515
+        },
+        "ens_target_raw": {
+          "mae": 14.97,
+          "bias": -1.5,
+          "unhealthy_recall": 0.543,
+          "unhealthy_false_alarm": 0.324,
+          "category_exact": 0.532
+        },
+        "ens_quantile60": {
+          "mae": 15.63,
+          "bias": -3.81,
+          "unhealthy_recall": 0.457,
+          "unhealthy_false_alarm": 0.323,
+          "category_exact": 0.509
+        }
+      },
+      "pm_ge_55": {
+        "ens_base": {
+          "mae": 34.73,
+          "bias": -27.62,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.424
+        },
+        "ens_weight_mild": {
+          "mae": 35.0,
+          "bias": -27.31,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.438
+        },
+        "ens_weight_inv": {
+          "mae": 33.61,
+          "bias": -26.17,
+          "unhealthy_recall": 0.537,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.433
+        },
+        "ens_calib_linear": {
+          "mae": 32.07,
+          "bias": -22.45,
+          "unhealthy_recall": 0.552,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.453
+        },
+        "ens_calib_iso": {
+          "mae": 32.85,
+          "bias": -21.25,
+          "unhealthy_recall": 0.537,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.433
+        },
+        "ens_target_raw": {
+          "mae": 30.84,
+          "bias": -22.42,
+          "unhealthy_recall": 0.581,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.478
+        },
+        "ens_quantile60": {
+          "mae": 36.22,
+          "bias": -31.27,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.404
+        }
+      },
+      "pm_ge_100": {
+        "ens_base": {
+          "mae": 56.02,
+          "bias": -51.02,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "ens_weight_mild": {
+          "mae": 56.89,
+          "bias": -50.38,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "ens_weight_inv": {
+          "mae": 53.88,
+          "bias": -47.93,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "ens_calib_linear": {
+          "mae": 52.47,
+          "bias": -45.71,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "ens_calib_iso": {
+          "mae": 50.76,
+          "bias": -44.06,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "ens_target_raw": {
+          "mae": 52.35,
+          "bias": -45.45,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "ens_quantile60": {
+          "mae": 60.75,
+          "bias": -59.48,
+          "unhealthy_recall": 0.82,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.525
+        }
+      },
+      "pm_lt_35": {
+        "ens_base": {
+          "mae": 8.88,
+          "bias": 4.63,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.632
+        },
+        "ens_weight_mild": {
+          "mae": 9.28,
+          "bias": 5.19,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.574
+        },
+        "ens_weight_inv": {
+          "mae": 9.19,
+          "bias": 4.79,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.595
+        },
+        "ens_calib_linear": {
+          "mae": 10.44,
+          "bias": 8.2,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.513
+        },
+        "ens_calib_iso": {
+          "mae": 10.31,
+          "bias": 7.9,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.517
+        },
+        "ens_target_raw": {
+          "mae": 10.71,
+          "bias": 7.33,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.543
+        },
+        "ens_quantile60": {
+          "mae": 9.94,
+          "bias": 6.88,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.556
+        }
+      }
+    }
+  },
+  "per_layout": [
+    {
+      "all": {
+        "base": {
+          "mae": 16.0,
+          "bias": -7.38,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.143,
+          "category_exact": 0.553
+        },
+        "weight_mild": {
+          "mae": 16.69,
+          "bias": -6.62,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.198,
+          "category_exact": 0.527
+        },
+        "weight_inv": {
+          "mae": 16.91,
+          "bias": -6.17,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.231,
+          "category_exact": 0.505
+        },
+        "calib_linear": {
+          "mae": 16.18,
+          "bias": 0.52,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.319,
+          "category_exact": 0.505
+        },
+        "calib_iso": {
+          "mae": 16.76,
+          "bias": -0.04,
+          "unhealthy_recall": 0.517,
+          "unhealthy_false_alarm": 0.255,
+          "category_exact": 0.501
+        },
+        "target_raw": {
+          "mae": 17.58,
+          "bias": -1.44,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.379,
+          "category_exact": 0.465
+        },
+        "quantile60": {
+          "mae": 18.68,
+          "bias": -5.91,
+          "unhealthy_recall": 0.443,
+          "unhealthy_false_alarm": 0.323,
+          "category_exact": 0.456
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 15.19,
+          "bias": -6.98,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.149,
+          "category_exact": 0.553
+        },
+        "weight_mild": {
+          "mae": 15.91,
+          "bias": -6.39,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.209,
+          "category_exact": 0.529
+        },
+        "weight_inv": {
+          "mae": 16.08,
+          "bias": -6.07,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.25,
+          "category_exact": 0.504
+        },
+        "calib_linear": {
+          "mae": 15.35,
+          "bias": 0.8,
+          "unhealthy_recall": 0.516,
+          "unhealthy_false_alarm": 0.345,
+          "category_exact": 0.502
+        },
+        "calib_iso": {
+          "mae": 16.06,
+          "bias": 0.16,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.285,
+          "category_exact": 0.496
+        },
+        "target_raw": {
+          "mae": 16.54,
+          "bias": -1.43,
+          "unhealthy_recall": 0.511,
+          "unhealthy_false_alarm": 0.405,
+          "category_exact": 0.466
+        },
+        "quantile60": {
+          "mae": 17.73,
+          "bias": -5.29,
+          "unhealthy_recall": 0.402,
+          "unhealthy_false_alarm": 0.345,
+          "category_exact": 0.454
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 36.84,
+          "bias": -30.44,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "weight_mild": {
+          "mae": 38.04,
+          "bias": -29.97,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "weight_inv": {
+          "mae": 37.08,
+          "bias": -27.09,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "calib_linear": {
+          "mae": 31.75,
+          "bias": -20.19,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.453
+        },
+        "calib_iso": {
+          "mae": 33.71,
+          "bias": -19.54,
+          "unhealthy_recall": 0.517,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.419
+        },
+        "target_raw": {
+          "mae": 35.22,
+          "bias": -23.91,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.438
+        },
+        "quantile60": {
+          "mae": 42.71,
+          "bias": -37.4,
+          "unhealthy_recall": 0.443,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.365
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 56.66,
+          "bias": -54.54,
+          "unhealthy_recall": 0.852,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.557
+        },
+        "weight_mild": {
+          "mae": 59.74,
+          "bias": -56.13,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "weight_inv": {
+          "mae": 54.61,
+          "bias": -49.04,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_linear": {
+          "mae": 48.01,
+          "bias": -42.42,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_iso": {
+          "mae": 47.82,
+          "bias": -39.63,
+          "unhealthy_recall": 0.836,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.541
+        },
+        "target_raw": {
+          "mae": 55.09,
+          "bias": -49.06,
+          "unhealthy_recall": 0.934,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "quantile60": {
+          "mae": 73.21,
+          "bias": -72.88,
+          "unhealthy_recall": 0.689,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.426
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 8.23,
+          "bias": 2.91,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.658
+        },
+        "weight_mild": {
+          "mae": 8.73,
+          "bias": 3.64,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.61
+        },
+        "weight_inv": {
+          "mae": 8.67,
+          "bias": 3.51,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.608
+        },
+        "calib_linear": {
+          "mae": 11.57,
+          "bias": 9.54,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.491
+        },
+        "calib_iso": {
+          "mae": 11.64,
+          "bias": 8.71,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.472
+        },
+        "target_raw": {
+          "mae": 11.9,
+          "bias": 7.69,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.5
+        },
+        "quantile60": {
+          "mae": 10.21,
+          "bias": 7.47,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.535
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 15.98,
+          "bias": -7.0,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.217,
+          "category_exact": 0.528
+        },
+        "weight_mild": {
+          "mae": 15.89,
+          "bias": -6.14,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.224,
+          "category_exact": 0.521
+        },
+        "weight_inv": {
+          "mae": 16.29,
+          "bias": -5.16,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.246,
+          "category_exact": 0.501
+        },
+        "calib_linear": {
+          "mae": 17.09,
+          "bias": 0.9,
+          "unhealthy_recall": 0.596,
+          "unhealthy_false_alarm": 0.41,
+          "category_exact": 0.435
+        },
+        "calib_iso": {
+          "mae": 17.16,
+          "bias": -0.09,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.268,
+          "category_exact": 0.448
+        },
+        "target_raw": {
+          "mae": 17.82,
+          "bias": -1.24,
+          "unhealthy_recall": 0.601,
+          "unhealthy_false_alarm": 0.387,
+          "category_exact": 0.446
+        },
+        "quantile60": {
+          "mae": 18.37,
+          "bias": -5.04,
+          "unhealthy_recall": 0.488,
+          "unhealthy_false_alarm": 0.303,
+          "category_exact": 0.457
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 15.09,
+          "bias": -6.37,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.23,
+          "category_exact": 0.529
+        },
+        "weight_mild": {
+          "mae": 15.06,
+          "bias": -5.59,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.241,
+          "category_exact": 0.519
+        },
+        "weight_inv": {
+          "mae": 15.45,
+          "bias": -4.74,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.27,
+          "category_exact": 0.497
+        },
+        "calib_linear": {
+          "mae": 16.21,
+          "bias": 1.38,
+          "unhealthy_recall": 0.56,
+          "unhealthy_false_alarm": 0.437,
+          "category_exact": 0.43
+        },
+        "calib_iso": {
+          "mae": 16.3,
+          "bias": 0.27,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.282,
+          "category_exact": 0.446
+        },
+        "target_raw": {
+          "mae": 16.91,
+          "bias": -0.83,
+          "unhealthy_recall": 0.571,
+          "unhealthy_false_alarm": 0.41,
+          "category_exact": 0.444
+        },
+        "quantile60": {
+          "mae": 17.5,
+          "bias": -4.27,
+          "unhealthy_recall": 0.462,
+          "unhealthy_false_alarm": 0.315,
+          "category_exact": 0.458
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 36.7,
+          "bias": -32.35,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.419
+        },
+        "weight_mild": {
+          "mae": 35.21,
+          "bias": -30.98,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.433
+        },
+        "weight_inv": {
+          "mae": 34.26,
+          "bias": -26.93,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.438
+        },
+        "calib_linear": {
+          "mae": 31.78,
+          "bias": -21.56,
+          "unhealthy_recall": 0.596,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.507
+        },
+        "calib_iso": {
+          "mae": 34.24,
+          "bias": -21.14,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.433
+        },
+        "target_raw": {
+          "mae": 34.16,
+          "bias": -26.68,
+          "unhealthy_recall": 0.601,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.502
+        },
+        "quantile60": {
+          "mae": 40.74,
+          "bias": -37.25,
+          "unhealthy_recall": 0.488,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 61.72,
+          "bias": -61.3,
+          "unhealthy_recall": 0.852,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_mild": {
+          "mae": 59.26,
+          "bias": -57.03,
+          "unhealthy_recall": 0.852,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_inv": {
+          "mae": 53.03,
+          "bias": -49.78,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_linear": {
+          "mae": 52.93,
+          "bias": -47.99,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_iso": {
+          "mae": 48.16,
+          "bias": -43.82,
+          "unhealthy_recall": 0.852,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "target_raw": {
+          "mae": 59.47,
+          "bias": -55.49,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "quantile60": {
+          "mae": 72.51,
+          "bias": -72.51,
+          "unhealthy_recall": 0.738,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.475
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 8.54,
+          "bias": 4.06,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.604
+        },
+        "weight_mild": {
+          "mae": 9.21,
+          "bias": 4.91,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.571
+        },
+        "weight_inv": {
+          "mae": 9.23,
+          "bias": 4.74,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.565
+        },
+        "calib_linear": {
+          "mae": 12.43,
+          "bias": 10.59,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.437
+        },
+        "calib_iso": {
+          "mae": 11.61,
+          "bias": 9.75,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.437
+        },
+        "target_raw": {
+          "mae": 12.1,
+          "bias": 9.76,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.461
+        },
+        "quantile60": {
+          "mae": 11.14,
+          "bias": 8.39,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.513
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 16.07,
+          "bias": -7.25,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.14,
+          "category_exact": 0.547
+        },
+        "weight_mild": {
+          "mae": 16.04,
+          "bias": -6.57,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.189,
+          "category_exact": 0.513
+        },
+        "weight_inv": {
+          "mae": 16.1,
+          "bias": -5.76,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.212,
+          "category_exact": 0.493
+        },
+        "calib_linear": {
+          "mae": 16.38,
+          "bias": -0.14,
+          "unhealthy_recall": 0.547,
+          "unhealthy_false_alarm": 0.306,
+          "category_exact": 0.486
+        },
+        "calib_iso": {
+          "mae": 17.11,
+          "bias": -0.64,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.259,
+          "category_exact": 0.462
+        },
+        "target_raw": {
+          "mae": 17.04,
+          "bias": -1.38,
+          "unhealthy_recall": 0.562,
+          "unhealthy_false_alarm": 0.36,
+          "category_exact": 0.508
+        },
+        "quantile60": {
+          "mae": 17.78,
+          "bias": -5.31,
+          "unhealthy_recall": 0.468,
+          "unhealthy_false_alarm": 0.252,
+          "category_exact": 0.463
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 15.46,
+          "bias": -6.91,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.146,
+          "category_exact": 0.548
+        },
+        "weight_mild": {
+          "mae": 15.51,
+          "bias": -6.25,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.204,
+          "category_exact": 0.511
+        },
+        "weight_inv": {
+          "mae": 15.5,
+          "bias": -5.63,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.233,
+          "category_exact": 0.488
+        },
+        "calib_linear": {
+          "mae": 15.79,
+          "bias": 0.07,
+          "unhealthy_recall": 0.505,
+          "unhealthy_false_alarm": 0.326,
+          "category_exact": 0.482
+        },
+        "calib_iso": {
+          "mae": 16.41,
+          "bias": -0.3,
+          "unhealthy_recall": 0.457,
+          "unhealthy_false_alarm": 0.276,
+          "category_exact": 0.461
+        },
+        "target_raw": {
+          "mae": 16.32,
+          "bias": -1.34,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.386,
+          "category_exact": 0.506
+        },
+        "quantile60": {
+          "mae": 17.01,
+          "bias": -4.67,
+          "unhealthy_recall": 0.435,
+          "unhealthy_false_alarm": 0.266,
+          "category_exact": 0.46
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 36.23,
+          "bias": -31.15,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.424
+        },
+        "weight_mild": {
+          "mae": 34.37,
+          "bias": -29.3,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.424
+        },
+        "weight_inv": {
+          "mae": 33.09,
+          "bias": -26.28,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.448
+        },
+        "calib_linear": {
+          "mae": 31.76,
+          "bias": -22.63,
+          "unhealthy_recall": 0.547,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.458
+        },
+        "calib_iso": {
+          "mae": 34.21,
+          "bias": -20.81,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.404
+        },
+        "target_raw": {
+          "mae": 32.59,
+          "bias": -23.16,
+          "unhealthy_recall": 0.562,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.468
+        },
+        "quantile60": {
+          "mae": 39.59,
+          "bias": -35.4,
+          "unhealthy_recall": 0.468,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.379
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 58.02,
+          "bias": -55.88,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "weight_mild": {
+          "mae": 55.17,
+          "bias": -52.15,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_inv": {
+          "mae": 49.85,
+          "bias": -45.9,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "calib_linear": {
+          "mae": 53.62,
+          "bias": -48.34,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "calib_iso": {
+          "mae": 49.12,
+          "bias": -42.85,
+          "unhealthy_recall": 0.787,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.508
+        },
+        "target_raw": {
+          "mae": 52.28,
+          "bias": -43.77,
+          "unhealthy_recall": 0.918,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "quantile60": {
+          "mae": 68.77,
+          "bias": -68.19,
+          "unhealthy_recall": 0.738,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.459
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 8.62,
+          "bias": 3.61,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.632
+        },
+        "weight_mild": {
+          "mae": 9.25,
+          "bias": 3.67,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.597
+        },
+        "weight_inv": {
+          "mae": 9.55,
+          "bias": 3.68,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.584
+        },
+        "calib_linear": {
+          "mae": 11.91,
+          "bias": 9.86,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.442
+        },
+        "calib_iso": {
+          "mae": 11.65,
+          "bias": 8.92,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.435
+        },
+        "target_raw": {
+          "mae": 12.17,
+          "bias": 7.96,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.5
+        },
+        "quantile60": {
+          "mae": 10.7,
+          "bias": 7.2,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.498
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 17.14,
+          "bias": -7.07,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.195,
+          "category_exact": 0.532
+        },
+        "weight_mild": {
+          "mae": 17.59,
+          "bias": -6.0,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.268,
+          "category_exact": 0.496
+        },
+        "weight_inv": {
+          "mae": 17.09,
+          "bias": -6.24,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.244,
+          "category_exact": 0.501
+        },
+        "calib_linear": {
+          "mae": 17.36,
+          "bias": 1.2,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.325,
+          "category_exact": 0.46
+        },
+        "calib_iso": {
+          "mae": 18.29,
+          "bias": 1.31,
+          "unhealthy_recall": 0.547,
+          "unhealthy_false_alarm": 0.327,
+          "category_exact": 0.462
+        },
+        "target_raw": {
+          "mae": 17.5,
+          "bias": -0.37,
+          "unhealthy_recall": 0.606,
+          "unhealthy_false_alarm": 0.332,
+          "category_exact": 0.46
+        },
+        "quantile60": {
+          "mae": 18.8,
+          "bias": -5.51,
+          "unhealthy_recall": 0.463,
+          "unhealthy_false_alarm": 0.314,
+          "category_exact": 0.456
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.4,
+          "bias": -6.66,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.207,
+          "category_exact": 0.532
+        },
+        "weight_mild": {
+          "mae": 16.85,
+          "bias": -5.61,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.282,
+          "category_exact": 0.496
+        },
+        "weight_inv": {
+          "mae": 16.31,
+          "bias": -5.93,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.263,
+          "category_exact": 0.501
+        },
+        "calib_linear": {
+          "mae": 16.55,
+          "bias": 1.53,
+          "unhealthy_recall": 0.505,
+          "unhealthy_false_alarm": 0.345,
+          "category_exact": 0.457
+        },
+        "calib_iso": {
+          "mae": 17.32,
+          "bias": 1.49,
+          "unhealthy_recall": 0.511,
+          "unhealthy_false_alarm": 0.352,
+          "category_exact": 0.46
+        },
+        "target_raw": {
+          "mae": 16.66,
+          "bias": -0.26,
+          "unhealthy_recall": 0.571,
+          "unhealthy_false_alarm": 0.352,
+          "category_exact": 0.458
+        },
+        "quantile60": {
+          "mae": 17.92,
+          "bias": -4.88,
+          "unhealthy_recall": 0.429,
+          "unhealthy_false_alarm": 0.336,
+          "category_exact": 0.455
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 38.29,
+          "bias": -29.71,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "weight_mild": {
+          "mae": 38.79,
+          "bias": -29.08,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "weight_inv": {
+          "mae": 35.87,
+          "bias": -26.79,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "calib_linear": {
+          "mae": 33.56,
+          "bias": -19.36,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.438
+        },
+        "calib_iso": {
+          "mae": 35.84,
+          "bias": -16.96,
+          "unhealthy_recall": 0.547,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.458
+        },
+        "target_raw": {
+          "mae": 30.4,
+          "bias": -19.29,
+          "unhealthy_recall": 0.606,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.507
+        },
+        "quantile60": {
+          "mae": 42.21,
+          "bias": -36.99,
+          "unhealthy_recall": 0.463,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.379
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 58.4,
+          "bias": -55.16,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_mild": {
+          "mae": 59.12,
+          "bias": -53.88,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "weight_inv": {
+          "mae": 52.89,
+          "bias": -48.97,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "calib_linear": {
+          "mae": 50.23,
+          "bias": -44.55,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_iso": {
+          "mae": 46.44,
+          "bias": -41.24,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "target_raw": {
+          "mae": 50.01,
+          "bias": -44.02,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "quantile60": {
+          "mae": 72.09,
+          "bias": -72.09,
+          "unhealthy_recall": 0.787,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.508
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 8.38,
+          "bias": 3.08,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.654
+        },
+        "weight_mild": {
+          "mae": 9.06,
+          "bias": 4.2,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.567
+        },
+        "weight_inv": {
+          "mae": 9.21,
+          "bias": 3.4,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.606
+        },
+        "calib_linear": {
+          "mae": 11.92,
+          "bias": 10.22,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.42
+        },
+        "calib_iso": {
+          "mae": 12.46,
+          "bias": 9.63,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.418
+        },
+        "target_raw": {
+          "mae": 12.31,
+          "bias": 8.49,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.483
+        },
+        "quantile60": {
+          "mae": 10.48,
+          "bias": 7.59,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.526
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 16.88,
+          "bias": -7.33,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.187,
+          "category_exact": 0.513
+        },
+        "weight_mild": {
+          "mae": 16.44,
+          "bias": -6.78,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.213,
+          "category_exact": 0.484
+        },
+        "weight_inv": {
+          "mae": 16.89,
+          "bias": -6.91,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.268,
+          "category_exact": 0.495
+        },
+        "calib_linear": {
+          "mae": 16.67,
+          "bias": 1.1,
+          "unhealthy_recall": 0.655,
+          "unhealthy_false_alarm": 0.311,
+          "category_exact": 0.474
+        },
+        "calib_iso": {
+          "mae": 16.61,
+          "bias": 0.56,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.208,
+          "category_exact": 0.461
+        },
+        "target_raw": {
+          "mae": 16.7,
+          "bias": -1.55,
+          "unhealthy_recall": 0.606,
+          "unhealthy_false_alarm": 0.317,
+          "category_exact": 0.511
+        },
+        "quantile60": {
+          "mae": 17.84,
+          "bias": -5.47,
+          "unhealthy_recall": 0.448,
+          "unhealthy_false_alarm": 0.278,
+          "category_exact": 0.454
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.06,
+          "bias": -6.89,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.2,
+          "category_exact": 0.514
+        },
+        "weight_mild": {
+          "mae": 15.61,
+          "bias": -6.35,
+          "unhealthy_recall": 0.457,
+          "unhealthy_false_alarm": 0.222,
+          "category_exact": 0.486
+        },
+        "weight_inv": {
+          "mae": 16.07,
+          "bias": -6.54,
+          "unhealthy_recall": 0.495,
+          "unhealthy_false_alarm": 0.278,
+          "category_exact": 0.497
+        },
+        "calib_linear": {
+          "mae": 15.81,
+          "bias": 1.43,
+          "unhealthy_recall": 0.625,
+          "unhealthy_false_alarm": 0.331,
+          "category_exact": 0.472
+        },
+        "calib_iso": {
+          "mae": 15.62,
+          "bias": 0.86,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.226,
+          "category_exact": 0.463
+        },
+        "target_raw": {
+          "mae": 15.88,
+          "bias": -1.4,
+          "unhealthy_recall": 0.582,
+          "unhealthy_false_alarm": 0.34,
+          "category_exact": 0.513
+        },
+        "quantile60": {
+          "mae": 16.93,
+          "bias": -4.8,
+          "unhealthy_recall": 0.424,
+          "unhealthy_false_alarm": 0.291,
+          "category_exact": 0.455
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 36.72,
+          "bias": -30.06,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.394
+        },
+        "weight_mild": {
+          "mae": 35.96,
+          "bias": -29.49,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.374
+        },
+        "weight_inv": {
+          "mae": 35.99,
+          "bias": -28.06,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "calib_linear": {
+          "mae": 30.34,
+          "bias": -18.01,
+          "unhealthy_recall": 0.655,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.547
+        },
+        "calib_iso": {
+          "mae": 29.97,
+          "bias": -17.86,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.399
+        },
+        "target_raw": {
+          "mae": 32.44,
+          "bias": -23.12,
+          "unhealthy_recall": 0.606,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.507
+        },
+        "quantile60": {
+          "mae": 39.88,
+          "bias": -35.8,
+          "unhealthy_recall": 0.448,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.365
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 59.47,
+          "bias": -56.19,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_mild": {
+          "mae": 55.96,
+          "bias": -53.7,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_inv": {
+          "mae": 54.4,
+          "bias": -50.93,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "calib_linear": {
+          "mae": 51.19,
+          "bias": -42.21,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "calib_iso": {
+          "mae": 43.58,
+          "bias": -36.13,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "target_raw": {
+          "mae": 53.44,
+          "bias": -46.2,
+          "unhealthy_recall": 0.934,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.639
+        },
+        "quantile60": {
+          "mae": 71.52,
+          "bias": -71.52,
+          "unhealthy_recall": 0.754,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.475
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 9.12,
+          "bias": 3.11,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.597
+        },
+        "weight_mild": {
+          "mae": 8.87,
+          "bias": 3.44,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.571
+        },
+        "weight_inv": {
+          "mae": 8.85,
+          "bias": 2.74,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.639
+        },
+        "calib_linear": {
+          "mae": 12.45,
+          "bias": 9.67,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.416
+        },
+        "calib_iso": {
+          "mae": 12.58,
+          "bias": 9.15,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.396
+        },
+        "target_raw": {
+          "mae": 11.18,
+          "bias": 7.31,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.498
+        },
+        "quantile60": {
+          "mae": 10.35,
+          "bias": 7.23,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.474
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 16.97,
+          "bias": -7.27,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.211,
+          "category_exact": 0.521
+        },
+        "weight_mild": {
+          "mae": 16.83,
+          "bias": -6.56,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.235,
+          "category_exact": 0.504
+        },
+        "weight_inv": {
+          "mae": 17.38,
+          "bias": -6.61,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.245,
+          "category_exact": 0.495
+        },
+        "calib_linear": {
+          "mae": 17.47,
+          "bias": 1.21,
+          "unhealthy_recall": 0.65,
+          "unhealthy_false_alarm": 0.294,
+          "category_exact": 0.477
+        },
+        "calib_iso": {
+          "mae": 18.49,
+          "bias": 0.72,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.353,
+          "category_exact": 0.468
+        },
+        "target_raw": {
+          "mae": 16.67,
+          "bias": -1.17,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.351,
+          "category_exact": 0.468
+        },
+        "quantile60": {
+          "mae": 17.92,
+          "bias": -5.52,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.271,
+          "category_exact": 0.507
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.19,
+          "bias": -6.76,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.225,
+          "category_exact": 0.519
+        },
+        "weight_mild": {
+          "mae": 16.09,
+          "bias": -6.1,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.246,
+          "category_exact": 0.503
+        },
+        "weight_inv": {
+          "mae": 16.76,
+          "bias": -6.39,
+          "unhealthy_recall": 0.495,
+          "unhealthy_false_alarm": 0.26,
+          "category_exact": 0.491
+        },
+        "calib_linear": {
+          "mae": 16.66,
+          "bias": 1.52,
+          "unhealthy_recall": 0.614,
+          "unhealthy_false_alarm": 0.311,
+          "category_exact": 0.472
+        },
+        "calib_iso": {
+          "mae": 17.52,
+          "bias": 1.13,
+          "unhealthy_recall": 0.457,
+          "unhealthy_false_alarm": 0.382,
+          "category_exact": 0.465
+        },
+        "target_raw": {
+          "mae": 15.82,
+          "bias": -1.09,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.377,
+          "category_exact": 0.466
+        },
+        "quantile60": {
+          "mae": 17.05,
+          "bias": -4.83,
+          "unhealthy_recall": 0.451,
+          "unhealthy_false_alarm": 0.278,
+          "category_exact": 0.509
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 37.84,
+          "bias": -30.36,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.404
+        },
+        "weight_mild": {
+          "mae": 36.16,
+          "bias": -28.69,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.424
+        },
+        "weight_inv": {
+          "mae": 36.13,
+          "bias": -25.79,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.438
+        },
+        "calib_linear": {
+          "mae": 33.95,
+          "bias": -17.68,
+          "unhealthy_recall": 0.65,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.542
+        },
+        "calib_iso": {
+          "mae": 36.72,
+          "bias": -19.68,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "target_raw": {
+          "mae": 31.82,
+          "bias": -22.35,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.468
+        },
+        "quantile60": {
+          "mae": 40.68,
+          "bias": -35.98,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.389
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 57.07,
+          "bias": -54.35,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_mild": {
+          "mae": 54.06,
+          "bias": -50.93,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_inv": {
+          "mae": 48.34,
+          "bias": -42.58,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_linear": {
+          "mae": 48.89,
+          "bias": -40.63,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "calib_iso": {
+          "mae": 51.7,
+          "bias": -44.39,
+          "unhealthy_recall": 0.787,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.492
+        },
+        "target_raw": {
+          "mae": 47.22,
+          "bias": -42.88,
+          "unhealthy_recall": 0.934,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.656
+        },
+        "quantile60": {
+          "mae": 69.57,
+          "bias": -69.35,
+          "unhealthy_recall": 0.787,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.492
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 8.57,
+          "bias": 2.82,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.649
+        },
+        "weight_mild": {
+          "mae": 9.04,
+          "bias": 3.64,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.613
+        },
+        "weight_inv": {
+          "mae": 8.88,
+          "bias": 2.5,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.602
+        },
+        "calib_linear": {
+          "mae": 11.62,
+          "bias": 8.99,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.4
+        },
+        "calib_iso": {
+          "mae": 11.78,
+          "bias": 9.28,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.452
+        },
+        "target_raw": {
+          "mae": 11.29,
+          "bias": 8.29,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.485
+        },
+        "quantile60": {
+          "mae": 10.1,
+          "bias": 6.73,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.565
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 16.42,
+          "bias": -6.95,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.184,
+          "category_exact": 0.491
+        },
+        "weight_mild": {
+          "mae": 16.36,
+          "bias": -6.2,
+          "unhealthy_recall": 0.552,
+          "unhealthy_false_alarm": 0.228,
+          "category_exact": 0.531
+        },
+        "weight_inv": {
+          "mae": 16.88,
+          "bias": -6.39,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.294,
+          "category_exact": 0.511
+        },
+        "calib_linear": {
+          "mae": 17.2,
+          "bias": 1.67,
+          "unhealthy_recall": 0.606,
+          "unhealthy_false_alarm": 0.349,
+          "category_exact": 0.436
+        },
+        "calib_iso": {
+          "mae": 17.98,
+          "bias": 1.15,
+          "unhealthy_recall": 0.571,
+          "unhealthy_false_alarm": 0.389,
+          "category_exact": 0.412
+        },
+        "target_raw": {
+          "mae": 16.96,
+          "bias": -1.2,
+          "unhealthy_recall": 0.567,
+          "unhealthy_false_alarm": 0.385,
+          "category_exact": 0.489
+        },
+        "quantile60": {
+          "mae": 18.23,
+          "bias": -6.18,
+          "unhealthy_recall": 0.453,
+          "unhealthy_false_alarm": 0.246,
+          "category_exact": 0.481
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 15.66,
+          "bias": -6.47,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.194,
+          "category_exact": 0.489
+        },
+        "weight_mild": {
+          "mae": 15.63,
+          "bias": -5.71,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.236,
+          "category_exact": 0.532
+        },
+        "weight_inv": {
+          "mae": 16.22,
+          "bias": -5.94,
+          "unhealthy_recall": 0.533,
+          "unhealthy_false_alarm": 0.31,
+          "category_exact": 0.512
+        },
+        "calib_linear": {
+          "mae": 16.44,
+          "bias": 2.01,
+          "unhealthy_recall": 0.571,
+          "unhealthy_false_alarm": 0.375,
+          "category_exact": 0.43
+        },
+        "calib_iso": {
+          "mae": 17.11,
+          "bias": 1.44,
+          "unhealthy_recall": 0.533,
+          "unhealthy_false_alarm": 0.424,
+          "category_exact": 0.404
+        },
+        "target_raw": {
+          "mae": 16.11,
+          "bias": -0.77,
+          "unhealthy_recall": 0.538,
+          "unhealthy_false_alarm": 0.411,
+          "category_exact": 0.487
+        },
+        "quantile60": {
+          "mae": 17.44,
+          "bias": -5.42,
+          "unhealthy_recall": 0.424,
+          "unhealthy_false_alarm": 0.264,
+          "category_exact": 0.481
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 36.55,
+          "bias": -29.79,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.404
+        },
+        "weight_mild": {
+          "mae": 36.02,
+          "bias": -28.81,
+          "unhealthy_recall": 0.552,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.463
+        },
+        "weight_inv": {
+          "mae": 36.37,
+          "bias": -28.05,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.463
+        },
+        "calib_linear": {
+          "mae": 30.67,
+          "bias": -18.34,
+          "unhealthy_recall": 0.606,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.507
+        },
+        "calib_iso": {
+          "mae": 31.59,
+          "bias": -19.27,
+          "unhealthy_recall": 0.571,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.478
+        },
+        "target_raw": {
+          "mae": 32.92,
+          "bias": -24.5,
+          "unhealthy_recall": 0.567,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.478
+        },
+        "quantile60": {
+          "mae": 41.59,
+          "bias": -37.19,
+          "unhealthy_recall": 0.453,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.369
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 57.66,
+          "bias": -53.94,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "weight_mild": {
+          "mae": 57.97,
+          "bias": -55.02,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_inv": {
+          "mae": 55.93,
+          "bias": -52.69,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "calib_linear": {
+          "mae": 46.48,
+          "bias": -39.75,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_iso": {
+          "mae": 46.15,
+          "bias": -41.29,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "target_raw": {
+          "mae": 56.51,
+          "bias": -50.32,
+          "unhealthy_recall": 0.951,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.656
+        },
+        "quantile60": {
+          "mae": 71.8,
+          "bias": -71.72,
+          "unhealthy_recall": 0.754,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.492
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 8.46,
+          "bias": 3.36,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.597
+        },
+        "weight_mild": {
+          "mae": 8.66,
+          "bias": 3.35,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.587
+        },
+        "weight_inv": {
+          "mae": 8.61,
+          "bias": 3.19,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.617
+        },
+        "calib_linear": {
+          "mae": 12.97,
+          "bias": 10.56,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.368
+        },
+        "calib_iso": {
+          "mae": 13.82,
+          "bias": 9.83,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.318
+        },
+        "target_raw": {
+          "mae": 11.8,
+          "bias": 8.73,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.513
+        },
+        "quantile60": {
+          "mae": 9.92,
+          "bias": 7.01,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.543
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 17.3,
+          "bias": -7.98,
+          "unhealthy_recall": 0.448,
+          "unhealthy_false_alarm": 0.15,
+          "category_exact": 0.495
+        },
+        "weight_mild": {
+          "mae": 16.97,
+          "bias": -6.99,
+          "unhealthy_recall": 0.483,
+          "unhealthy_false_alarm": 0.176,
+          "category_exact": 0.495
+        },
+        "weight_inv": {
+          "mae": 17.36,
+          "bias": -6.54,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.209,
+          "category_exact": 0.504
+        },
+        "calib_linear": {
+          "mae": 17.1,
+          "bias": 0.07,
+          "unhealthy_recall": 0.606,
+          "unhealthy_false_alarm": 0.339,
+          "category_exact": 0.478
+        },
+        "calib_iso": {
+          "mae": 17.2,
+          "bias": -0.49,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.25,
+          "category_exact": 0.426
+        },
+        "target_raw": {
+          "mae": 16.53,
+          "bias": -0.54,
+          "unhealthy_recall": 0.631,
+          "unhealthy_false_alarm": 0.34,
+          "category_exact": 0.498
+        },
+        "quantile60": {
+          "mae": 18.25,
+          "bias": -5.66,
+          "unhealthy_recall": 0.424,
+          "unhealthy_false_alarm": 0.265,
+          "category_exact": 0.446
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.38,
+          "bias": -7.35,
+          "unhealthy_recall": 0.44,
+          "unhealthy_false_alarm": 0.156,
+          "category_exact": 0.497
+        },
+        "weight_mild": {
+          "mae": 16.08,
+          "bias": -6.4,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.187,
+          "category_exact": 0.497
+        },
+        "weight_inv": {
+          "mae": 16.5,
+          "bias": -6.14,
+          "unhealthy_recall": 0.5,
+          "unhealthy_false_alarm": 0.22,
+          "category_exact": 0.506
+        },
+        "calib_linear": {
+          "mae": 16.18,
+          "bias": 0.58,
+          "unhealthy_recall": 0.576,
+          "unhealthy_false_alarm": 0.358,
+          "category_exact": 0.475
+        },
+        "calib_iso": {
+          "mae": 16.28,
+          "bias": 0.1,
+          "unhealthy_recall": 0.451,
+          "unhealthy_false_alarm": 0.265,
+          "category_exact": 0.423
+        },
+        "target_raw": {
+          "mae": 15.51,
+          "bias": -0.08,
+          "unhealthy_recall": 0.614,
+          "unhealthy_false_alarm": 0.343,
+          "category_exact": 0.502
+        },
+        "quantile60": {
+          "mae": 17.33,
+          "bias": -4.97,
+          "unhealthy_recall": 0.386,
+          "unhealthy_false_alarm": 0.283,
+          "category_exact": 0.445
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 37.75,
+          "bias": -31.61,
+          "unhealthy_recall": 0.448,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.36
+        },
+        "weight_mild": {
+          "mae": 35.52,
+          "bias": -29.98,
+          "unhealthy_recall": 0.483,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.389
+        },
+        "weight_inv": {
+          "mae": 35.73,
+          "bias": -27.97,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.429
+        },
+        "calib_linear": {
+          "mae": 31.53,
+          "bias": -20.28,
+          "unhealthy_recall": 0.606,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.493
+        },
+        "calib_iso": {
+          "mae": 31.86,
+          "bias": -19.91,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.379
+        },
+        "target_raw": {
+          "mae": 29.34,
+          "bias": -21.66,
+          "unhealthy_recall": 0.631,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.527
+        },
+        "quantile60": {
+          "mae": 39.8,
+          "bias": -36.11,
+          "unhealthy_recall": 0.424,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.34
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 60.02,
+          "bias": -56.4,
+          "unhealthy_recall": 0.836,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "weight_mild": {
+          "mae": 55.42,
+          "bias": -52.04,
+          "unhealthy_recall": 0.852,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "weight_inv": {
+          "mae": 54.87,
+          "bias": -50.75,
+          "unhealthy_recall": 0.852,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_linear": {
+          "mae": 50.97,
+          "bias": -42.1,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.557
+        },
+        "calib_iso": {
+          "mae": 42.89,
+          "bias": -36.06,
+          "unhealthy_recall": 0.852,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "target_raw": {
+          "mae": 51.61,
+          "bias": -44.11,
+          "unhealthy_recall": 0.951,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.639
+        },
+        "quantile60": {
+          "mae": 66.64,
+          "bias": -66.37,
+          "unhealthy_recall": 0.77,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.492
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 9.55,
+          "bias": 3.33,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.608
+        },
+        "weight_mild": {
+          "mae": 10.26,
+          "bias": 3.72,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.548
+        },
+        "weight_inv": {
+          "mae": 10.2,
+          "bias": 3.66,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.569
+        },
+        "calib_linear": {
+          "mae": 12.91,
+          "bias": 9.94,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.429
+        },
+        "calib_iso": {
+          "mae": 12.8,
+          "bias": 9.32,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.411
+        },
+        "target_raw": {
+          "mae": 12.46,
+          "bias": 8.62,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.463
+        },
+        "quantile60": {
+          "mae": 10.65,
+          "bias": 7.7,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.519
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 16.75,
+          "bias": -8.43,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.215,
+          "category_exact": 0.525
+        },
+        "weight_mild": {
+          "mae": 16.65,
+          "bias": -7.43,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.264,
+          "category_exact": 0.528
+        },
+        "weight_inv": {
+          "mae": 16.82,
+          "bias": -7.66,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.209,
+          "category_exact": 0.535
+        },
+        "calib_linear": {
+          "mae": 15.99,
+          "bias": -0.75,
+          "unhealthy_recall": 0.567,
+          "unhealthy_false_alarm": 0.358,
+          "category_exact": 0.534
+        },
+        "calib_iso": {
+          "mae": 16.14,
+          "bias": -1.03,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.321,
+          "category_exact": 0.531
+        },
+        "target_raw": {
+          "mae": 16.03,
+          "bias": -1.57,
+          "unhealthy_recall": 0.685,
+          "unhealthy_false_alarm": 0.319,
+          "category_exact": 0.578
+        },
+        "quantile60": {
+          "mae": 18.7,
+          "bias": -5.1,
+          "unhealthy_recall": 0.463,
+          "unhealthy_false_alarm": 0.314,
+          "category_exact": 0.471
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.12,
+          "bias": -8.14,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.239,
+          "category_exact": 0.522
+        },
+        "weight_mild": {
+          "mae": 16.06,
+          "bias": -7.16,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.295,
+          "category_exact": 0.527
+        },
+        "weight_inv": {
+          "mae": 16.2,
+          "bias": -7.48,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.223,
+          "category_exact": 0.537
+        },
+        "calib_linear": {
+          "mae": 15.31,
+          "bias": -0.7,
+          "unhealthy_recall": 0.533,
+          "unhealthy_false_alarm": 0.38,
+          "category_exact": 0.537
+        },
+        "calib_iso": {
+          "mae": 15.36,
+          "bias": -0.82,
+          "unhealthy_recall": 0.505,
+          "unhealthy_false_alarm": 0.34,
+          "category_exact": 0.53
+        },
+        "target_raw": {
+          "mae": 15.25,
+          "bias": -1.52,
+          "unhealthy_recall": 0.663,
+          "unhealthy_false_alarm": 0.337,
+          "category_exact": 0.58
+        },
+        "quantile60": {
+          "mae": 17.86,
+          "bias": -4.41,
+          "unhealthy_recall": 0.424,
+          "unhealthy_false_alarm": 0.345,
+          "category_exact": 0.467
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 36.88,
+          "bias": -31.69,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "weight_mild": {
+          "mae": 35.35,
+          "bias": -29.25,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "weight_inv": {
+          "mae": 34.61,
+          "bias": -27.09,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "calib_linear": {
+          "mae": 30.02,
+          "bias": -20.42,
+          "unhealthy_recall": 0.567,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.463
+        },
+        "calib_iso": {
+          "mae": 30.09,
+          "bias": -19.75,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.448
+        },
+        "target_raw": {
+          "mae": 29.42,
+          "bias": -20.19,
+          "unhealthy_recall": 0.685,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.596
+        },
+        "quantile60": {
+          "mae": 40.55,
+          "bias": -34.7,
+          "unhealthy_recall": 0.463,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.369
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 56.59,
+          "bias": -55.86,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_mild": {
+          "mae": 53.13,
+          "bias": -51.84,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "weight_inv": {
+          "mae": 48.56,
+          "bias": -45.93,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "calib_linear": {
+          "mae": 45.91,
+          "bias": -43.07,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "calib_iso": {
+          "mae": 43.52,
+          "bias": -38.11,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "target_raw": {
+          "mae": 47.39,
+          "bias": -42.96,
+          "unhealthy_recall": 0.934,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.672
+        },
+        "quantile60": {
+          "mae": 69.6,
+          "bias": -67.77,
+          "unhealthy_recall": 0.787,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.475
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 9.03,
+          "bias": 1.79,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.641
+        },
+        "weight_mild": {
+          "mae": 9.25,
+          "bias": 2.67,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.652
+        },
+        "weight_inv": {
+          "mae": 9.09,
+          "bias": 1.54,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.669
+        },
+        "calib_linear": {
+          "mae": 11.55,
+          "bias": 7.69,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.524
+        },
+        "calib_iso": {
+          "mae": 11.8,
+          "bias": 7.1,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.509
+        },
+        "target_raw": {
+          "mae": 11.99,
+          "bias": 6.13,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.558
+        },
+        "quantile60": {
+          "mae": 11.08,
+          "bias": 7.29,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.539
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 17.2,
+          "bias": -6.6,
+          "unhealthy_recall": 0.384,
+          "unhealthy_false_alarm": 0.316,
+          "category_exact": 0.474
+        },
+        "weight_mild": {
+          "mae": 17.25,
+          "bias": -6.47,
+          "unhealthy_recall": 0.419,
+          "unhealthy_false_alarm": 0.28,
+          "category_exact": 0.477
+        },
+        "weight_inv": {
+          "mae": 17.89,
+          "bias": -5.31,
+          "unhealthy_recall": 0.448,
+          "unhealthy_false_alarm": 0.331,
+          "category_exact": 0.486
+        },
+        "calib_linear": {
+          "mae": 18.08,
+          "bias": 1.52,
+          "unhealthy_recall": 0.517,
+          "unhealthy_false_alarm": 0.441,
+          "category_exact": 0.45
+        },
+        "calib_iso": {
+          "mae": 18.78,
+          "bias": 0.28,
+          "unhealthy_recall": 0.424,
+          "unhealthy_false_alarm": 0.452,
+          "category_exact": 0.422
+        },
+        "target_raw": {
+          "mae": 18.49,
+          "bias": -0.7,
+          "unhealthy_recall": 0.458,
+          "unhealthy_false_alarm": 0.45,
+          "category_exact": 0.429
+        },
+        "quantile60": {
+          "mae": 19.08,
+          "bias": -5.95,
+          "unhealthy_recall": 0.429,
+          "unhealthy_false_alarm": 0.275,
+          "category_exact": 0.389
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.5,
+          "bias": -6.23,
+          "unhealthy_recall": 0.342,
+          "unhealthy_false_alarm": 0.351,
+          "category_exact": 0.472
+        },
+        "weight_mild": {
+          "mae": 16.49,
+          "bias": -6.05,
+          "unhealthy_recall": 0.38,
+          "unhealthy_false_alarm": 0.314,
+          "category_exact": 0.473
+        },
+        "weight_inv": {
+          "mae": 17.3,
+          "bias": -5.05,
+          "unhealthy_recall": 0.408,
+          "unhealthy_false_alarm": 0.364,
+          "category_exact": 0.483
+        },
+        "calib_linear": {
+          "mae": 17.37,
+          "bias": 1.73,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.476,
+          "category_exact": 0.449
+        },
+        "calib_iso": {
+          "mae": 17.99,
+          "bias": 0.69,
+          "unhealthy_recall": 0.38,
+          "unhealthy_false_alarm": 0.489,
+          "category_exact": 0.419
+        },
+        "target_raw": {
+          "mae": 17.68,
+          "bias": -0.62,
+          "unhealthy_recall": 0.413,
+          "unhealthy_false_alarm": 0.49,
+          "category_exact": 0.426
+        },
+        "quantile60": {
+          "mae": 18.22,
+          "bias": -5.28,
+          "unhealthy_recall": 0.397,
+          "unhealthy_false_alarm": 0.291,
+          "category_exact": 0.387
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 39.42,
+          "bias": -32.98,
+          "unhealthy_recall": 0.384,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.3
+        },
+        "weight_mild": {
+          "mae": 39.47,
+          "bias": -33.18,
+          "unhealthy_recall": 0.419,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.34
+        },
+        "weight_inv": {
+          "mae": 37.99,
+          "bias": -30.27,
+          "unhealthy_recall": 0.448,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.36
+        },
+        "calib_linear": {
+          "mae": 34.23,
+          "bias": -22.3,
+          "unhealthy_recall": 0.517,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.429
+        },
+        "calib_iso": {
+          "mae": 36.68,
+          "bias": -25.29,
+          "unhealthy_recall": 0.424,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.34
+        },
+        "target_raw": {
+          "mae": 34.84,
+          "bias": -25.92,
+          "unhealthy_recall": 0.458,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.36
+        },
+        "quantile60": {
+          "mae": 42.72,
+          "bias": -39.12,
+          "unhealthy_recall": 0.429,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.35
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 59.97,
+          "bias": -57.38,
+          "unhealthy_recall": 0.77,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.492
+        },
+        "weight_mild": {
+          "mae": 59.95,
+          "bias": -57.48,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "weight_inv": {
+          "mae": 54.93,
+          "bias": -50.81,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_linear": {
+          "mae": 52.18,
+          "bias": -43.75,
+          "unhealthy_recall": 0.918,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.672
+        },
+        "calib_iso": {
+          "mae": 53.31,
+          "bias": -49.43,
+          "unhealthy_recall": 0.77,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.508
+        },
+        "target_raw": {
+          "mae": 55.59,
+          "bias": -49.42,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "quantile60": {
+          "mae": 74.14,
+          "bias": -74.14,
+          "unhealthy_recall": 0.705,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.443
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 8.81,
+          "bias": 4.4,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.606
+        },
+        "weight_mild": {
+          "mae": 9.13,
+          "bias": 4.84,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.556
+        },
+        "weight_inv": {
+          "mae": 9.73,
+          "bias": 5.56,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.591
+        },
+        "calib_linear": {
+          "mae": 12.68,
+          "bias": 11.32,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.433
+        },
+        "calib_iso": {
+          "mae": 12.55,
+          "bias": 11.0,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.394
+        },
+        "target_raw": {
+          "mae": 13.18,
+          "bias": 9.75,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.448
+        },
+        "quantile60": {
+          "mae": 11.7,
+          "bias": 8.22,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.385
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 16.06,
+          "bias": -6.46,
+          "unhealthy_recall": 0.488,
+          "unhealthy_false_alarm": 0.175,
+          "category_exact": 0.533
+        },
+        "weight_mild": {
+          "mae": 16.39,
+          "bias": -6.17,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.226,
+          "category_exact": 0.544
+        },
+        "weight_inv": {
+          "mae": 16.13,
+          "bias": -4.51,
+          "unhealthy_recall": 0.517,
+          "unhealthy_false_alarm": 0.211,
+          "category_exact": 0.499
+        },
+        "calib_linear": {
+          "mae": 16.36,
+          "bias": 1.66,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.311,
+          "category_exact": 0.485
+        },
+        "calib_iso": {
+          "mae": 17.07,
+          "bias": 2.59,
+          "unhealthy_recall": 0.581,
+          "unhealthy_false_alarm": 0.302,
+          "category_exact": 0.49
+        },
+        "target_raw": {
+          "mae": 18.34,
+          "bias": -0.2,
+          "unhealthy_recall": 0.591,
+          "unhealthy_false_alarm": 0.358,
+          "category_exact": 0.475
+        },
+        "quantile60": {
+          "mae": 18.69,
+          "bias": -4.18,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.263,
+          "category_exact": 0.448
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 15.37,
+          "bias": -6.04,
+          "unhealthy_recall": 0.451,
+          "unhealthy_false_alarm": 0.194,
+          "category_exact": 0.529
+        },
+        "weight_mild": {
+          "mae": 15.7,
+          "bias": -5.91,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.246,
+          "category_exact": 0.542
+        },
+        "weight_inv": {
+          "mae": 15.48,
+          "bias": -4.18,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.237,
+          "category_exact": 0.492
+        },
+        "calib_linear": {
+          "mae": 15.63,
+          "bias": 1.94,
+          "unhealthy_recall": 0.516,
+          "unhealthy_false_alarm": 0.336,
+          "category_exact": 0.482
+        },
+        "calib_iso": {
+          "mae": 16.24,
+          "bias": 2.93,
+          "unhealthy_recall": 0.543,
+          "unhealthy_false_alarm": 0.329,
+          "category_exact": 0.486
+        },
+        "target_raw": {
+          "mae": 17.63,
+          "bias": -0.13,
+          "unhealthy_recall": 0.554,
+          "unhealthy_false_alarm": 0.386,
+          "category_exact": 0.476
+        },
+        "quantile60": {
+          "mae": 17.94,
+          "bias": -3.5,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.289,
+          "category_exact": 0.445
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 36.24,
+          "bias": -28.45,
+          "unhealthy_recall": 0.488,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.394
+        },
+        "weight_mild": {
+          "mae": 36.45,
+          "bias": -28.16,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "weight_inv": {
+          "mae": 34.3,
+          "bias": -25.31,
+          "unhealthy_recall": 0.517,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.424
+        },
+        "calib_linear": {
+          "mae": 31.36,
+          "bias": -17.76,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.468
+        },
+        "calib_iso": {
+          "mae": 32.73,
+          "bias": -13.28,
+          "unhealthy_recall": 0.581,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.493
+        },
+        "target_raw": {
+          "mae": 33.79,
+          "bias": -21.39,
+          "unhealthy_recall": 0.591,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.483
+        },
+        "quantile60": {
+          "mae": 42.2,
+          "bias": -34.78,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.419
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 55.03,
+          "bias": -53.23,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_mild": {
+          "mae": 54.91,
+          "bias": -52.55,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "weight_inv": {
+          "mae": 48.47,
+          "bias": -46.01,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "calib_linear": {
+          "mae": 46.38,
+          "bias": -43.09,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "calib_iso": {
+          "mae": 40.11,
+          "bias": -34.33,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "target_raw": {
+          "mae": 53.54,
+          "bias": -46.71,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.541
+        },
+        "quantile60": {
+          "mae": 73.02,
+          "bias": -72.72,
+          "unhealthy_recall": 0.803,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.541
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 8.27,
+          "bias": 2.83,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.626
+        },
+        "weight_mild": {
+          "mae": 8.49,
+          "bias": 3.17,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.652
+        },
+        "weight_inv": {
+          "mae": 9.18,
+          "bias": 4.45,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.561
+        },
+        "calib_linear": {
+          "mae": 11.51,
+          "bias": 9.52,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.433
+        },
+        "calib_iso": {
+          "mae": 12.1,
+          "bias": 9.36,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.437
+        },
+        "target_raw": {
+          "mae": 12.36,
+          "bias": 8.62,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.517
+        },
+        "quantile60": {
+          "mae": 10.96,
+          "bias": 7.99,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.448
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 16.86,
+          "bias": -6.94,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.243,
+          "category_exact": 0.531
+        },
+        "weight_mild": {
+          "mae": 16.77,
+          "bias": -6.11,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.283,
+          "category_exact": 0.522
+        },
+        "weight_inv": {
+          "mae": 16.27,
+          "bias": -6.06,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.243,
+          "category_exact": 0.562
+        },
+        "calib_linear": {
+          "mae": 17.79,
+          "bias": 2.2,
+          "unhealthy_recall": 0.547,
+          "unhealthy_false_alarm": 0.355,
+          "category_exact": 0.457
+        },
+        "calib_iso": {
+          "mae": 18.17,
+          "bias": 2.03,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.329,
+          "category_exact": 0.447
+        },
+        "target_raw": {
+          "mae": 17.2,
+          "bias": -0.57,
+          "unhealthy_recall": 0.611,
+          "unhealthy_false_alarm": 0.311,
+          "category_exact": 0.484
+        },
+        "quantile60": {
+          "mae": 18.0,
+          "bias": -6.02,
+          "unhealthy_recall": 0.419,
+          "unhealthy_false_alarm": 0.292,
+          "category_exact": 0.456
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.02,
+          "bias": -6.89,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.265,
+          "category_exact": 0.529
+        },
+        "weight_mild": {
+          "mae": 15.89,
+          "bias": -6.16,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.31,
+          "category_exact": 0.522
+        },
+        "weight_inv": {
+          "mae": 15.45,
+          "bias": -6.2,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.265,
+          "category_exact": 0.565
+        },
+        "calib_linear": {
+          "mae": 16.86,
+          "bias": 1.96,
+          "unhealthy_recall": 0.511,
+          "unhealthy_false_alarm": 0.382,
+          "category_exact": 0.458
+        },
+        "calib_iso": {
+          "mae": 17.06,
+          "bias": 1.93,
+          "unhealthy_recall": 0.5,
+          "unhealthy_false_alarm": 0.361,
+          "category_exact": 0.447
+        },
+        "target_raw": {
+          "mae": 16.12,
+          "bias": -0.79,
+          "unhealthy_recall": 0.582,
+          "unhealthy_false_alarm": 0.335,
+          "category_exact": 0.483
+        },
+        "quantile60": {
+          "mae": 17.25,
+          "bias": -5.55,
+          "unhealthy_recall": 0.38,
+          "unhealthy_false_alarm": 0.314,
+          "category_exact": 0.455
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 39.12,
+          "bias": -29.21,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "weight_mild": {
+          "mae": 37.21,
+          "bias": -26.5,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "weight_inv": {
+          "mae": 35.97,
+          "bias": -24.69,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.394
+        },
+        "calib_linear": {
+          "mae": 36.05,
+          "bias": -16.18,
+          "unhealthy_recall": 0.547,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "calib_iso": {
+          "mae": 34.4,
+          "bias": -15.88,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "target_raw": {
+          "mae": 33.76,
+          "bias": -18.97,
+          "unhealthy_recall": 0.611,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.488
+        },
+        "quantile60": {
+          "mae": 41.19,
+          "bias": -37.05,
+          "unhealthy_recall": 0.419,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.33
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 59.42,
+          "bias": -53.61,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "weight_mild": {
+          "mae": 54.06,
+          "bias": -45.7,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "weight_inv": {
+          "mae": 50.5,
+          "bias": -43.04,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_linear": {
+          "mae": 53.17,
+          "bias": -38.62,
+          "unhealthy_recall": 0.918,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.557
+        },
+        "calib_iso": {
+          "mae": 48.17,
+          "bias": -37.91,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.557
+        },
+        "target_raw": {
+          "mae": 51.92,
+          "bias": -38.48,
+          "unhealthy_recall": 0.951,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "quantile60": {
+          "mae": 70.23,
+          "bias": -69.94,
+          "unhealthy_recall": 0.689,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.41
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 8.53,
+          "bias": 3.05,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.632
+        },
+        "weight_mild": {
+          "mae": 9.11,
+          "bias": 3.09,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.623
+        },
+        "weight_inv": {
+          "mae": 8.81,
+          "bias": 2.12,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.649
+        },
+        "calib_linear": {
+          "mae": 12.0,
+          "bias": 10.31,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.407
+        },
+        "calib_iso": {
+          "mae": 13.1,
+          "bias": 10.07,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.383
+        },
+        "target_raw": {
+          "mae": 11.56,
+          "bias": 7.75,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.463
+        },
+        "quantile60": {
+          "mae": 10.02,
+          "bias": 7.14,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.532
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 16.99,
+          "bias": -7.13,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.187,
+          "category_exact": 0.508
+        },
+        "weight_mild": {
+          "mae": 16.99,
+          "bias": -5.89,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.275,
+          "category_exact": 0.499
+        },
+        "weight_inv": {
+          "mae": 16.68,
+          "bias": -5.88,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.235,
+          "category_exact": 0.505
+        },
+        "calib_linear": {
+          "mae": 18.21,
+          "bias": 2.08,
+          "unhealthy_recall": 0.601,
+          "unhealthy_false_alarm": 0.427,
+          "category_exact": 0.499
+        },
+        "calib_iso": {
+          "mae": 18.72,
+          "bias": 1.04,
+          "unhealthy_recall": 0.591,
+          "unhealthy_false_alarm": 0.391,
+          "category_exact": 0.453
+        },
+        "target_raw": {
+          "mae": 17.87,
+          "bias": -0.84,
+          "unhealthy_recall": 0.576,
+          "unhealthy_false_alarm": 0.374,
+          "category_exact": 0.442
+        },
+        "quantile60": {
+          "mae": 18.58,
+          "bias": -4.55,
+          "unhealthy_recall": 0.448,
+          "unhealthy_false_alarm": 0.331,
+          "category_exact": 0.505
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.22,
+          "bias": -6.65,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.202,
+          "category_exact": 0.508
+        },
+        "weight_mild": {
+          "mae": 16.3,
+          "bias": -5.43,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.294,
+          "category_exact": 0.498
+        },
+        "weight_inv": {
+          "mae": 16.07,
+          "bias": -5.55,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.263,
+          "category_exact": 0.501
+        },
+        "calib_linear": {
+          "mae": 17.49,
+          "bias": 2.34,
+          "unhealthy_recall": 0.571,
+          "unhealthy_false_alarm": 0.456,
+          "category_exact": 0.496
+        },
+        "calib_iso": {
+          "mae": 17.89,
+          "bias": 1.42,
+          "unhealthy_recall": 0.56,
+          "unhealthy_false_alarm": 0.418,
+          "category_exact": 0.447
+        },
+        "target_raw": {
+          "mae": 17.2,
+          "bias": -0.55,
+          "unhealthy_recall": 0.554,
+          "unhealthy_false_alarm": 0.4,
+          "category_exact": 0.44
+        },
+        "quantile60": {
+          "mae": 17.75,
+          "bias": -3.97,
+          "unhealthy_recall": 0.413,
+          "unhealthy_false_alarm": 0.356,
+          "category_exact": 0.504
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 37.56,
+          "bias": -31.63,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "weight_mild": {
+          "mae": 36.28,
+          "bias": -30.23,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.419
+        },
+        "weight_inv": {
+          "mae": 35.08,
+          "bias": -28.27,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.429
+        },
+        "calib_linear": {
+          "mae": 32.87,
+          "bias": -19.15,
+          "unhealthy_recall": 0.601,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.507
+        },
+        "calib_iso": {
+          "mae": 34.5,
+          "bias": -19.68,
+          "unhealthy_recall": 0.591,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.502
+        },
+        "target_raw": {
+          "mae": 32.94,
+          "bias": -24.43,
+          "unhealthy_recall": 0.576,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.473
+        },
+        "quantile60": {
+          "mae": 40.99,
+          "bias": -35.2,
+          "unhealthy_recall": 0.448,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.365
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 59.48,
+          "bias": -57.41,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "weight_mild": {
+          "mae": 55.69,
+          "bias": -53.63,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "weight_inv": {
+          "mae": 50.77,
+          "bias": -48.22,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.639
+        },
+        "calib_linear": {
+          "mae": 51.61,
+          "bias": -43.34,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.639
+        },
+        "calib_iso": {
+          "mae": 48.83,
+          "bias": -41.82,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "target_raw": {
+          "mae": 51.17,
+          "bias": -46.49,
+          "unhealthy_recall": 0.934,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "quantile60": {
+          "mae": 67.64,
+          "bias": -65.86,
+          "unhealthy_recall": 0.77,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.492
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 9.16,
+          "bias": 3.64,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.58
+        },
+        "weight_mild": {
+          "mae": 10.14,
+          "bias": 4.51,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.565
+        },
+        "weight_inv": {
+          "mae": 9.5,
+          "bias": 3.97,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.58
+        },
+        "calib_linear": {
+          "mae": 13.4,
+          "bias": 11.17,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.468
+        },
+        "calib_iso": {
+          "mae": 12.97,
+          "bias": 10.33,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.444
+        },
+        "target_raw": {
+          "mae": 13.17,
+          "bias": 9.31,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.437
+        },
+        "quantile60": {
+          "mae": 10.92,
+          "bias": 8.36,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.589
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 17.27,
+          "bias": -7.73,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.13,
+          "category_exact": 0.507
+        },
+        "weight_mild": {
+          "mae": 17.57,
+          "bias": -7.14,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.215,
+          "category_exact": 0.484
+        },
+        "weight_inv": {
+          "mae": 17.05,
+          "bias": -7.07,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.225,
+          "category_exact": 0.479
+        },
+        "calib_linear": {
+          "mae": 17.69,
+          "bias": 0.57,
+          "unhealthy_recall": 0.581,
+          "unhealthy_false_alarm": 0.366,
+          "category_exact": 0.473
+        },
+        "calib_iso": {
+          "mae": 17.72,
+          "bias": 0.06,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.207,
+          "category_exact": 0.474
+        },
+        "target_raw": {
+          "mae": 17.91,
+          "bias": -1.64,
+          "unhealthy_recall": 0.621,
+          "unhealthy_false_alarm": 0.319,
+          "category_exact": 0.43
+        },
+        "quantile60": {
+          "mae": 18.68,
+          "bias": -6.14,
+          "unhealthy_recall": 0.419,
+          "unhealthy_false_alarm": 0.309,
+          "category_exact": 0.402
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.63,
+          "bias": -7.47,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.131,
+          "category_exact": 0.506
+        },
+        "weight_mild": {
+          "mae": 16.91,
+          "bias": -6.85,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.23,
+          "category_exact": 0.481
+        },
+        "weight_inv": {
+          "mae": 16.38,
+          "bias": -6.89,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.239,
+          "category_exact": 0.473
+        },
+        "calib_linear": {
+          "mae": 17.06,
+          "bias": 0.61,
+          "unhealthy_recall": 0.538,
+          "unhealthy_false_alarm": 0.393,
+          "category_exact": 0.468
+        },
+        "calib_iso": {
+          "mae": 16.76,
+          "bias": 0.37,
+          "unhealthy_recall": 0.5,
+          "unhealthy_false_alarm": 0.22,
+          "category_exact": 0.471
+        },
+        "target_raw": {
+          "mae": 17.17,
+          "bias": -1.69,
+          "unhealthy_recall": 0.592,
+          "unhealthy_false_alarm": 0.339,
+          "category_exact": 0.429
+        },
+        "quantile60": {
+          "mae": 17.9,
+          "bias": -5.5,
+          "unhealthy_recall": 0.38,
+          "unhealthy_false_alarm": 0.333,
+          "category_exact": 0.398
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 37.34,
+          "bias": -32.39,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "weight_mild": {
+          "mae": 36.46,
+          "bias": -30.31,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "weight_inv": {
+          "mae": 35.57,
+          "bias": -28.51,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.433
+        },
+        "calib_linear": {
+          "mae": 31.04,
+          "bias": -21.12,
+          "unhealthy_recall": 0.581,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.498
+        },
+        "calib_iso": {
+          "mae": 33.03,
+          "bias": -19.71,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.443
+        },
+        "target_raw": {
+          "mae": 31.88,
+          "bias": -23.65,
+          "unhealthy_recall": 0.621,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.517
+        },
+        "quantile60": {
+          "mae": 41.36,
+          "bias": -38.41,
+          "unhealthy_recall": 0.419,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.345
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 60.86,
+          "bias": -59.45,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_mild": {
+          "mae": 57.49,
+          "bias": -53.41,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "weight_inv": {
+          "mae": 53.91,
+          "bias": -49.71,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "calib_linear": {
+          "mae": 49.34,
+          "bias": -45.84,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.639
+        },
+        "calib_iso": {
+          "mae": 49.81,
+          "bias": -45.72,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "target_raw": {
+          "mae": 53.0,
+          "bias": -47.04,
+          "unhealthy_recall": 0.934,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "quantile60": {
+          "mae": 73.85,
+          "bias": -73.81,
+          "unhealthy_recall": 0.689,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.443
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 9.74,
+          "bias": 3.29,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.574
+        },
+        "weight_mild": {
+          "mae": 10.05,
+          "bias": 3.72,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.574
+        },
+        "weight_inv": {
+          "mae": 9.42,
+          "bias": 3.03,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.574
+        },
+        "calib_linear": {
+          "mae": 13.78,
+          "bias": 10.17,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.413
+        },
+        "calib_iso": {
+          "mae": 12.97,
+          "bias": 9.05,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.435
+        },
+        "target_raw": {
+          "mae": 12.96,
+          "bias": 8.98,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.387
+        },
+        "quantile60": {
+          "mae": 11.0,
+          "bias": 7.58,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.433
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 17.11,
+          "bias": -7.91,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.177,
+          "category_exact": 0.519
+        },
+        "weight_mild": {
+          "mae": 16.89,
+          "bias": -6.76,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.189,
+          "category_exact": 0.533
+        },
+        "weight_inv": {
+          "mae": 16.88,
+          "bias": -6.35,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.259,
+          "category_exact": 0.515
+        },
+        "calib_linear": {
+          "mae": 17.78,
+          "bias": 0.2,
+          "unhealthy_recall": 0.616,
+          "unhealthy_false_alarm": 0.317,
+          "category_exact": 0.459
+        },
+        "calib_iso": {
+          "mae": 17.79,
+          "bias": -0.31,
+          "unhealthy_recall": 0.626,
+          "unhealthy_false_alarm": 0.374,
+          "category_exact": 0.457
+        },
+        "target_raw": {
+          "mae": 18.63,
+          "bias": -1.52,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.405,
+          "category_exact": 0.429
+        },
+        "quantile60": {
+          "mae": 18.4,
+          "bias": -5.49,
+          "unhealthy_recall": 0.458,
+          "unhealthy_false_alarm": 0.238,
+          "category_exact": 0.432
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.38,
+          "bias": -7.38,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.193,
+          "category_exact": 0.519
+        },
+        "weight_mild": {
+          "mae": 16.19,
+          "bias": -6.31,
+          "unhealthy_recall": 0.495,
+          "unhealthy_false_alarm": 0.209,
+          "category_exact": 0.53
+        },
+        "weight_inv": {
+          "mae": 16.21,
+          "bias": -6.07,
+          "unhealthy_recall": 0.489,
+          "unhealthy_false_alarm": 0.28,
+          "category_exact": 0.514
+        },
+        "calib_linear": {
+          "mae": 17.09,
+          "bias": 0.6,
+          "unhealthy_recall": 0.587,
+          "unhealthy_false_alarm": 0.337,
+          "category_exact": 0.455
+        },
+        "calib_iso": {
+          "mae": 17.08,
+          "bias": 0.04,
+          "unhealthy_recall": 0.598,
+          "unhealthy_false_alarm": 0.399,
+          "category_exact": 0.454
+        },
+        "target_raw": {
+          "mae": 17.92,
+          "bias": -1.28,
+          "unhealthy_recall": 0.505,
+          "unhealthy_false_alarm": 0.436,
+          "category_exact": 0.421
+        },
+        "quantile60": {
+          "mae": 17.58,
+          "bias": -4.68,
+          "unhealthy_recall": 0.429,
+          "unhealthy_false_alarm": 0.248,
+          "category_exact": 0.43
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 37.9,
+          "bias": -32.24,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "weight_mild": {
+          "mae": 37.06,
+          "bias": -30.55,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.429
+        },
+        "weight_inv": {
+          "mae": 35.79,
+          "bias": -27.59,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.429
+        },
+        "calib_linear": {
+          "mae": 33.12,
+          "bias": -22.2,
+          "unhealthy_recall": 0.616,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.502
+        },
+        "calib_iso": {
+          "mae": 31.63,
+          "bias": -21.91,
+          "unhealthy_recall": 0.626,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.527
+        },
+        "target_raw": {
+          "mae": 35.67,
+          "bias": -25.08,
+          "unhealthy_recall": 0.542,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.438
+        },
+        "quantile60": {
+          "mae": 41.0,
+          "bias": -37.59,
+          "unhealthy_recall": 0.458,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.374
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 61.61,
+          "bias": -58.42,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_mild": {
+          "mae": 60.8,
+          "bias": -55.52,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "weight_inv": {
+          "mae": 54.71,
+          "bias": -50.09,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_linear": {
+          "mae": 53.25,
+          "bias": -47.1,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.557
+        },
+        "calib_iso": {
+          "mae": 49.23,
+          "bias": -43.87,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "target_raw": {
+          "mae": 57.44,
+          "bias": -50.05,
+          "unhealthy_recall": 0.918,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "quantile60": {
+          "mae": 72.84,
+          "bias": -72.84,
+          "unhealthy_recall": 0.754,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.475
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 9.11,
+          "bias": 3.08,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.645
+        },
+        "weight_mild": {
+          "mae": 9.45,
+          "bias": 3.97,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.623
+        },
+        "weight_inv": {
+          "mae": 9.68,
+          "bias": 3.36,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.621
+        },
+        "calib_linear": {
+          "mae": 13.02,
+          "bias": 10.22,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.392
+        },
+        "calib_iso": {
+          "mae": 13.2,
+          "bias": 9.11,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.398
+        },
+        "target_raw": {
+          "mae": 12.51,
+          "bias": 8.36,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.463
+        },
+        "quantile60": {
+          "mae": 11.28,
+          "bias": 8.34,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.416
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 16.26,
+          "bias": -6.88,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.211,
+          "category_exact": 0.556
+        },
+        "weight_mild": {
+          "mae": 17.15,
+          "bias": -7.69,
+          "unhealthy_recall": 0.488,
+          "unhealthy_false_alarm": 0.22,
+          "category_exact": 0.525
+        },
+        "weight_inv": {
+          "mae": 16.78,
+          "bias": -6.82,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.225,
+          "category_exact": 0.509
+        },
+        "calib_linear": {
+          "mae": 17.24,
+          "bias": 1.58,
+          "unhealthy_recall": 0.586,
+          "unhealthy_false_alarm": 0.387,
+          "category_exact": 0.42
+        },
+        "calib_iso": {
+          "mae": 16.81,
+          "bias": 0.82,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.459,
+          "category_exact": 0.461
+        },
+        "target_raw": {
+          "mae": 17.01,
+          "bias": -1.15,
+          "unhealthy_recall": 0.547,
+          "unhealthy_false_alarm": 0.335,
+          "category_exact": 0.49
+        },
+        "quantile60": {
+          "mae": 18.78,
+          "bias": -7.22,
+          "unhealthy_recall": 0.399,
+          "unhealthy_false_alarm": 0.264,
+          "category_exact": 0.462
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 15.56,
+          "bias": -6.39,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.218,
+          "category_exact": 0.558
+        },
+        "weight_mild": {
+          "mae": 16.5,
+          "bias": -7.22,
+          "unhealthy_recall": 0.462,
+          "unhealthy_false_alarm": 0.227,
+          "category_exact": 0.527
+        },
+        "weight_inv": {
+          "mae": 16.19,
+          "bias": -6.56,
+          "unhealthy_recall": 0.495,
+          "unhealthy_false_alarm": 0.235,
+          "category_exact": 0.508
+        },
+        "calib_linear": {
+          "mae": 16.58,
+          "bias": 1.89,
+          "unhealthy_recall": 0.554,
+          "unhealthy_false_alarm": 0.414,
+          "category_exact": 0.416
+        },
+        "calib_iso": {
+          "mae": 16.0,
+          "bias": 1.17,
+          "unhealthy_recall": 0.516,
+          "unhealthy_false_alarm": 0.492,
+          "category_exact": 0.457
+        },
+        "target_raw": {
+          "mae": 16.32,
+          "bias": -1.06,
+          "unhealthy_recall": 0.511,
+          "unhealthy_false_alarm": 0.365,
+          "category_exact": 0.487
+        },
+        "quantile60": {
+          "mae": 17.96,
+          "bias": -6.63,
+          "unhealthy_recall": 0.359,
+          "unhealthy_false_alarm": 0.275,
+          "category_exact": 0.461
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 36.41,
+          "bias": -30.04,
+          "unhealthy_recall": 0.498,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "weight_mild": {
+          "mae": 38.11,
+          "bias": -32.08,
+          "unhealthy_recall": 0.488,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.399
+        },
+        "weight_inv": {
+          "mae": 36.02,
+          "bias": -28.37,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.433
+        },
+        "calib_linear": {
+          "mae": 31.49,
+          "bias": -19.64,
+          "unhealthy_recall": 0.586,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.483
+        },
+        "calib_iso": {
+          "mae": 31.58,
+          "bias": -18.08,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.478
+        },
+        "target_raw": {
+          "mae": 32.05,
+          "bias": -22.84,
+          "unhealthy_recall": 0.547,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.453
+        },
+        "quantile60": {
+          "mae": 43.65,
+          "bias": -40.42,
+          "unhealthy_recall": 0.399,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.305
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 54.25,
+          "bias": -50.74,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_mild": {
+          "mae": 56.63,
+          "bias": -52.67,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "weight_inv": {
+          "mae": 49.87,
+          "bias": -45.35,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_linear": {
+          "mae": 46.16,
+          "bias": -39.3,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_iso": {
+          "mae": 40.96,
+          "bias": -35.69,
+          "unhealthy_recall": 0.852,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "target_raw": {
+          "mae": 50.62,
+          "bias": -42.83,
+          "unhealthy_recall": 0.934,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.656
+        },
+        "quantile60": {
+          "mae": 74.31,
+          "bias": -74.31,
+          "unhealthy_recall": 0.672,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.377
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 8.67,
+          "bias": 3.36,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.652
+        },
+        "weight_mild": {
+          "mae": 9.52,
+          "bias": 3.42,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.604
+        },
+        "weight_inv": {
+          "mae": 9.49,
+          "bias": 3.11,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.55
+        },
+        "calib_linear": {
+          "mae": 12.97,
+          "bias": 11.02,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.377
+        },
+        "calib_iso": {
+          "mae": 11.63,
+          "bias": 9.4,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.47
+        },
+        "target_raw": {
+          "mae": 12.48,
+          "bias": 8.34,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.489
+        },
+        "quantile60": {
+          "mae": 10.03,
+          "bias": 7.09,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.571
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 16.78,
+          "bias": -7.38,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.208,
+          "category_exact": 0.507
+        },
+        "weight_mild": {
+          "mae": 17.51,
+          "bias": -6.86,
+          "unhealthy_recall": 0.517,
+          "unhealthy_false_alarm": 0.25,
+          "category_exact": 0.492
+        },
+        "weight_inv": {
+          "mae": 17.2,
+          "bias": -6.11,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.206,
+          "category_exact": 0.479
+        },
+        "calib_linear": {
+          "mae": 17.35,
+          "bias": -0.45,
+          "unhealthy_recall": 0.581,
+          "unhealthy_false_alarm": 0.341,
+          "category_exact": 0.483
+        },
+        "calib_iso": {
+          "mae": 17.78,
+          "bias": -0.71,
+          "unhealthy_recall": 0.552,
+          "unhealthy_false_alarm": 0.268,
+          "category_exact": 0.456
+        },
+        "target_raw": {
+          "mae": 18.1,
+          "bias": -0.91,
+          "unhealthy_recall": 0.591,
+          "unhealthy_false_alarm": 0.362,
+          "category_exact": 0.444
+        },
+        "quantile60": {
+          "mae": 18.66,
+          "bias": -4.65,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.254,
+          "category_exact": 0.507
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.16,
+          "bias": -6.92,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.226,
+          "category_exact": 0.504
+        },
+        "weight_mild": {
+          "mae": 16.91,
+          "bias": -6.48,
+          "unhealthy_recall": 0.489,
+          "unhealthy_false_alarm": 0.274,
+          "category_exact": 0.489
+        },
+        "weight_inv": {
+          "mae": 16.51,
+          "bias": -5.86,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.226,
+          "category_exact": 0.476
+        },
+        "calib_linear": {
+          "mae": 16.77,
+          "bias": -0.19,
+          "unhealthy_recall": 0.549,
+          "unhealthy_false_alarm": 0.369,
+          "category_exact": 0.478
+        },
+        "calib_iso": {
+          "mae": 17.16,
+          "bias": -0.33,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.289,
+          "category_exact": 0.454
+        },
+        "target_raw": {
+          "mae": 17.4,
+          "bias": -0.68,
+          "unhealthy_recall": 0.565,
+          "unhealthy_false_alarm": 0.388,
+          "category_exact": 0.442
+        },
+        "quantile60": {
+          "mae": 17.9,
+          "bias": -3.95,
+          "unhealthy_recall": 0.44,
+          "unhealthy_false_alarm": 0.283,
+          "category_exact": 0.504
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 37.07,
+          "bias": -29.89,
+          "unhealthy_recall": 0.507,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "weight_mild": {
+          "mae": 38.13,
+          "bias": -30.02,
+          "unhealthy_recall": 0.517,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.424
+        },
+        "weight_inv": {
+          "mae": 36.34,
+          "bias": -26.43,
+          "unhealthy_recall": 0.512,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "calib_linear": {
+          "mae": 33.84,
+          "bias": -20.17,
+          "unhealthy_recall": 0.581,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.483
+        },
+        "calib_iso": {
+          "mae": 33.08,
+          "bias": -18.82,
+          "unhealthy_recall": 0.552,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.463
+        },
+        "target_raw": {
+          "mae": 34.0,
+          "bias": -22.33,
+          "unhealthy_recall": 0.591,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.493
+        },
+        "quantile60": {
+          "mae": 41.76,
+          "bias": -35.48,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.399
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 56.1,
+          "bias": -55.08,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_mild": {
+          "mae": 59.55,
+          "bias": -57.89,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "weight_inv": {
+          "mae": 51.85,
+          "bias": -49.11,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "calib_linear": {
+          "mae": 48.76,
+          "bias": -43.79,
+          "unhealthy_recall": 0.951,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.672
+        },
+        "calib_iso": {
+          "mae": 43.69,
+          "bias": -38.67,
+          "unhealthy_recall": 0.934,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.639
+        },
+        "target_raw": {
+          "mae": 54.37,
+          "bias": -49.12,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "quantile60": {
+          "mae": 72.09,
+          "bias": -72.09,
+          "unhealthy_recall": 0.705,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.443
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 8.35,
+          "bias": 2.46,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.634
+        },
+        "weight_mild": {
+          "mae": 9.07,
+          "bias": 3.38,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.584
+        },
+        "weight_inv": {
+          "mae": 9.03,
+          "bias": 3.3,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.561
+        },
+        "calib_linear": {
+          "mae": 11.0,
+          "bias": 8.02,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.476
+        },
+        "calib_iso": {
+          "mae": 11.85,
+          "bias": 7.41,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.431
+        },
+        "target_raw": {
+          "mae": 11.72,
+          "bias": 8.15,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.444
+        },
+        "quantile60": {
+          "mae": 10.59,
+          "bias": 7.76,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.543
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 16.76,
+          "bias": -8.92,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.213,
+          "category_exact": 0.522
+        },
+        "weight_mild": {
+          "mae": 16.6,
+          "bias": -7.85,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.19,
+          "category_exact": 0.514
+        },
+        "weight_inv": {
+          "mae": 16.96,
+          "bias": -7.07,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.233,
+          "category_exact": 0.477
+        },
+        "calib_linear": {
+          "mae": 16.25,
+          "bias": -1.98,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.271,
+          "category_exact": 0.521
+        },
+        "calib_iso": {
+          "mae": 16.4,
+          "bias": -1.5,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.321,
+          "category_exact": 0.507
+        },
+        "target_raw": {
+          "mae": 16.65,
+          "bias": -2.43,
+          "unhealthy_recall": 0.596,
+          "unhealthy_false_alarm": 0.305,
+          "category_exact": 0.523
+        },
+        "quantile60": {
+          "mae": 18.6,
+          "bias": -7.55,
+          "unhealthy_recall": 0.448,
+          "unhealthy_false_alarm": 0.283,
+          "category_exact": 0.459
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.05,
+          "bias": -8.45,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.225,
+          "category_exact": 0.522
+        },
+        "weight_mild": {
+          "mae": 15.95,
+          "bias": -7.44,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.204,
+          "category_exact": 0.513
+        },
+        "weight_inv": {
+          "mae": 16.31,
+          "bias": -6.87,
+          "unhealthy_recall": 0.473,
+          "unhealthy_false_alarm": 0.243,
+          "category_exact": 0.476
+        },
+        "calib_linear": {
+          "mae": 15.58,
+          "bias": -1.59,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.289,
+          "category_exact": 0.519
+        },
+        "calib_iso": {
+          "mae": 15.59,
+          "bias": -1.16,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.346,
+          "category_exact": 0.504
+        },
+        "target_raw": {
+          "mae": 15.88,
+          "bias": -2.26,
+          "unhealthy_recall": 0.565,
+          "unhealthy_false_alarm": 0.32,
+          "category_exact": 0.525
+        },
+        "quantile60": {
+          "mae": 17.83,
+          "bias": -6.93,
+          "unhealthy_recall": 0.413,
+          "unhealthy_false_alarm": 0.315,
+          "category_exact": 0.457
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 38.12,
+          "bias": -33.38,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.409
+        },
+        "weight_mild": {
+          "mae": 36.95,
+          "bias": -30.83,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.419
+        },
+        "weight_inv": {
+          "mae": 35.54,
+          "bias": -27.94,
+          "unhealthy_recall": 0.502,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "calib_linear": {
+          "mae": 32.11,
+          "bias": -24.13,
+          "unhealthy_recall": 0.557,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.468
+        },
+        "calib_iso": {
+          "mae": 33.86,
+          "bias": -20.72,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.438
+        },
+        "target_raw": {
+          "mae": 32.15,
+          "bias": -23.68,
+          "unhealthy_recall": 0.596,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.502
+        },
+        "quantile60": {
+          "mae": 42.43,
+          "bias": -39.77,
+          "unhealthy_recall": 0.448,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.36
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 60.47,
+          "bias": -57.82,
+          "unhealthy_recall": 0.852,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.574
+        },
+        "weight_mild": {
+          "mae": 59.01,
+          "bias": -53.66,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "weight_inv": {
+          "mae": 51.32,
+          "bias": -45.21,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "calib_linear": {
+          "mae": 52.29,
+          "bias": -47.32,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "calib_iso": {
+          "mae": 48.49,
+          "bias": -39.8,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "target_raw": {
+          "mae": 52.91,
+          "bias": -46.25,
+          "unhealthy_recall": 0.934,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.639
+        },
+        "quantile60": {
+          "mae": 74.77,
+          "bias": -74.77,
+          "unhealthy_recall": 0.705,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.41
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 8.04,
+          "bias": 2.53,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.68
+        },
+        "weight_mild": {
+          "mae": 8.47,
+          "bias": 3.01,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.636
+        },
+        "weight_inv": {
+          "mae": 9.34,
+          "bias": 3.34,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.589
+        },
+        "calib_linear": {
+          "mae": 10.82,
+          "bias": 8.34,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.535
+        },
+        "calib_iso": {
+          "mae": 10.21,
+          "bias": 7.43,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.545
+        },
+        "target_raw": {
+          "mae": 11.08,
+          "bias": 7.31,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.517
+        },
+        "quantile60": {
+          "mae": 9.47,
+          "bias": 6.37,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.582
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 17.27,
+          "bias": -7.13,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.237,
+          "category_exact": 0.533
+        },
+        "weight_mild": {
+          "mae": 17.84,
+          "bias": -6.1,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.286,
+          "category_exact": 0.49
+        },
+        "weight_inv": {
+          "mae": 17.55,
+          "bias": -6.31,
+          "unhealthy_recall": 0.517,
+          "unhealthy_false_alarm": 0.271,
+          "category_exact": 0.486
+        },
+        "calib_linear": {
+          "mae": 17.5,
+          "bias": -0.3,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.357,
+          "category_exact": 0.469
+        },
+        "calib_iso": {
+          "mae": 18.42,
+          "bias": 0.21,
+          "unhealthy_recall": 0.567,
+          "unhealthy_false_alarm": 0.358,
+          "category_exact": 0.477
+        },
+        "target_raw": {
+          "mae": 18.31,
+          "bias": 0.0,
+          "unhealthy_recall": 0.601,
+          "unhealthy_false_alarm": 0.351,
+          "category_exact": 0.472
+        },
+        "quantile60": {
+          "mae": 19.45,
+          "bias": -5.13,
+          "unhealthy_recall": 0.409,
+          "unhealthy_false_alarm": 0.376,
+          "category_exact": 0.417
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.59,
+          "bias": -6.86,
+          "unhealthy_recall": 0.457,
+          "unhealthy_false_alarm": 0.263,
+          "category_exact": 0.53
+        },
+        "weight_mild": {
+          "mae": 16.97,
+          "bias": -5.89,
+          "unhealthy_recall": 0.467,
+          "unhealthy_false_alarm": 0.306,
+          "category_exact": 0.493
+        },
+        "weight_inv": {
+          "mae": 16.8,
+          "bias": -6.21,
+          "unhealthy_recall": 0.478,
+          "unhealthy_false_alarm": 0.296,
+          "category_exact": 0.486
+        },
+        "calib_linear": {
+          "mae": 16.77,
+          "bias": -0.22,
+          "unhealthy_recall": 0.489,
+          "unhealthy_false_alarm": 0.388,
+          "category_exact": 0.465
+        },
+        "calib_iso": {
+          "mae": 17.54,
+          "bias": 0.4,
+          "unhealthy_recall": 0.538,
+          "unhealthy_false_alarm": 0.385,
+          "category_exact": 0.473
+        },
+        "target_raw": {
+          "mae": 17.3,
+          "bias": -0.13,
+          "unhealthy_recall": 0.571,
+          "unhealthy_false_alarm": 0.375,
+          "category_exact": 0.471
+        },
+        "quantile60": {
+          "mae": 18.5,
+          "bias": -4.41,
+          "unhealthy_recall": 0.386,
+          "unhealthy_false_alarm": 0.393,
+          "category_exact": 0.418
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 37.68,
+          "bias": -31.15,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.404
+        },
+        "weight_mild": {
+          "mae": 37.9,
+          "bias": -30.37,
+          "unhealthy_recall": 0.493,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.389
+        },
+        "weight_inv": {
+          "mae": 36.64,
+          "bias": -27.5,
+          "unhealthy_recall": 0.517,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.414
+        },
+        "calib_linear": {
+          "mae": 33.02,
+          "bias": -22.92,
+          "unhealthy_recall": 0.532,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.438
+        },
+        "calib_iso": {
+          "mae": 35.38,
+          "bias": -19.89,
+          "unhealthy_recall": 0.567,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.483
+        },
+        "target_raw": {
+          "mae": 33.62,
+          "bias": -22.91,
+          "unhealthy_recall": 0.601,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.498
+        },
+        "quantile60": {
+          "mae": 42.49,
+          "bias": -38.37,
+          "unhealthy_recall": 0.409,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.335
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 59.71,
+          "bias": -57.97,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "weight_mild": {
+          "mae": 60.49,
+          "bias": -57.08,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_inv": {
+          "mae": 53.71,
+          "bias": -48.82,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "calib_linear": {
+          "mae": 52.93,
+          "bias": -49.27,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.639
+        },
+        "calib_iso": {
+          "mae": 53.17,
+          "bias": -48.85,
+          "unhealthy_recall": 0.869,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "target_raw": {
+          "mae": 57.12,
+          "bias": -50.28,
+          "unhealthy_recall": 0.951,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.639
+        },
+        "quantile60": {
+          "mae": 76.36,
+          "bias": -75.49,
+          "unhealthy_recall": 0.705,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.459
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 9.3,
+          "bias": 3.3,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.656
+        },
+        "weight_mild": {
+          "mae": 10.27,
+          "bias": 4.7,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.6
+        },
+        "weight_inv": {
+          "mae": 9.58,
+          "bias": 3.43,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.6
+        },
+        "calib_linear": {
+          "mae": 12.34,
+          "bias": 9.29,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.45
+        },
+        "calib_iso": {
+          "mae": 12.78,
+          "bias": 8.88,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.47
+        },
+        "target_raw": {
+          "mae": 13.33,
+          "bias": 10.32,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.413
+        },
+        "quantile60": {
+          "mae": 11.81,
+          "bias": 8.79,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.429
+        }
+      }
+    },
+    {
+      "all": {
+        "base": {
+          "mae": 16.86,
+          "bias": -6.2,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.172,
+          "category_exact": 0.462
+        },
+        "weight_mild": {
+          "mae": 16.97,
+          "bias": -6.09,
+          "unhealthy_recall": 0.552,
+          "unhealthy_false_alarm": 0.182,
+          "category_exact": 0.497
+        },
+        "weight_inv": {
+          "mae": 17.3,
+          "bias": -4.85,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.269,
+          "category_exact": 0.484
+        },
+        "calib_linear": {
+          "mae": 17.77,
+          "bias": 3.47,
+          "unhealthy_recall": 0.66,
+          "unhealthy_false_alarm": 0.323,
+          "category_exact": 0.471
+        },
+        "calib_iso": {
+          "mae": 18.34,
+          "bias": 3.33,
+          "unhealthy_recall": 0.675,
+          "unhealthy_false_alarm": 0.377,
+          "category_exact": 0.443
+        },
+        "target_raw": {
+          "mae": 17.65,
+          "bias": -1.1,
+          "unhealthy_recall": 0.601,
+          "unhealthy_false_alarm": 0.315,
+          "category_exact": 0.474
+        },
+        "quantile60": {
+          "mae": 18.46,
+          "bias": -4.63,
+          "unhealthy_recall": 0.443,
+          "unhealthy_false_alarm": 0.313,
+          "category_exact": 0.462
+        }
+      },
+      "sub_daily": {
+        "base": {
+          "mae": 16.28,
+          "bias": -5.84,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.183,
+          "category_exact": 0.457
+        },
+        "weight_mild": {
+          "mae": 16.36,
+          "bias": -5.79,
+          "unhealthy_recall": 0.527,
+          "unhealthy_false_alarm": 0.192,
+          "category_exact": 0.496
+        },
+        "weight_inv": {
+          "mae": 16.75,
+          "bias": -4.51,
+          "unhealthy_recall": 0.484,
+          "unhealthy_false_alarm": 0.294,
+          "category_exact": 0.48
+        },
+        "calib_linear": {
+          "mae": 17.11,
+          "bias": 3.62,
+          "unhealthy_recall": 0.625,
+          "unhealthy_false_alarm": 0.347,
+          "category_exact": 0.466
+        },
+        "calib_iso": {
+          "mae": 17.68,
+          "bias": 3.69,
+          "unhealthy_recall": 0.647,
+          "unhealthy_false_alarm": 0.402,
+          "category_exact": 0.439
+        },
+        "target_raw": {
+          "mae": 17.01,
+          "bias": -0.98,
+          "unhealthy_recall": 0.571,
+          "unhealthy_false_alarm": 0.34,
+          "category_exact": 0.47
+        },
+        "quantile60": {
+          "mae": 17.59,
+          "bias": -3.78,
+          "unhealthy_recall": 0.429,
+          "unhealthy_false_alarm": 0.336,
+          "category_exact": 0.462
+        }
+      },
+      "pm_ge_55": {
+        "base": {
+          "mae": 35.9,
+          "bias": -29.13,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.429
+        },
+        "weight_mild": {
+          "mae": 35.91,
+          "bias": -28.62,
+          "unhealthy_recall": 0.552,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.458
+        },
+        "weight_inv": {
+          "mae": 35.13,
+          "bias": -26.28,
+          "unhealthy_recall": 0.522,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.429
+        },
+        "calib_linear": {
+          "mae": 30.68,
+          "bias": -15.29,
+          "unhealthy_recall": 0.66,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.557
+        },
+        "calib_iso": {
+          "mae": 32.99,
+          "bias": -13.79,
+          "unhealthy_recall": 0.675,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.586
+        },
+        "target_raw": {
+          "mae": 33.16,
+          "bias": -22.59,
+          "unhealthy_recall": 0.601,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.498
+        },
+        "quantile60": {
+          "mae": 40.57,
+          "bias": -34.85,
+          "unhealthy_recall": 0.443,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.365
+        }
+      },
+      "pm_ge_100": {
+        "base": {
+          "mae": 57.97,
+          "bias": -55.84,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.59
+        },
+        "weight_mild": {
+          "mae": 60.14,
+          "bias": -55.61,
+          "unhealthy_recall": 0.885,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "weight_inv": {
+          "mae": 52.84,
+          "bias": -48.64,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "calib_linear": {
+          "mae": 48.0,
+          "bias": -40.49,
+          "unhealthy_recall": 0.918,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.623
+        },
+        "calib_iso": {
+          "mae": 45.84,
+          "bias": -39.13,
+          "unhealthy_recall": 0.902,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "target_raw": {
+          "mae": 53.78,
+          "bias": -46.02,
+          "unhealthy_recall": 0.934,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.607
+        },
+        "quantile60": {
+          "mae": 68.91,
+          "bias": -67.7,
+          "unhealthy_recall": 0.77,
+          "unhealthy_false_alarm": 0.0,
+          "category_exact": 0.508
+        }
+      },
+      "pm_lt_35": {
+        "base": {
+          "mae": 9.43,
+          "bias": 4.41,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.541
+        },
+        "weight_mild": {
+          "mae": 9.6,
+          "bias": 4.14,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.563
+        },
+        "weight_inv": {
+          "mae": 10.14,
+          "bias": 4.84,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.548
+        },
+        "calib_linear": {
+          "mae": 14.13,
+          "bias": 12.29,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.385
+        },
+        "calib_iso": {
+          "mae": 13.73,
+          "bias": 11.9,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.318
+        },
+        "target_raw": {
+          "mae": 12.22,
+          "bias": 8.04,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.478
+        },
+        "quantile60": {
+          "mae": 10.54,
+          "bias": 7.88,
+          "unhealthy_recall": 0.0,
+          "unhealthy_false_alarm": 1.0,
+          "category_exact": 0.5
+        }
+      }
+    }
+  ]
+}

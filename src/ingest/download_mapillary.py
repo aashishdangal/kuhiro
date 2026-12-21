@@ -14,7 +14,7 @@ Rules it enforces:
 * data/raw is append-only: a file that exists is skipped, new files are opened 'xb'. A broken
   image is never written at all (it is checked in memory first) and is recorded in
   rejected.jsonl, so nothing ever has to be deleted (plan 12.2 rule 4).
-* Storage: checked before every batch; warn above 16 GB, stop at 18 GB (plan 12.2 rule 7).
+* Storage: no cap on data/ (D101, replaces plan 12.2 rule 7); stops only if the drive drops below 10 GB free.
 * Licence: Mapillary imagery is CC-BY-SA 4.0; one ATTRIBUTION.jsonl line per image.
 * The token comes from the environment only and is never printed or written.
 """
@@ -31,7 +31,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from src.ingest.download_web_photos import CEILING_BYTES, GB, WARN_BYTES, data_size
+from src.ingest.download_web_photos import GB, data_size, disk_too_full
 from src.ingest.fetch_commons import append_jsonl, now_utc
 from src.ingest.fetch_mapillary import _token
 
@@ -152,12 +152,8 @@ def main() -> int:
     rows = list(todo.itertuples(index=False))
     started = time.time()
     for start in range(0, len(rows), args.batch):
-        size = data_size()
-        if size >= CEILING_BYTES:
-            print(f"STOP: data/ is {size / GB:.1f} GB, at the 18 GB ceiling (plan 12). Nothing more fetched.")
+        if disk_too_full():               # D101: no cap on data/, only a free-disk guard
             break
-        if size >= WARN_BYTES:
-            print(f"WARNING: data/ is {size / GB:.1f} GB, above the 16 GB warning line")
         batch = rows[start:start + args.batch]
         with ThreadPoolExecutor(args.workers) as pool:
             for result in pool.map(lambda r: fetch_one(session, graph_base, r, IMAGES_DIR), batch):

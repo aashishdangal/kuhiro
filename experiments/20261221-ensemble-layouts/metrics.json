@@ -1,0 +1,357 @@
+{
+  "git_commit": "dd745a9",
+  "layouts": {
+    "layout0_official": {
+      "order_seed": null,
+      "n": 835,
+      "mae": {
+        "all": {
+          "weather_xgb": 16.0,
+          "ens_weather_bag5": 16.3,
+          "cnn_pretrained_photo_weather": 15.93,
+          "ens_weather_cnn": 15.0
+        },
+        "sub_daily": {
+          "weather_xgb": 15.19,
+          "ens_weather_bag5": 15.48,
+          "cnn_pretrained_photo_weather": 15.09,
+          "ens_weather_cnn": 14.23
+        },
+        "glass_free": {
+          "weather_xgb": 15.09,
+          "ens_weather_bag5": 15.29,
+          "cnn_pretrained_photo_weather": 14.96,
+          "ens_weather_cnn": 14.19
+        }
+      },
+      "weather_minus_ens": {
+        "all": {
+          "n_groups": 835,
+          "n_days": 255,
+          "mae_difference": 1.0,
+          "ci95": [
+            0.14,
+            1.82
+          ],
+          "excludes_zero": true
+        },
+        "sub_daily": {
+          "n_groups": 807,
+          "n_days": 229,
+          "mae_difference": 0.96,
+          "ci95": [
+            0.12,
+            1.76
+          ],
+          "excludes_zero": true
+        },
+        "glass_free": {
+          "n_groups": 710,
+          "n_days": 216,
+          "mae_difference": 0.9,
+          "ci95": [
+            -0.05,
+            1.8
+          ],
+          "excludes_zero": false
+        }
+      },
+      "bag_minus_ens": {
+        "all": {
+          "n_groups": 835,
+          "n_days": 255,
+          "mae_difference": 1.3,
+          "ci95": [
+            0.36,
+            2.18
+          ],
+          "excludes_zero": true
+        },
+        "sub_daily": {
+          "n_groups": 807,
+          "n_days": 229,
+          "mae_difference": 1.26,
+          "ci95": [
+            0.33,
+            2.14
+          ],
+          "excludes_zero": true
+        },
+        "glass_free": {
+          "n_groups": 710,
+          "n_days": 216,
+          "mae_difference": 1.11,
+          "ci95": [
+            0.17,
+            2.06
+          ],
+          "excludes_zero": true
+        }
+      }
+    },
+    "layout1": {
+      "order_seed": 20261220,
+      "n": 835,
+      "mae": {
+        "all": {
+          "weather_xgb": 15.98,
+          "ens_weather_bag5": 15.84,
+          "cnn_pretrained_photo_weather": 16.15,
+          "ens_weather_cnn": 15.1
+        },
+        "sub_daily": {
+          "weather_xgb": 15.09,
+          "ens_weather_bag5": 14.94,
+          "cnn_pretrained_photo_weather": 15.22,
+          "ens_weather_cnn": 14.34
+        },
+        "glass_free": {
+          "weather_xgb": 14.89,
+          "ens_weather_bag5": 14.65,
+          "cnn_pretrained_photo_weather": 14.95,
+          "ens_weather_cnn": 14.23
+        }
+      },
+      "weather_minus_ens": {
+        "all": {
+          "n_groups": 835,
+          "n_days": 255,
+          "mae_difference": 0.88,
+          "ci95": [
+            0.08,
+            1.63
+          ],
+          "excludes_zero": true
+        },
+        "sub_daily": {
+          "n_groups": 807,
+          "n_days": 229,
+          "mae_difference": 0.74,
+          "ci95": [
+            -0.04,
+            1.47
+          ],
+          "excludes_zero": false
+        },
+        "glass_free": {
+          "n_groups": 710,
+          "n_days": 216,
+          "mae_difference": 0.66,
+          "ci95": [
+            -0.18,
+            1.47
+          ],
+          "excludes_zero": false
+        }
+      },
+      "bag_minus_ens": {
+        "all": {
+          "n_groups": 835,
+          "n_days": 255,
+          "mae_difference": 0.73,
+          "ci95": [
+            -0.02,
+            1.48
+          ],
+          "excludes_zero": false
+        },
+        "sub_daily": {
+          "n_groups": 807,
+          "n_days": 229,
+          "mae_difference": 0.6,
+          "ci95": [
+            -0.19,
+            1.29
+          ],
+          "excludes_zero": false
+        },
+        "glass_free": {
+          "n_groups": 710,
+          "n_days": 216,
+          "mae_difference": 0.43,
+          "ci95": [
+            -0.43,
+            1.22
+          ],
+          "excludes_zero": false
+        }
+      }
+    },
+    "layout2": {
+      "order_seed": 20261221,
+      "n": 835,
+      "mae": {
+        "all": {
+          "weather_xgb": 16.07,
+          "ens_weather_bag5": 16.19,
+          "cnn_pretrained_photo_weather": 15.95,
+          "ens_weather_cnn": 14.93
+        },
+        "sub_daily": {
+          "weather_xgb": 15.46,
+          "ens_weather_bag5": 15.59,
+          "cnn_pretrained_photo_weather": 14.95,
+          "ens_weather_cnn": 14.24
+        },
+        "glass_free": {
+          "weather_xgb": 15.13,
+          "ens_weather_bag5": 15.36,
+          "cnn_pretrained_photo_weather": 14.95,
+          "ens_weather_cnn": 14.29
+        }
+      },
+      "weather_minus_ens": {
+        "all": {
+          "n_groups": 835,
+          "n_days": 255,
+          "mae_difference": 1.14,
+          "ci95": [
+            0.04,
+            2.3
+          ],
+          "excludes_zero": true
+        },
+        "sub_daily": {
+          "n_groups": 807,
+          "n_days": 229,
+          "mae_difference": 1.22,
+          "ci95": [
+            0.15,
+            2.4
+          ],
+          "excludes_zero": true
+        },
+        "glass_free": {
+          "n_groups": 710,
+          "n_days": 216,
+          "mae_difference": 0.85,
+          "ci95": [
+            -0.19,
+            1.92
+          ],
+          "excludes_zero": false
+        }
+      },
+      "bag_minus_ens": {
+        "all": {
+          "n_groups": 835,
+          "n_days": 255,
+          "mae_difference": 1.26,
+          "ci95": [
+            0.2,
+            2.22
+          ],
+          "excludes_zero": true
+        },
+        "sub_daily": {
+          "n_groups": 807,
+          "n_days": 229,
+          "mae_difference": 1.35,
+          "ci95": [
+            0.35,
+            2.3
+          ],
+          "excludes_zero": true
+        },
+        "glass_free": {
+          "n_groups": 710,
+          "n_days": 216,
+          "mae_difference": 1.07,
+          "ci95": [
+            0.04,
+            1.99
+          ],
+          "excludes_zero": true
+        }
+      }
+    },
+    "layout3": {
+      "order_seed": 20261222,
+      "n": 835,
+      "mae": {
+        "all": {
+          "weather_xgb": 17.14,
+          "ens_weather_bag5": 16.89,
+          "cnn_pretrained_photo_weather": 16.62,
+          "ens_weather_cnn": 15.77
+        },
+        "sub_daily": {
+          "weather_xgb": 16.4,
+          "ens_weather_bag5": 16.11,
+          "cnn_pretrained_photo_weather": 15.75,
+          "ens_weather_cnn": 15.0
+        },
+        "glass_free": {
+          "weather_xgb": 15.91,
+          "ens_weather_bag5": 15.66,
+          "cnn_pretrained_photo_weather": 15.76,
+          "ens_weather_cnn": 14.98
+        }
+      },
+      "weather_minus_ens": {
+        "all": {
+          "n_groups": 835,
+          "n_days": 255,
+          "mae_difference": 1.37,
+          "ci95": [
+            0.2,
+            2.66
+          ],
+          "excludes_zero": true
+        },
+        "sub_daily": {
+          "n_groups": 807,
+          "n_days": 229,
+          "mae_difference": 1.4,
+          "ci95": [
+            0.24,
+            2.68
+          ],
+          "excludes_zero": true
+        },
+        "glass_free": {
+          "n_groups": 710,
+          "n_days": 216,
+          "mae_difference": 0.93,
+          "ci95": [
+            -0.21,
+            2.06
+          ],
+          "excludes_zero": false
+        }
+      },
+      "bag_minus_ens": {
+        "all": {
+          "n_groups": 835,
+          "n_days": 255,
+          "mae_difference": 1.12,
+          "ci95": [
+            0.13,
+            2.11
+          ],
+          "excludes_zero": true
+        },
+        "sub_daily": {
+          "n_groups": 807,
+          "n_days": 229,
+          "mae_difference": 1.12,
+          "ci95": [
+            0.15,
+            2.17
+          ],
+          "excludes_zero": true
+        },
+        "glass_free": {
+          "n_groups": 710,
+          "n_days": 216,
+          "mae_difference": 0.68,
+          "ci95": [
+            -0.35,
+            1.62
+          ],
+          "excludes_zero": false
+        }
+      }
+    }
+  }
+}

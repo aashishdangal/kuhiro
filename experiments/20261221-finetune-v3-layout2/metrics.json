@@ -1,0 +1,413 @@
+{
+  "git_commit": "dd745a9",
+  "seed": 20261213,
+  "groups": 835,
+  "frames": 7543,
+  "pretraining_monitor": {
+    "pm25vision": {
+      "n": 2859,
+      "mae_ugm3_naive": 33.83,
+      "spearman": 0.672
+    }
+  },
+  "results": {
+    "all": {
+      "month_hour_mean": {
+        "n": 835,
+        "mae": 19.49,
+        "rmse": 31.65,
+        "r2": 0.248,
+        "spearman": 0.682
+      },
+      "weather_xgb": {
+        "n": 835,
+        "mae": 16.07,
+        "rmse": 25.47,
+        "r2": 0.513,
+        "spearman": 0.742
+      },
+      "cnn_pretrained_photo_weather": {
+        "n": 835,
+        "mae": 15.95,
+        "rmse": 26.94,
+        "r2": 0.455,
+        "spearman": 0.77
+      }
+    },
+    "resolution": {
+      "daily (W)": {
+        "month_hour_mean": {
+          "n": 28,
+          "mae": 46.52,
+          "rmse": 76.94,
+          "r2": -0.129,
+          "spearman": 0.546
+        },
+        "weather_xgb": {
+          "n": 28,
+          "mae": 33.76,
+          "rmse": 55.32,
+          "r2": 0.416,
+          "spearman": 0.731
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 28,
+          "mae": 44.59,
+          "rmse": 73.31,
+          "r2": -0.025,
+          "spearman": 0.652
+        }
+      },
+      "sub-daily (A-L)": {
+        "month_hour_mean": {
+          "n": 807,
+          "mae": 18.55,
+          "rmse": 28.83,
+          "r2": 0.26,
+          "spearman": 0.675
+        },
+        "weather_xgb": {
+          "n": 807,
+          "mae": 15.46,
+          "rmse": 23.77,
+          "r2": 0.497,
+          "spearman": 0.731
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 807,
+          "mae": 14.95,
+          "rmse": 23.76,
+          "r2": 0.498,
+          "spearman": 0.767
+        }
+      }
+    },
+    "source": {
+      "commons": {
+        "month_hour_mean": {
+          "n": 74,
+          "mae": 39.67,
+          "rmse": 49.86,
+          "r2": 0.005,
+          "spearman": 0.29
+        },
+        "weather_xgb": {
+          "n": 74,
+          "mae": 27.05,
+          "rmse": 41.47,
+          "r2": 0.312,
+          "spearman": 0.678
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 74,
+          "mae": 27.53,
+          "rmse": 40.06,
+          "r2": 0.358,
+          "spearman": 0.741
+        }
+      },
+      "mapillary": {
+        "month_hour_mean": {
+          "n": 656,
+          "mae": 16.69,
+          "rmse": 26.15,
+          "r2": 0.241,
+          "spearman": 0.703
+        },
+        "weather_xgb": {
+          "n": 656,
+          "mae": 14.47,
+          "rmse": 21.15,
+          "r2": 0.503,
+          "spearman": 0.742
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 656,
+          "mae": 13.59,
+          "rmse": 21.11,
+          "r2": 0.505,
+          "spearman": 0.767
+        }
+      },
+      "news": {
+        "month_hour_mean": {
+          "n": 23,
+          "mae": 49.04,
+          "rmse": 82.67,
+          "r2": -0.151,
+          "spearman": 0.716
+        },
+        "weather_xgb": {
+          "n": 23,
+          "mae": 38.01,
+          "rmse": 60.58,
+          "r2": 0.382,
+          "spearman": 0.711
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 23,
+          "mae": 48.79,
+          "rmse": 79.82,
+          "r2": -0.072,
+          "spearman": 0.683
+        }
+      },
+      "own": {
+        "month_hour_mean": {
+          "n": 82,
+          "mae": 15.37,
+          "rmse": 23.92,
+          "r2": 0.161,
+          "spearman": 0.656
+        },
+        "weather_xgb": {
+          "n": 82,
+          "mae": 12.84,
+          "rmse": 21.11,
+          "r2": 0.346,
+          "spearman": 0.698
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 82,
+          "mae": 15.12,
+          "rmse": 24.29,
+          "r2": 0.134,
+          "spearman": 0.728
+        }
+      }
+    },
+    "mount": {
+      "handheld": {
+        "month_hour_mean": {
+          "n": 575,
+          "mae": 19.66,
+          "rmse": 29.91,
+          "r2": 0.24,
+          "spearman": 0.624
+        },
+        "weather_xgb": {
+          "n": 575,
+          "mae": 15.4,
+          "rmse": 24.76,
+          "r2": 0.479,
+          "spearman": 0.698
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 575,
+          "mae": 15.69,
+          "rmse": 25.49,
+          "r2": 0.448,
+          "spearman": 0.743
+        }
+      },
+      "outside": {
+        "month_hour_mean": {
+          "n": 135,
+          "mae": 11.61,
+          "rmse": 18.24,
+          "r2": 0.187,
+          "spearman": 0.872
+        },
+        "weather_xgb": {
+          "n": 135,
+          "mae": 13.99,
+          "rmse": 17.2,
+          "r2": 0.277,
+          "spearman": 0.694
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 135,
+          "mae": 11.81,
+          "rmse": 16.4,
+          "r2": 0.343,
+          "spearman": 0.676
+        }
+      },
+      "unknown": {
+        "month_hour_mean": {
+          "n": 54,
+          "mae": 28.86,
+          "rmse": 56.68,
+          "r2": 0.14,
+          "spearman": 0.803
+        },
+        "weather_xgb": {
+          "n": 54,
+          "mae": 24.42,
+          "rmse": 41.58,
+          "r2": 0.537,
+          "spearman": 0.866
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 54,
+          "mae": 27.91,
+          "rmse": 53.3,
+          "r2": 0.239,
+          "spearman": 0.831
+        }
+      },
+      "windscreen": {
+        "month_hour_mean": {
+          "n": 71,
+          "mae": 25.92,
+          "rmse": 38.22,
+          "r2": 0.296,
+          "spearman": 0.659
+        },
+        "weather_xgb": {
+          "n": 71,
+          "mae": 19.13,
+          "rmse": 27.98,
+          "r2": 0.622,
+          "spearman": 0.802
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 71,
+          "mae": 16.79,
+          "rmse": 24.54,
+          "r2": 0.71,
+          "spearman": 0.888
+        }
+      }
+    },
+    "fold": {
+      "0": {
+        "month_hour_mean": {
+          "n": 213,
+          "mae": 14.88,
+          "rmse": 23.23,
+          "r2": 0.306,
+          "spearman": 0.656
+        },
+        "weather_xgb": {
+          "n": 213,
+          "mae": 14.24,
+          "rmse": 20.31,
+          "r2": 0.47,
+          "spearman": 0.677
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 213,
+          "mae": 13.85,
+          "rmse": 22.96,
+          "r2": 0.322,
+          "spearman": 0.787
+        }
+      },
+      "1": {
+        "month_hour_mean": {
+          "n": 174,
+          "mae": 17.7,
+          "rmse": 28.56,
+          "r2": 0.087,
+          "spearman": 0.615
+        },
+        "weather_xgb": {
+          "n": 174,
+          "mae": 11.88,
+          "rmse": 20.17,
+          "r2": 0.545,
+          "spearman": 0.746
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 174,
+          "mae": 14.8,
+          "rmse": 28.46,
+          "r2": 0.093,
+          "spearman": 0.735
+        }
+      },
+      "2": {
+        "month_hour_mean": {
+          "n": 146,
+          "mae": 16.06,
+          "rmse": 30.21,
+          "r2": 0.349,
+          "spearman": 0.45
+        },
+        "weather_xgb": {
+          "n": 146,
+          "mae": 17.75,
+          "rmse": 31.43,
+          "r2": 0.296,
+          "spearman": 0.262
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 146,
+          "mae": 16.65,
+          "rmse": 29.36,
+          "r2": 0.385,
+          "spearman": 0.461
+        }
+      },
+      "3": {
+        "month_hour_mean": {
+          "n": 215,
+          "mae": 24.77,
+          "rmse": 37.78,
+          "r2": 0.215,
+          "spearman": 0.689
+        },
+        "weather_xgb": {
+          "n": 215,
+          "mae": 20.91,
+          "rmse": 29.71,
+          "r2": 0.515,
+          "spearman": 0.831
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 215,
+          "mae": 17.84,
+          "rmse": 25.7,
+          "r2": 0.637,
+          "spearman": 0.834
+        }
+      },
+      "4": {
+        "month_hour_mean": {
+          "n": 87,
+          "mae": 27.03,
+          "rmse": 40.05,
+          "r2": 0.131,
+          "spearman": 0.611
+        },
+        "weather_xgb": {
+          "n": 87,
+          "mae": 14.16,
+          "rmse": 23.72,
+          "r2": 0.695,
+          "spearman": 0.874
+        },
+        "cnn_pretrained_photo_weather": {
+          "n": 87,
+          "mae": 17.5,
+          "rmse": 31.24,
+          "r2": 0.471,
+          "spearman": 0.802
+        }
+      }
+    }
+  },
+  "comparisons_day_bootstrap": {
+    "cnn_pretrained_photo_weather: weather_xgb - cnn": {
+      "n_groups": 835,
+      "n_days": 255,
+      "mae_difference": 0.13,
+      "ci95": [
+        -2.01,
+        2.21
+      ],
+      "excludes_zero": false
+    },
+    "cnn_pretrained_photo_weather: glass-free only": {
+      "n_groups": 710,
+      "n_days": 216,
+      "mae_difference": 0.18,
+      "ci95": [
+        -1.88,
+        2.39
+      ],
+      "excludes_zero": false
+    }
+  }
+}

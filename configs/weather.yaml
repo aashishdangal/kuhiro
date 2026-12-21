@@ -51,7 +51,7 @@ request:
 # padded by pad_days on both sides (cheap, and it keeps an hour-level join safe near a
 # date boundary - Nepal is UTC+05:45), and days within merge_gap_days of each other are
 # requested as one range, to trade a little surplus data for far fewer requests.
-pad_days: 1
+pad_days: 3   # was 1; raised to 3 for 72 h trailing-weather features (D102). Append-only: adds days, rewrites nothing
 merge_gap_days: 7
 
 # ERA5 is finalised with a lag (ERA5T, roughly 5 days). Days newer than this are not

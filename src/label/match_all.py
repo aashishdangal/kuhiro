@@ -1,7 +1,7 @@
 """Label any photo from any source, choosing the best available reading.
 
 One pipeline for every dataset - handheld iPhone photos, Mapillary frames, webcams later -
-over every PM2.5 source we hold. For each photo it asks all four sources what they have
+over every PM2.5 source we hold. For each photo it asks every enabled source what they have
 near that place and that instant, ranks the offers, takes the best, and **records the ones
 it rejected** so the choice can be audited.
 
@@ -57,7 +57,8 @@ from __future__ import annotations
 import argparse
 import collections
 import csv
-from datetime import datetime
+import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -66,6 +67,7 @@ from src.ingest.manifest import MANIFEST_PATH, STATION_TIERS
 from src.label.match_station import assign_tier, write_back_tiers
 from src.label.sources import (
     DAILY,
+    NEPAL_OFFSET,
     SUB_DAILY,
     Candidate,
     build_sources,
@@ -105,6 +107,9 @@ LABEL_COLUMNS: list[str] = [
                                 # (GPS drove it) but the place still needs naming for the paper
     "in_kathmandu_valley",
     "pm25_ugm3",                # the chosen label
+    "pm25_ugm3_cal",            # the same, low-cost readings corrected to official monitors (D112);
+                                # equal to pm25_ugm3 for official sources. pm25_ugm3 is never altered.
+    "calibration",              # lowcost_to_official | none (official) | unavailable
     "label_quality",            # A/B/C/L, or the daily letter (see config)
     "label_resolution",         # instant | hourly | daily - never pool across this
     "label_source",             # which source won
@@ -180,6 +185,67 @@ def excluded_sets(config: dict) -> tuple[set[str], set[str]]:
         if entry.get("name"):
             names.add(str(entry["name"]).strip())
     return ids, names
+
+
+#: Parsed `excluded_windows`, keyed by the id of the config list, because coverage ranks
+#: ~144k photos and re-parsing the dates for each one is pure waste. The list itself is
+#: stored beside its parse and checked with `is`: holding the reference stops it being
+#: freed, so its id can never be reused by a different list with different windows.
+_WINDOW_CACHE: dict[int, tuple[list, list[tuple[str, datetime, datetime | None]]]] = {}
+
+
+def excluded_windows(config: dict) -> list[tuple[str, datetime, datetime | None]]:
+    """Return (station_id, start_utc, end_utc or None) for each dated exclusion (D95).
+
+    A station that is sound for years can still fail for weeks - Shankhapark drifting to
+    0.3x of a monitor 0.9 km away before going silent, Phora Durbar stuck on 92.0 for 452
+    hours. Whole-station exclusion would throw away the good years; this removes only the
+    window. Bounds are UTC, start inclusive, end exclusive; no end means "to the end of
+    the record". Matched on station_id only: names are not unique across sources.
+    """
+    entries = config.get("excluded_windows") or []
+    key = id(entries)
+    cached = _WINDOW_CACHE.get(key)
+    if cached is None or cached[0] is not entries:
+        parsed = []
+        for entry in entries:
+            end = entry.get("end_utc")
+            parsed.append((str(entry["id"]).strip(), parse_utc(str(entry["start_utc"])),
+                           parse_utc(str(end)) if end else None))
+        _WINDOW_CACHE[key] = (entries, parsed)
+    return _WINDOW_CACHE[key][1]
+
+
+def reading_interval(candidate: Candidate) -> tuple[datetime, datetime]:
+    """The span of time a reading describes, in UTC.
+
+    An instant is a point; an hourly mean covers the hour starting at its timestamp; a
+    daily mean covers the Nepal-local day, which starts at 18:15 UTC the evening before.
+    """
+    if candidate.resolution == "daily":
+        start = datetime.fromisoformat(candidate.reading_time_utc).replace(
+            tzinfo=timezone.utc) - NEPAL_OFFSET
+        return start, start + timedelta(days=1)
+    start = parse_utc(candidate.reading_time_utc)
+    if candidate.resolution == "hourly":
+        return start, start + timedelta(hours=1)
+    return start, start
+
+
+def in_excluded_window(candidate: Candidate, config: dict) -> bool:
+    """Does any part of this reading fall inside a dated exclusion for its station?"""
+    windows = excluded_windows(config)
+    if not windows:
+        return False
+    start, end = reading_interval(candidate)
+    for station_id, w_start, w_end in windows:
+        if candidate.station_id != station_id:
+            continue
+        before_end = w_end is None or start < w_end
+        after_start = end > w_start if end > start else start >= w_start
+        if before_end and after_start:
+            return True
+    return False
 
 
 # --- where was the photo taken? ---------------------------------------------------
@@ -339,13 +405,16 @@ def rank_candidates(
 ) -> tuple[list[tuple[Candidate, str]], int]:
     """Return (candidate, tier) best first, plus how many were implausible.
 
-    Two filters, in this order: a reading must be physically possible, and it must earn a
-    tier. Both reject rather than adjust - a faulty value is dropped, never corrected into
-    something that looks like a measurement.
+    Three filters, in this order: a reading must not come from a dated exclusion window
+    (treated like an excluded station: never offered, not counted as implausible), it must
+    be physically possible, and it must earn a tier. All reject rather than adjust - a
+    faulty value is dropped, never corrected into something that looks like a measurement.
     """
     scored: list[tuple[tuple, Candidate, str]] = []
     dropped = 0
     for candidate in candidates:
+        if in_excluded_window(candidate, config):
+            continue
         if not plausible(candidate, config):
             dropped += 1
             continue
@@ -512,6 +581,7 @@ def run(
         "doenv_stations": Path("data/interim/doenv_stations.csv"),
         "daily": Path("data/interim/aq_daily.csv"),
         "doenv_realtime": Path("data/raw/aqms/opendatanepal_realtime"),
+        "doenv_hourly": Path("data/interim/aq_doenv_hourly.csv"),   # D90
     }
     adapters = build_sources(config, paths)
     own_gps = load_positions(own_meta_path, "id")
@@ -536,6 +606,7 @@ def run(
         label_rows.append(row)
         candidate_rows += candidates
 
+    add_calibrated(label_rows, config.get("lowcost_calibration"))
     label_rows.sort(key=lambda r: (r["taken_at_utc"], r["photo_id"]))
     for path, columns, rows in (
         (labels_path, LABEL_COLUMNS, label_rows),
@@ -635,6 +706,22 @@ def print_summary(summary: dict) -> None:
                   f"max {max(values):5.1f}   <- {note}")
     for reason, count in summary["reasons"].most_common():
         print(f"    unlabelled: {count} x {reason}")
+
+
+def add_calibrated(rows: list[dict[str, str]], path: str | None) -> None:
+    """Fill pm25_ugm3_cal / calibration (D112). The chosen label itself is left untouched."""
+    fit = json.loads(Path(path).read_text(encoding="utf-8")) if path and Path(path).exists() else None
+    for row in rows:
+        value = row.get("pm25_ugm3", "")
+        if value == "":
+            row["pm25_ugm3_cal"], row["calibration"] = "", ""
+        elif row.get("station_type") != "lowcost":
+            row["pm25_ugm3_cal"], row["calibration"] = value, "none"
+        elif fit is None:
+            row["pm25_ugm3_cal"], row["calibration"] = "", "unavailable"
+        else:
+            row["pm25_ugm3_cal"] = f"{fit['k'] * float(value) ** fit['b']:.2f}"
+            row["calibration"] = "lowcost_to_official"
 
 
 def main() -> int:

@@ -109,6 +109,20 @@ sources:
       Bhaisipati: Bhaisepati
 
   # ---------------------------------------------------------------------------------
+  # Hourly OFFICIAL DoENV means, 2021-2025, sent by DoENV on request (D90). Built by
+  # `python -m src.label.doenv_hourly` into data/interim/aq_doenv_hourly.csv (312,167
+  # readings). Same stations as doenv_daily, but hourly, so it beats the daily mean at the
+  # same tier wherever it has the hour. Stamps are NPT (checked, D90); an hour therefore
+  # runs from :15 to :15 UTC, and the one containing the photo counts as same_clock_hour.
+  doenv_hourly:
+    enabled: true
+    max_distance_km: 5.0        # published portal coordinates, like doenv_realtime
+    allow_adjacent_hour: true   # only when the station has no value for the photo's hour
+    # A tier claim of "official within 2 km" means nothing if the station's own position is
+    # a town centroid or a district guess (Ilam: town, Achham: guess, in doenv_stations.csv).
+    skip_geocode_precision: [town, guess]
+
+  # ---------------------------------------------------------------------------------
   # Daily DoENV means. A declared weaker tier (D45/D46): substituting a day's mean for an
   # hour cost ~15.2 ug/m3 MAE in measurement, 16.0 at the afternoon hours photos cluster
   # in. Enabled because for much of Nepal before 2025 it is the only PM2.5 that exists,
@@ -120,3 +134,7 @@ sources:
   doenv_daily:
     enabled: true
     max_distance_km: 3.0
+
+# Low-cost -> official correction (D112). Adds pm25_ugm3_cal next to pm25_ugm3, which is never changed.
+# Fitted by: python -m src.label.calibrate_lowcost --config configs/calibrate_lowcost.yaml
+lowcost_calibration: data/processed/lowcost_calibration.json

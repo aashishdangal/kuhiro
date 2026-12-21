@@ -1,0 +1,17 @@
+# Levers 3-5 (D102): trailing weather, fixed 50/50 ensembles, tier-W weighting.
+# Same rows, settings and seed as configs/photo_baselines_v3.yaml; folds re-dealt as in D98.
+baselines_config: configs/photo_baselines_v3.yaml
+n_layouts: 20          # layout 0 = the official layout; 1..19 = seeded dealing orders (same as D98)
+layout_seed: 20261219
+cnn_oof:               # CNN photo+weather, official layout, three seeds (D98 addendum); averaged
+  - experiments/20261219-finetune-v3-seed1/oof_predictions.csv
+  - experiments/20261219-finetune-v3-seed2/oof_predictions.csv
+  - experiments/20261219-finetune-v3-seed3/oof_predictions.csv
+output_dir: experiments/20261221-improve-levers
+cnn_photo_oof:         # CNN photo ONLY (no weather, no time), official layout, three seeds (D99); averaged
+  - experiments/20261219-finetune-v3-photo-seed1/oof_predictions.csv
+  - experiments/20261219-finetune-v3-photo-seed2/oof_predictions.csv
+  - experiments/20261219-finetune-v3-photo-seed3/oof_predictions.csv
+# The 835 groups of split v3. The 3-day weather pad (D102) gave one news day (2026-12-09) weather,
+# which would add a 836th row and reshuffle every fold; frozen so all comparisons share one row set.
+frozen_groups: experiments/20261219-photo-baselines-v3/oof_predictions.csv

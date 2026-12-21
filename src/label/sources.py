@@ -5,13 +5,14 @@ instant, and they differ in every way that matters: station quality, distance, t
 resolution, units, and which years they cover. This module makes them comparable by turning
 each into a list of `Candidate`s; `src/label/match_all.py` then picks between them.
 
-The four sources, and what each is actually worth (log.md D52):
+The five sources, and what each is actually worth (log.md D52; doenv_hourly D94):
 
 | source | resolution | units | stations | covers |
 |---|---|---|---|---|
 | `openaq_hourly` | hourly mean | native ug/m3 | official + low-cost, published coords | 2017 -> now |
 | `aqicn_log` | 30-min instantaneous | **inverted from a US AQI integer** | low-cost only | 2026-10-29 -> now |
 | `doenv_realtime` | **~10-minute** | native ug/m3 | **official DoENV**, published coords | 2018-12-31 -> 2020-05-09 |
+| `doenv_hourly` | hourly mean (NPT hour) | native ug/m3 | **official DoENV**, sent on request (D90) | 2021 -> 2025 |
 | `doenv_daily` | **daily mean** | native ug/m3 | official DoENV, many geocoded +/-1-2 km | 2017 -> 2024 |
 
 Two sources are deliberately *not* equivalent to the others:
@@ -380,6 +381,89 @@ class DoenvRealtime:
         return out
 
 
+class DoenvHourly:
+    """Hourly official DoENV means, 2021-2025, sent by DoENV on request (log.md D90).
+
+    Built by `src.label.doenv_hourly` into `data/interim/aq_doenv_hourly.csv`. Same
+    stations and coordinates as `doenv_daily`, but hourly, so where it has data it removes
+    the ~15 ug/m3 cost of a daily mean (D45) at the same official tier.
+
+    **The averaging hour is an NPT hour**, so it starts at :15 past a UTC hour (NPT 08:00 =
+    02:15 UTC). The reading whose NPT hour contains the photo is matched as
+    `same_clock_hour`: it is this source's best case, exactly as for an OpenAQ hourly mean,
+    and `match_all.tier_for` scores it with zero gap. Neighbouring hours are a fallback,
+    used only when the station has no value for the photo's own hour.
+
+    Stations whose coordinates are only a town or district guess can be skipped through
+    `skip_geocode_precision`: a tier-A claim of "official within 2 km" means nothing if
+    the station's own position is uncertain by more than that.
+    """
+
+    name = "doenv_hourly"
+
+    def __init__(self, hourly_path: Path, stations: dict[str, Station]) -> None:
+        self.stations: dict[str, Station] = {}
+        self.series: dict[str, dict[datetime, float]] = {}
+        if not hourly_path.exists():
+            return
+        with hourly_path.open(newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                station = stations.get(row.get("station_id") or "")
+                if station is None or not (row.get("pm25") or "").strip():
+                    continue  # unpositioned (e.g. Mustang): it cannot label anything
+                try:
+                    start = parse_utc(row["start_utc"])
+                    value = float(row["pm25"])
+                except (KeyError, ValueError):
+                    continue
+                self.stations[station.station_id] = station
+                self.series.setdefault(station.station_id, {})[start] = value
+
+    @staticmethod
+    def containing_start(taken_at: datetime) -> datetime:
+        """UTC start of the NPT hour that contains `taken_at`."""
+        local = taken_at + NEPAL_OFFSET
+        return local.replace(minute=0, second=0, microsecond=0) - NEPAL_OFFSET
+
+    def candidates(
+        self, latitude: float, longitude: float, taken_at: datetime, settings: dict,
+        excluded_ids: set[str], excluded_names: set[str],
+    ) -> list[Candidate]:
+        own = self.containing_start(taken_at)
+        starts = [(own, "same_clock_hour")]
+        if settings.get("allow_adjacent_hour", True):
+            starts += [(own - timedelta(hours=1), "adjacent_hour"),
+                       (own + timedelta(hours=1), "adjacent_hour")]
+        skip = set(settings.get("skip_geocode_precision") or [])
+
+        out: list[Candidate] = []
+        for distance, station in in_range(
+            self.stations, latitude, longitude, settings["max_distance_km"],
+            excluded_ids, excluded_names,
+        ):
+            if station.notes.get("geocode_precision") in skip:
+                continue
+            series = self.series.get(station.station_id, {})
+            for start, basis in starts:
+                value = series.get(start)
+                if value is None:
+                    continue
+                midpoint = start + timedelta(minutes=30)
+                out.append(Candidate(
+                    source=self.name, pm25_ugm3=value, resolution="hourly",
+                    temporal_class=SUB_DAILY, station_id=station.station_id,
+                    station_name=station.name, station_type=station.station_type,
+                    provider=station.provider or "Department of Environment Nepal",
+                    distance_km=distance,
+                    reading_time_utc=start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    time_gap_min=(midpoint - taken_at).total_seconds() / 60.0,
+                    native_units=True, match_basis=basis,
+                    notes={**station.notes, "averaging": "NPT hour from reading_time_utc"},
+                ))
+                break  # one offer per station: the photo's own hour if it has it
+        return out
+
+
 class DoenvDaily:
     """Daily DoENV means - a declared weaker tier that must never be pooled (D45/D46).
 
@@ -443,10 +527,12 @@ def build_sources(config: dict, paths: dict[str, Path]) -> dict[str, object]:
         built["openaq_hourly"] = OpenAQHourly(paths["stations"], paths["hourly"])
     if "aqicn_log" in enabled:
         built["aqicn_log"] = AqicnLog(paths["measurements"])
-    if "doenv_daily" in enabled or "doenv_realtime" in enabled:
+    if {"doenv_daily", "doenv_realtime", "doenv_hourly"} & set(enabled):
         daily = DoenvDaily(paths["doenv_stations"], paths["daily"])
         if "doenv_daily" in enabled:
             built["doenv_daily"] = daily
+        if "doenv_hourly" in enabled and "doenv_hourly" in paths:
+            built["doenv_hourly"] = DoenvHourly(paths["doenv_hourly"], daily.stations)
         if "doenv_realtime" in enabled:
             aliases = enabled["doenv_realtime"].get("station_aliases") or {}
             built["doenv_realtime"] = DoenvRealtime(

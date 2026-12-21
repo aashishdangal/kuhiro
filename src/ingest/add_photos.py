@@ -7,7 +7,7 @@ source of WINTER photographs, which log.md D30 shows the Mapillary imagery lacks
 Three decisions shape this module (log.md D36):
 
 1. **The originals stay in Google Drive.** iPhone ProRAW DNGs are 52-67 MB each, so
-   daily winter capture would reach the 18 GB ceiling by late January. The repo keeps
+   daily winter capture would add gigabytes a month (written under the old 18 GB ceiling, removed in D101). The repo keeps
    a 1024 px JPEG under data/interim/, and the side-car table records the original
    filename, format and byte count so the archive copy can always be found again.
    Nothing is written to data/raw/ except the capture log snapshot.

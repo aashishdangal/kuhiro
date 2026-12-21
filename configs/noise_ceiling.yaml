@@ -1,0 +1,11 @@
+# Label-noise floor for the split-v2 evaluation set (D89). Report only: trains nothing.
+oof: experiments/20261213-photo-baselines-v2/oof_predictions.csv
+output_dir: experiments/20261213-noise-ceiling
+region: valley                    # pairs from valley stations: 87% of evaluation groups are valley
+excluded_stations:
+  - "6094668"                     # Sundarighat: 25.9% exact zeros, excluded from labelling (D58)
+  - "3460"                        # Phora Durbar: stuck at 92.0 for 452 h (D57); would inflate pair errors
+min_hours_for_day_mean: 18        # a daily mean needs most of the day
+min_pairs: 200                    # fewer paired hours than this: fall back to a coarser table
+news_assumed_km: 3.0              # news day labels are valley means: treated as the 2-3 km bin
+models: [month_hour_mean, weather_xgb, haze_time_xgb, haze_weather_xgb]

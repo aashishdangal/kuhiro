@@ -1,0 +1,6 @@
+# Baseline CV repeated over fold layouts (D98). Same rows, models, settings and seed as
+# configs/photo_baselines_v3.yaml; only the order whole months are dealt into folds changes.
+baselines_config: configs/photo_baselines_v3.yaml
+n_layouts: 20          # layout 0 = the official layout; 1..19 = seeded dealing orders
+layout_seed: 20261219  # layout i uses order seed layout_seed + i
+output_dir: experiments/20261219-layout-repeats-v3
